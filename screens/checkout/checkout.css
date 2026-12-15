@@ -15,7 +15,6 @@
 
 /* ── Footer — shared in reader-chrome.css; only what differs here ─────────── */
 .foot { margin-top: 48px; }
-.foot-sisters .foot-back { color: inherit; }
 
 /* ── Checkout (web-edition subscribe/checkout.astro + Checkout.tsx) ─────────── */
 .ckmain { padding: 12px 12px 40px; }

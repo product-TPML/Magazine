@@ -21,6 +21,3 @@
 .soon-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ── Footer — shared in reader-chrome.css ─────────────────────────────────── */
-/* This footer's "sisters" line is unstyled (no letter-spacing, dimming or no-wrap). */
-.foot-sisters { opacity: 1; letter-spacing: normal; white-space: normal; }
-.foot-sisters a:hover { color: inherit; }
