@@ -166,6 +166,14 @@ body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text)
 .rpay-all { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #FFFFFF; font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .rpay-login { margin: 0; text-align: center; font-family: var(--sans); font-size: 14.5px; color: #FFFFFF; }
 .rpay-login a { display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Login link: the reader's login-arrow icon after the text (icon not underlined). */
+.rpay-login a { gap: 5px; text-decoration: none; }
+.rpay-login a::after {
+  content: ""; flex: 0 0 auto; width: 14px; height: 14px; background-color: currentColor;
+  -webkit-mask: url("shared/img/icon-login-arrow.svg") center / contain no-repeat;
+          mask: url("shared/img/icon-login-arrow.svg") center / contain no-repeat;
+}
+.rpay-login a span { text-decoration: underline; text-underline-offset: 3px; }
 .rpay a:focus-visible, .rpay button:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 @media (min-width: 768px) {
   .rpay { padding: 24px 28px 28px; }
