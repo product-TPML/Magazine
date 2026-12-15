@@ -91,7 +91,7 @@ body[data-page="free"] .mv-low { display: none; }
 .mv-low .rpay-title { font-size: 17px; padding-right: 40px; }
 .mv-low .rpay-lede { font-size: 13.5px; }
 .mv-low .rplan { grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 12px; }
-.mv-low .rplan-cta { grid-column: 2; grid-row: 1 / span 2; padding: 0 12px; margin: 0; min-height: 44px; font-size: 14px; }
+.mv-low .rplan-cta { grid-column: 2; grid-row: 1 / span 3; padding: 0 12px; margin: 0; min-height: 44px; font-size: 14px; }
 /* Phones: plan cards are compact rows (name + price | button), stacked.
    From 600px two plans sit side by side, each card stacking its button. */
 .mv-low .rplan-note { display: none; }
