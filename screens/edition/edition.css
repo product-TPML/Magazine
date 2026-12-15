@@ -1,42 +1,36 @@
 /* ============================================================================
-   edition.css — R2 Issue contents (Sudha). Ported from production:
-     • chrome (util · masthead · secnav · footer) — web-edition Shell.astro
-     • contents masthead (.ed-cm sticky cover + buy CTA) and the full ಪರಿವಿಡಿ
-       index (.ed-cm-toc / .tocg / .tocr) — web-edition src/pages/[pub]/[date]/index.astro
-     • .freebadge — web-edition src/components/FreeBadge.astro
-   Tokens from tokens.css (data-pub="su"); base.css carries reset + Kannada rules.
-   A mock Reader toggle stands in for the server canReadIssue branch.
+   edition.css — Issue contents (Sudha), restyled in the Product Team reader's
+   contents panel: cover + date on top, then contents grouped by section as
+   .rrow rows (title, byline, page number). Shared header from reader-chrome;
+   paywall as .rpay. Footer rules kept from production Shell. Tokens only.
    ============================================================================ */
-
-/* ── Chrome (Shell parity) ──────────────────────────────────────────────── */
-.util { background: #2B1014; color: #EBD9AE; font-family: var(--sans); }
-.util-in { max-width: var(--wrap); margin: 0 auto; padding: 7px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; }
-.util-brand { opacity: .8; letter-spacing: .04em; }
-.util-links { display: flex; gap: 20px; align-items: center; }
-.util-links a { color: inherit; font-weight: 600; opacity: .9; }
-.util-links a:hover { color: var(--gold); opacity: 1; }
-.bar { background: var(--surface-2); color: var(--ink); }
-.bar-top { max-width: var(--wrap); margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
-.brand { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-.brand-logo { height: 40px; width: auto; display: block; }
-.brand-logo-dark { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .brand-logo-light { display: none; }
-  :root:not([data-theme="light"]) .brand-logo-dark { display: block; }
+.pg { max-width: 960px; margin: 0 auto; padding: 12px 12px 40px; font-family: var(--sans); }
+.ed-hd { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 14px; align-items: center; margin: 8px 0 16px; }
+.ed-cover { display: block; border-radius: 6px; }
+.ed-cover img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+.ed-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ed-copy { display: grid; gap: 6px; min-width: 0; justify-items: start; }
+.ed-date { margin: 0; font-family: var(--headline); font-size: 21px; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.ed-sub { margin: 0; font-size: 14.5px; color: var(--muted); }
+.ed-read-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 4px; padding: 0 18px;
+  border-radius: var(--r-md); background: var(--fill); color: var(--on-fill); font-size: 16px; font-weight: 600; text-decoration: none;
 }
-:root[data-theme="dark"] .brand-logo-light { display: none; }
-:root[data-theme="dark"] .brand-logo-dark { display: block; }
-:root[data-theme="light"] .brand-logo-light { display: block; }
-:root[data-theme="light"] .brand-logo-dark { display: none; }
-.brand-tag { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
-.subscribe { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-size: 14px; font-weight: 700; white-space: nowrap; letter-spacing: .01em; }
-.subscribe:hover { filter: brightness(1.06); }
-.secnav { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; background: var(--surface-2); border-bottom: 3px solid var(--gold); }
-.secnav::-webkit-scrollbar { display: none; }
-.secnav-link { font-size: 14.5px; font-weight: 600; color: var(--ink); opacity: .82; padding: 12px 0; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -3px; transition: opacity .15s, color .15s, border-color .15s; }
-.secnav-link:hover { opacity: 1; color: var(--accent); }
-.secnav-link.active { opacity: 1; color: var(--accent); border-bottom-color: var(--accent); }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 34px 22px 60px; }
+.ed-read-btn:hover { filter: brightness(1.06); }
+.ed-have { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+.ed-pay { margin: 0 0 8px; }
+.ed-cont { margin-top: 12px; background: var(--tint); }
+.ed-cont:hover { background: var(--tint-hover); }
+.ed-cont small { color: var(--accent); font-weight: 600; }
+.ed-read { color: var(--accent); font-weight: 600; }
+.rlist { display: flex; flex-direction: column; }
+@media (min-width: 768px) {
+  .pg { padding: 20px 20px 56px; }
+  .ed-hd { grid-template-columns: 220px 1fr; gap: 24px; }
+  .ed-date { font-size: 26px; }
+}
+
+/* ── Footer (Shell parity) ─────────────────────────────────────────────── */
 .foot { margin-top: 40px; background: var(--fill); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); }
 .foot-main { max-width: var(--wrap); margin: 0 auto; padding: 40px 22px 34px; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 30px 40px; }
 .foot-brand { display: flex; flex-direction: column; gap: 14px; }
@@ -58,117 +52,3 @@
   .foot-brand { grid-column: 1 / -1; }
   .foot-legal-in { flex-direction: column; align-items: flex-start; gap: 7px; }
 }
-
-/* ── Breadcrumbs ──────────────────────────────────────────────────────────── */
-.crumbs { display: flex; gap: 8px; align-items: center; font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 0 18px; }
-.crumbs a { color: var(--accent); font-weight: 600; }
-.crumbs a:not(:last-child)::after { content: '›'; margin-left: 8px; color: var(--muted); font-weight: 400; }
-.crumbs span[aria-current] { color: var(--muted); }
-
-/* ── Contents masthead (ಪರಿವಿಡಿ) — cover pinned left + two-column index ────── */
-.ed-cm { display: flex; align-items: flex-start; gap: clamp(22px, 3vw, 36px); margin: 4px 0 46px; }
-.ed-cm-cover { flex: none; width: clamp(168px, 24%, 230px); position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; }
-.ed-cm-cover-img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 5px; border: 1px solid var(--line); background: var(--surface-2); box-shadow: 0 14px 34px rgba(var(--accent-rgb), .2); }
-.ed-cm-cover-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
-.ed-cm-cover-img:hover img { transform: scale(1.03); }
-.ed-cm-cover-strip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 8px; white-space: nowrap; background: color-mix(in srgb, var(--fill) 92%, transparent); color: var(--on-fill); font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .03em; }
-.ed-cm-cover-meta { display: flex; flex-direction: column; gap: 8px; }
-.ed-cm-cap, .ed-cm-credit { font-family: var(--sans); font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.4; }
-.ed-cm-buy { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
-.ed-cm-buy-lead { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.35; text-align: center; }
-.ed-cm-buy-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-family: var(--sans); font-size: 13.5px; font-weight: 700; text-decoration: none; border: 1.5px solid transparent; transition: filter .12s, background .12s; }
-.ed-cm-buy-btn--primary { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
-.ed-cm-buy-btn--primary:hover { filter: brightness(1.08); }
-.ed-cm-buy-btn--ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
-.ed-cm-buy-btn--ghost:hover { background: var(--accent-soft); }
-.ed-cm-buy-note { font-family: var(--sans); font-size: 11px; color: var(--muted); text-align: center; }
-.ed-cm-buy-note--link { color: var(--accent); font-weight: 700; text-decoration: none; }
-.ed-cm-buy-note--link:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
-.ed-cm-have { display: inline-flex; align-items: center; gap: 6px; align-self: center; margin-top: 4px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-family: var(--sans); font-size: 11.5px; font-weight: 700; }
-.ed-cm-have svg { flex: none; }
-.ed-cm-main { flex: 1; min-width: 0; }
-.ed-cm-head { margin: 0 0 18px; }
-.ed-cm-date { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; margin: 0; color: var(--ink); }
-.ed-cm-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 9px 0 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
-.ed-cm-dot { width: 4px; height: 4px; border-radius: 999px; background: var(--gold); }
-.ed-cm-toc { columns: 2; column-gap: 30px; }
-@media (max-width: 1000px) { .ed-cm-toc { columns: 1; } }
-.tocg { break-inside: avoid; margin: 0 0 16px; }
-.tocg-label { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; padding-bottom: 5px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
-.tocg-list { list-style: none; margin: 0; padding: 0; }
-.tocg-list li { margin: 0; }
-.tocr { display: flex; align-items: center; gap: 11px; padding: 6px 0; border-bottom: .5px solid var(--line); text-decoration: none; }
-.tocr-pg { flex: none; width: 22px; text-align: right; font-family: var(--display); font-weight: 700; font-size: 13.5px; color: var(--accent); font-variant-numeric: tabular-nums; }
-.tocr-thumb { position: relative; flex: none; width: 40px; height: 52px; border-radius: 3px; overflow: hidden; background: var(--surface); }
-.tocr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tocr-thumb-ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: var(--accent-soft); color: var(--accent); }
-.tocr-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.tocr-free { align-self: flex-start; margin-bottom: 1px; }
-.tocr-hl { font-family: var(--serif); font-weight: 600; font-size: 14.5px; line-height: 1.32; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.tocr:hover .tocr-hl { color: var(--accent); }
-.tocr-by { font-family: var(--sans); font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 560px) {
-  .ed-cm { flex-direction: column; }
-  .ed-cm-cover { position: static; flex-direction: row; align-items: flex-start; gap: 14px; width: 100%; }
-  .ed-cm-cover-img { width: 128px; flex: none; }
-  .ed-cm-cover-meta { flex: 1; min-width: 0; }
-  .ed-cm-cap, .ed-cm-credit, .ed-cm-buy-lead, .ed-cm-buy-note { text-align: left; }
-  .ed-cm-buy { align-items: stretch; }
-  .ed-cm-have { align-self: flex-start; }
-}
-
-/* ── FreeBadge (web-edition src/components/FreeBadge.astro) ────────────────── */
-.freebadge { display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 9px; border-radius: 999px; font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; background: var(--gold); color: var(--ink); }
-.freebadge-ico { flex: none; }
-.freebadge--free { background: var(--gold); color: var(--ink); }
-.freebadge--locked { background: transparent; color: var(--muted); padding: 0 2px; }
-
-/* ── Resume reading strip (ContinueReading.tsx) ─────────────────────────────
-   Audit #9 "continue where you left off". A per-device island in production
-   (self-styled, since its DOM is built at runtime); rendered above the contents
-   when this device has an unfinished read for this title. Ported verbatim. */
-.cont-read { display: flex; align-items: center; gap: 16px; margin: 0 0 34px; padding: 14px 18px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: 12px; text-decoration: none; }
-.cont-read:hover { border-color: var(--accent); }
-.cont-read-ico { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--fill); color: var(--on-fill); display: flex; align-items: center; justify-content: center; }
-.cont-read-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.cont-read-kicker { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
-.cont-read-hl { font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 1.35; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cont-read-bar { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 16%, transparent); overflow: hidden; max-width: 280px; }
-.cont-read-bar i { display: block; height: 100%; background: var(--gold); }
-.cont-read-cta { flex: none; display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
-@media (max-width: 560px) { .cont-read-cta span { display: none; } }
-
-/* ── Read / unread + resume on the index rows (audit #9) ────────────────────
-   Per-device progress affordance from index.astro: a "N ಓದಿದ್ದೀರಿ" meta chip,
-   finished rows dimmed with a gold tick, and the in-progress row flagged with an
-   accent "ಮುಂದುವರಿಸಿ →" pill + a left accent edge. Mock-static here. */
-.ed-cm-read { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
-.tocr-mark { flex: none; align-self: center; font-family: var(--sans); font-size: 11.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
-.tocr--read { opacity: .62; }
-.tocr--read:hover { opacity: 1; }
-.tocr--read .tocr-mark { color: var(--gold); font-size: 14px; }
-.tocr--resume { background: color-mix(in srgb, var(--accent-soft) 60%, transparent); border-radius: 4px; box-shadow: inset 2px 0 0 var(--accent); padding-left: 6px; }
-.tocr--resume .tocr-mark { color: var(--accent); }
-
-/* ── MOCK-ONLY reader-state switch (stands in for canReadIssue) ─────────────
-   Guest sees the buy block beside the cover and the ಉಚಿತ/ಚಂದಾದಾರರಿಗೆ row badges;
-   a subscriber sees the "ನೀವು ಚಂದಾದಾರರು" access chip and no row badges. */
-/* Five states: guest = anonymous · reg = signed-in, no sub · sub = active
-   subscriber · owner = bought THIS single issue · lapsed = subscription expired.
-   Two independent axes —
-     • signed in?       a-out (guest) vs a-in (reg/sub/owner/lapsed) — util links.
-     • read THIS issue? .only-guest (guest/reg/lapsed → locks + buy block) vs
-                        .only-sub (sub/owner → access chip). */
-body[data-reader="guest"] .a-in  { display: none !important; }
-body:not([data-reader="guest"]) .a-out { display: none !important; }
-body[data-reader="sub"] .only-guest, body[data-reader="owner"] .only-guest { display: none !important; }
-body:not([data-reader="sub"]):not([data-reader="owner"]) .only-sub { display: none !important; }
-body:not([data-reader="sub"])    .r-sub     { display: none !important; }
-body:not([data-reader="owner"])  .r-owner   { display: none !important; }
-body:not([data-reader="lapsed"]) .r-lapsed  { display: none !important; }
-body[data-reader="lapsed"]       .r-convert { display: none !important; }
-
-/* owner access chip ("you own this single issue") reuses the one-line .ed-cm-have
-   pill; the full-sub upsell below it reuses .ed-cm-buy-note--link. */
-/* renewal buy block — lapsed subscriber */
-.ed-cm-buy--renew .ed-cm-buy-lead { color: var(--accent); }
