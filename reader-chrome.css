@@ -170,6 +170,13 @@ body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text)
           mask: url("shared/img/premium-icon.svg") center / contain no-repeat;
 }
 .rpay-cta:hover, .rplan-cta:hover { filter: brightness(1.04); }
+/* Registration walls: "or subscribe" section. Registering stays the gold
+   button; plan buttons here are outlined so the two actions don't compete. */
+.rpay-or { display: flex; align-items: center; gap: 12px; margin: 6px 0 0; font-family: var(--sans); font-size: 13.5px; opacity: .85; }
+.rpay-or::before, .rpay-or::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.35); }
+.rpay-sub-h { margin: 0; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--cta-gold-text); text-align: center; }
+.rwall .rplan-cta { background: transparent; color: var(--cta-gold-text); border: 1.5px solid var(--cta-gold-text); box-shadow: none; }
+.rwall .rplan-cta:hover { background: rgba(255,255,255,.08); filter: none; }
 /* "See all plans": secondary action — outlined button, clearly different from
    the login text link below it. */
 .rpay-all {
