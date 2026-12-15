@@ -9,13 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="author.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-reader="guest">
-
-  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Author hub · ಶಶಿಕುಮಾರ್ ಸಿ.</strong>
     <span class="mockbar-tag">mock</span>
@@ -35,236 +33,100 @@
     <a href="../../README.md">README →</a>
   </div>
 
-  <div class="util"><div class="util-in">
-    <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
-    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a class="only-guest" href="#">ಪ್ರವೇಶ</a>
-      <a class="only-sub" href="#">ನನ್ನ ಖಾತೆ</a>
-    </nav>
-  </div></div>
-
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="../home/" aria-label="ಸುಧಾ">
-        <img class="brand-logo brand-logo-light" src="../edition/img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark" src="../edition/img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
-      </a>
-      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-    </div>
-    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
-      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
-      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
-      <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a class="secnav-link active" href="../authors/">ಲೇಖಕರು</a>
-    </nav>
-  </header>
-
-  <main class="authcol">
-    <nav class="crumbs" aria-label="ಮಾರ್ಗ">
-      <a href="../home/">ಮುಖಪುಟ</a><span aria-current="page">ಶಶಿಕುಮಾರ್ ಸಿ.</span>
-    </nav>
-
-    <header class="auth-hd">
-      <span class="auth-eyebrow">ಲೇಖಕರು</span>
-      <h1 class="auth-title">ಶಶಿಕುಮಾರ್ ಸಿ.</h1>
-      <p class="auth-sub">21 ಸಂಚಿಕೆಗಳಿಂದ 23 ಲೇಖನಗಳು</p>
+  <main class="pg">
+    <header class="pg-hd">
+      <h1 class="pg-title">ಶಶಿಕುಮಾರ್ ಸಿ.</h1>
+      <p class="pg-sub">21 ಸಂಚಿಕೆಗಳಿಂದ 23 ಲೇಖನ</p>
     </header>
-
-    <section class="sec-block">
-      <div class="srows">
-        <div class="sgroup"><span class="sgroup-label">ಡಿಸೆಂಬರ್ 17</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಹೊಸ ರೂಪ</span>
-            <span class="srow-meta">1 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><span class="srow-fb"><img src="img/nandi-cream.png" alt="" aria-hidden="true" /></span></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಡಿಸೆಂಬರ್ 10</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಸೂಪರ್‌ ಇಂಟೆಲಿಜೆನ್ಸ್ ನಮ್ಮನ್ನು ಮೀರಿಸುವ ತಂತ್ರಜ್ಞಾನ</span>
-            <span class="srow-meta">1 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a01.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸಮತೆ ಸಾರುವ ಮದುವೆ</span>
-            <span class="srow-hl">ಸಮತೆ ಸಾರುವ ಮದುವೆ</span>
-            <span class="srow-meta">5 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a02.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಡಿಸೆಂಬರ್ 3</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಸಿಇ-25ಎ ಎಲೆಕ್ಟ್ರಿಕ್ ವಿಮಾನವಿದು!</span>
-            <span class="srow-meta">1 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a03.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ನವೆಂಬರ್ 26</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">‘ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್‌’ನಲ್ಲಿ ಹೊಸ ಕ್ರಾಂತಿ!</span>
-            <span class="srow-meta">1 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a04.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ನವೆಂಬರ್ 19</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಮೈಕ್ರೊ ಸೆಲ್, ಫೆಮ್ಟೋಸೆಲ್ ವೇಗದ 4ಜಿಗೆ ತಲುಪಿಸುವ ಸಾಧನಗಳಿವು</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a05.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ನವೆಂಬರ್ 12</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಟಕ್ ಟಕ್ ಸ್ಪಂದಿಸೊ ‘ಮೈಕ್ರೊಡಕ್’</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a06.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ನವೆಂಬರ್ 5</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಕಾರು ಕಾರು... ಹಾರುವ ಕಾರು</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a07.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಅಕ್ಟೋಬರ್ 29</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ವಂಡರ್; ವಂಡರ್‌ಫುಲ್‌...</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><span class="freebadge freebadge--free freebadge-float">ಉಚಿತ</span><img src="img/a08.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ನ್ಯೂರಾಲಿಂಕ್ ಮೈಲುಗಲ್ಲು</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><span class="srow-fb"><img src="img/nandi-cream.png" alt="" aria-hidden="true" /></span></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಅಕ್ಟೋಬರ್ 22</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಮುಖ್ಯಪುಟ</span>
-            <span class="srow-hl">ಕೃಷಿ ಪ್ರವಾಸ ಹೋಗುವ ಮುನ್ನ...</span>
-            <span class="srow-meta">5 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a10.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಅಕ್ಟೋಬರ್ 15</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಡಾಟ್ಸ್‌; ಎಐ ಜಗತ್ತಿನ ಹೊಸ ಏಜೆಂಟ್</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a11.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಅಕ್ಟೋಬರ್ 8</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಪೇಪರ್ ಬ್ಯಾಟರಿ! ದೇಹದಲ್ಲೇ ಕರಗುವ ವೈದ್ಯಕೀಯ ತಂತ್ರಜ್ಞಾನ</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a12.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಅಕ್ಟೋಬರ್ 1</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">27 ಬಿಡುಗಡೆ: ಮತ್ತೆ ಸಿಹಿ ಕೊಟ್ಟ ಆ್ಯಪಲ್</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a13.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಸೆಪ್ಟೆಂಬರ್ 24</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಮೆಟಾ ಮ್ಯೂಸ್ ಪರ್ಸನಲ್ ಎಐ ಏಜೆಂಟ್</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a14.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಸೆಪ್ಟೆಂಬರ್ 17</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಟೆಂಪಲ್ ಮೆದುಳಿಗೆ ಕೈಹಾಕುವ ಸಾಧನ</span>
-            <span class="srow-meta">1 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a15.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಸೆಪ್ಟೆಂಬರ್ 3</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಮೈಕಾಲ್‌ಗೆ ಹೊಸ ರೂಪ</span>
-            <span class="srow-meta">1 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a16.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಆಗಸ್ಟ್ 20</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main">
-            <span class="srow-hl">ವಿ2ವಿ ಕಡ್ಡಾಯ ಅಪಘಾತ ತಡೆಗೆ ಹೊಸ ಅಸ್ತ್ರ</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a17.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಆಗಸ್ಟ್ 13</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಬಿಟ್‌ಚಾಟ್ ಬ್ಯಾನ್ ಪ್ರತಿಭಟನಾ ಅಸ್ತ್ರವಾಗಿದ್ದೇ ಕಾರಣವೇ!</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a18.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಆಗಸ್ಟ್ 6</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main">
-            <span class="srow-hl">ತುರ್ತು ಸಂಪರ್ಕಕ್ಕೆ; ‘ಸ್ಯಾಟಲೈಟ್’ ಫೋನ್</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a19.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಜುಲೈ 16</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ನೀರೊಳಗಣ ಡೇಟಾ ಲೋಕ</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a20.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಜುಲೈ 9</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ನಮ್ಮ ಗೈಡ್ ಡೆವಲಪ್‌ಗೆ ಆಹ್ವಾನ</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><img src="img/a21.jpg" alt="" loading="lazy" /></span>
-        </a>
-        <div class="sgroup"><span class="sgroup-label">ಜನವರಿ 1</span></div>
-        <a class="srow" href="#">
-          <span class="srow-main"><span class="srow-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
-            <span class="srow-hl">ಯುಎಸ್‌ಬಿ ಕಾಂಡೋಮ್ ಡೇಟಾ ಹರಿವು ನಿಯಂತ್ರಕ</span>
-            <span class="srow-meta">2 ನಿಮಿಷ</span>
-          </span>
-          <span class="srow-thumb"><span class="srow-fb"><img src="img/nandi-cream.png" alt="" aria-hidden="true" /></span></span>
-        </a>
+      <h2 class="rlist-h">ಡಿಸೆಂಬರ್ 17</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><span class="rrow-thumb arow-fb"><img src="img/nandi-cream.png" alt="" aria-hidden="true" /></span><span class="rrow-copy"><strong>ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಹೊಸ ರೂಪ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">1 ನಿಮಿಷ</span></a>
       </div>
-    </section>
-
-    <aside class="auth-promo">
-      <span class="auth-promo-txt">ಈ ಲೇಖನಗಳು ಮುದ್ರಿತ ಸಂಚಿಕೆಗಳಲ್ಲಿ — ಪುಟ ತಿರುಗಿಸಿ ಓದಲು ಗ್ರಂಥಾಲಯ ನೋಡಿ</span>
-      <a class="auth-promo-cta" href="../library/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <h2 class="rlist-h">ಡಿಸೆಂಬರ್ 10</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a01.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಸೂಪರ್‌ ಇಂಟೆಲಿಜೆನ್ಸ್ ನಮ್ಮನ್ನು ಮೀರಿಸುವ ತಂತ್ರಜ್ಞಾನ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">1 ನಿಮಿಷ</span></a>
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a02.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಸಮತೆ ಸಾರುವ ಮದುವೆ</strong></span><span class="rrow-meta">5 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಡಿಸೆಂಬರ್ 3</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a03.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಸಿಇ-25ಎ ಎಲೆಕ್ಟ್ರಿಕ್ ವಿಮಾನವಿದು!</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">1 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ನವೆಂಬರ್ 26</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a04.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>‘ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್‌’ನಲ್ಲಿ ಹೊಸ ಕ್ರಾಂತಿ!</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">1 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ನವೆಂಬರ್ 19</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a05.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಮೈಕ್ರೊ ಸೆಲ್, ಫೆಮ್ಟೋಸೆಲ್ ವೇಗದ 4ಜಿಗೆ ತಲುಪಿಸುವ ಸಾಧನಗಳಿವು</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ನವೆಂಬರ್ 12</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a06.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಟಕ್ ಟಕ್ ಸ್ಪಂದಿಸೊ ‘ಮೈಕ್ರೊಡಕ್’</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ನವೆಂಬರ್ 5</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a07.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಕಾರು ಕಾರು... ಹಾರುವ ಕಾರು</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಅಕ್ಟೋಬರ್ 29</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a08.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ವಂಡರ್; ವಂಡರ್‌ಫುಲ್‌...</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+        <a class="rrow" href="../article-paywall/"><span class="rrow-thumb arow-fb"><img src="img/nandi-cream.png" alt="" aria-hidden="true" /></span><span class="rrow-copy"><strong>ನ್ಯೂರಾಲಿಂಕ್ ಮೈಲುಗಲ್ಲು</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಅಕ್ಟೋಬರ್ 22</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a10.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಕೃಷಿ ಪ್ರವಾಸ ಹೋಗುವ ಮುನ್ನ...</strong><small>ಮುಖ್ಯಪುಟ</small></span><span class="rrow-meta">5 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಅಕ್ಟೋಬರ್ 15</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a11.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಡಾಟ್ಸ್‌; ಎಐ ಜಗತ್ತಿನ ಹೊಸ ಏಜೆಂಟ್</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಅಕ್ಟೋಬರ್ 8</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a12.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಪೇಪರ್ ಬ್ಯಾಟರಿ! ದೇಹದಲ್ಲೇ ಕರಗುವ ವೈದ್ಯಕೀಯ ತಂತ್ರಜ್ಞಾನ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಅಕ್ಟೋಬರ್ 1</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a13.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>27 ಬಿಡುಗಡೆ: ಮತ್ತೆ ಸಿಹಿ ಕೊಟ್ಟ ಆ್ಯಪಲ್</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಸೆಪ್ಟೆಂಬರ್ 24</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a14.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಮೆಟಾ ಮ್ಯೂಸ್ ಪರ್ಸನಲ್ ಎಐ ಏಜೆಂಟ್</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಸೆಪ್ಟೆಂಬರ್ 17</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a15.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಟೆಂಪಲ್ ಮೆದುಳಿಗೆ ಕೈಹಾಕುವ ಸಾಧನ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">1 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಸೆಪ್ಟೆಂಬರ್ 3</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a16.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಮೈಕಾಲ್‌ಗೆ ಹೊಸ ರೂಪ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">1 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಆಗಸ್ಟ್ 20</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a17.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ವಿ2ವಿ ಕಡ್ಡಾಯ ಅಪಘಾತ ತಡೆಗೆ ಹೊಸ ಅಸ್ತ್ರ</strong></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಆಗಸ್ಟ್ 13</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a18.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ಬಿಟ್‌ಚಾಟ್ ಬ್ಯಾನ್ ಪ್ರತಿಭಟನಾ ಅಸ್ತ್ರವಾಗಿದ್ದೇ ಕಾರಣವೇ!</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಆಗಸ್ಟ್ 6</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a19.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ತುರ್ತು ಸಂಪರ್ಕಕ್ಕೆ; ‘ಸ್ಯಾಟಲೈಟ್’ ಫೋನ್</strong></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಜುಲೈ 16</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a20.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ನೀರೊಳಗಣ ಡೇಟಾ ಲೋಕ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಜುಲೈ 9</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><img class="rrow-thumb" src="img/a21.jpg" alt="" loading="lazy" /><span class="rrow-copy"><strong>ನಮ್ಮ ಗೈಡ್ ಡೆವಲಪ್‌ಗೆ ಆಹ್ವಾನ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+      <h2 class="rlist-h">ಜನವರಿ 1</h2>
+      <div class="rlist">
+        <a class="rrow" href="../article-paywall/"><span class="rrow-thumb arow-fb"><img src="img/nandi-cream.png" alt="" aria-hidden="true" /></span><span class="rrow-copy"><strong>ಯುಎಸ್‌ಬಿ ಕಾಂಡೋಮ್ ಡೇಟಾ ಹರಿವು ನಿಯಂತ್ರಕ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
+      </div>
+    <aside class="pg-note">
+      <span>ಈ ಲೇಖನಗಳು ಮುದ್ರಿತ ಸಂಚಿಕೆಗಳಲ್ಲಿ — ಪುಟ ತಿರುಗಿಸಿ ಓದಲು ಗ್ರಂಥಾಲಯ ನೋಡಿ</span>
+      <a href="../library/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
     </aside>
   </main>
 
@@ -310,6 +172,6 @@
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
     }
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
