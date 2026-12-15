@@ -19,54 +19,13 @@ body { margin: 0; font-family: var(--sans); background: var(--surround); overflo
 .zoom-host:active { cursor: grabbing; }
 .zoom-page { position: relative; margin-top: -6%; transform-origin: center top; transform: scale(var(--z, 1.6)); transition: transform .3s ease; will-change: transform; }
 
-/* ----------------------------------------------------------------------------
-   Representative page — a vector composition that stands in for the gated page
-   scan and stays crisp at any zoom (the whole point of an HD view). Always
-   light "paper", sized in container units so type scales with the page.
-   ---------------------------------------------------------------------------- */
-.zoom-page .rep-page {
-  position: relative; container-type: inline-size;
-  width: min(560px, 62vw); aspect-ratio: 699 / 983; box-sizing: border-box;
-  padding: 5.4% 5.8% 4.4%; display: flex; flex-direction: column; overflow: hidden;
-  background: #FBF8F1; color: #1b1613; font-family: var(--sans);
-  box-shadow: 0 10px 40px rgba(0,0,0,.28);
-}
-.zoom-page .rp-folio {
-  display: flex; justify-content: space-between; align-items: center;
-  border-bottom: 1.4px solid #7a1420; padding-bottom: 1.4cqw; margin-bottom: 3.4cqw;
-  font-size: 2.4cqw; letter-spacing: .04em; color: #7a1420; font-weight: 600;
-}
-.zoom-page .rp-mast { font-family: var(--display); font-weight: 800; letter-spacing: .02em; }
-.zoom-page .rp-pno  { font-variant-numeric: tabular-nums; }
-.zoom-page .rp-hl {
-  font-family: var(--display); font-weight: 800; color: #1b1613;
-  font-size: 5.6cqw; line-height: 1.16; margin: 0 0 2.2cqw; text-wrap: balance;
-}
-.zoom-page .rp-byline {
-  font-size: 2.6cqw; color: #7a1420; font-weight: 600; margin: 0 0 3cqw;
-  border-left: 2px solid #c9a24b; padding-left: 2cqw;
-}
-.zoom-page .rp-dek {
-  font-family: var(--serif); font-weight: 600; color: #3a2d26;
-  font-size: 3cqw; line-height: 1.42; margin: 0 0 3cqw;
-}
-.zoom-page .rp-fig { margin: 0 0 3.4cqw; }
-.zoom-page .rp-fig img { width: 100%; height: auto; display: block; border-radius: 2px; }
-.zoom-page .rp-cols {
-  flex: 1; min-height: 0; overflow: hidden; columns: 2; column-gap: 5.5cqw;
-  font-family: var(--serif); font-size: 2.75cqw; line-height: 1.5; color: #241d19; text-align: justify;
-}
-.zoom-page .rp-cols p { margin: 0 0 1em; }
-.zoom-page .rp-tag {
-  position: absolute; bottom: 2.6%; right: 4%;
-  font-family: var(--sans); font-size: 2cqw; letter-spacing: .04em;
-  color: #8a7558; background: rgba(255,255,255,.72);
-  padding: .5cqw 1.6cqw; border-radius: 999px; border: 1px solid rgba(138,117,88,.3);
-}
+/* The real full-resolution page: fixed width, natural height — never cropped. */
+.zoom-img { display: block; width: min(560px, 62vw); height: auto; object-fit: contain; background: var(--surround-2); box-shadow: 0 10px 40px rgba(0,0,0,.28); }
 
-/* an article hotspot projected onto the HD page */
-.zoom-hotspot { position: absolute; left: 7%; top: 44%; width: 86%; height: 26%; border: 1px solid transparent; border-radius: 3px; cursor: pointer; transition: background .15s, border-color .15s; }
-.zoom-hotspot:hover { background: rgba(122,19,32,.14); border-color: rgba(122,19,32,.55); }
+/* An article hotspot projected onto the HD page (positions come from coords.json) */
+.zoom-hotspot { position: absolute; border: 1px solid transparent; border-radius: 3px; cursor: pointer; transition: background .15s, border-color .15s; }
+.zoom-hotspot:hover, .zoom-hotspot:focus-visible { background: rgba(var(--accent-rgb), .14); border-color: rgba(var(--accent-rgb), .55); outline: none; }
+.zoom-hint[hidden] { display: none; }
 
 .zoom-close {
   position: absolute; top: 14px; right: 16px; z-index: 2;

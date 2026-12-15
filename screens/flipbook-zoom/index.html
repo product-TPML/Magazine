@@ -26,42 +26,25 @@
       <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
     </span>
     <span class="spacer"></span>
-    <a href="../flipbook-reader/">← Reader (F1)</a>
+    <a id="zoomBack" href="../flipbook-reader/">← Reader (F1)</a>
     <a href="../../index.html">← All mocks</a>
   </div>
 
   <!-- Full-screen deep-zoom overlay (emagazine ZoomViewer.tsx) -->
   <div class="zoom-overlay" role="dialog" aria-modal="true" aria-label="ಝೂಮ್ ನೋಟ">
-    <span class="zoom-badge"><b>HD</b> ಸ್ಪಷ್ಟ ನೋಟ · ಪುಟ 18</span>
+    <span class="zoom-badge"><b>HD</b> ಸ್ಪಷ್ಟ ನೋಟ · <span id="zoomPno">ಪುಟ</span></span>
 
     <div class="zoom-host">
       <div class="zoom-page" id="zoomPage">
-        <!-- The real page SCAN (and its DZI tiles) is the paywalled asset, gated
-             403 for guests. This mock zooms a REPRESENTATIVE page composed from
-             already-public content — the real page-50 article — which, being
-             vector HTML, stays crisp at any zoom (a truer "HD" demo than an
-             upscaled raster would be). Clearly tagged representative. -->
-        <div class="rep-page" role="img" aria-label="ಪುಟ 18 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ (HD)">
-          <div class="rp-folio"><span class="rp-sec">ಮುಖಪುಟ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">18</span></div>
-          <h2 class="rp-hl">ನಲವತ್ತರ ಮನ್ವಂತರ</h2>
-          <div class="rp-byline">ಸುಮಲತಾ ಎನ್.</div>
-          <p class="rp-dek">ಮಹಿಳೆಯರ ನಲವತ್ತನೇ ವಯಸ್ಸಿನ ದೈಹಿಕ ಮತ್ತು ಮಾನಸಿಕ ಬದಲಾವಣೆಗಳು ಹಾಗೂ ಅವುಗಳ ನಿರ್ವಹಣೆ.</p>
-          <figure class="rp-fig"><img src="img/hero.jpg" alt="" loading="eager" /></figure>
-          <div class="rp-cols">
-            <p>ನಲವತ್ತರ ಹೊಸ್ತಿಲಲ್ಲಿ ಹೆಣ್ಣಿನ ದೇಹ ಹಲವು ಬದಲಾವಣೆಗಳಿಗೆ ಒಳಗಾಗುತ್ತದೆ. ಹಾರ್ಮೋನ್‌ಗಳ ಏರಿಳಿತ, ಆಯಾಸ, ನಿದ್ರಾಹೀನತೆ ಈ ವಯಸ್ಸಿನಲ್ಲಿ ಸಾಮಾನ್ಯ.</p>
-            <p>ಸಮತೋಲನ ಆಹಾರ, ನಿಯಮಿತ ವ್ಯಾಯಾಮ ಮತ್ತು ಸಾಕಷ್ಟು ವಿಶ್ರಾಂತಿ ಈ ಹಂತವನ್ನು ಸುಲಭವಾಗಿ ದಾಟಲು ನೆರವಾಗುತ್ತವೆ.</p>
-            <p>ಮಾನಸಿಕ ಆರೋಗ್ಯಕ್ಕೂ ಅಷ್ಟೇ ಗಮನ ನೀಡಬೇಕು. ಒತ್ತಡ ನಿರ್ವಹಣೆ, ಧ್ಯಾನ, ಹವ್ಯಾಸಗಳು ಮನಸ್ಸಿಗೆ ನೆಮ್ಮದಿ ತರುತ್ತವೆ.</p>
-            <p>ಕುಟುಂಬದ ಬೆಂಬಲ ಮತ್ತು ವೈದ್ಯರ ಸಕಾಲಿಕ ಸಲಹೆ ಈ ಮನ್ವಂತರವನ್ನು ಆರೋಗ್ಯಕರವಾಗಿ ದಾಟಲು ದಾರಿದೀಪ.</p>
-          </div>
-          <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
-        </div>
-        <!-- an article hotspot projected onto the HD page -->
-        <a class="zoom-hotspot" href="../article-paywall/" aria-label="ಲೇಖನ ಓದಿ" title="ಓದಲು ಟ್ಯಾಪ್ ಮಾಡಿ"></a>
+        <!-- The real full-resolution page scan (shared/editions), never cropped. In
+             production this is the OpenSeadragon DZI deep-zoom, gated by entitlement.
+             Article hotspots (from coords.json) are projected onto it by mock.js. -->
+        <img class="zoom-img" id="zoomImg" alt="" />
       </div>
     </div>
 
     <!-- OSD streams DZI tiles here; the hint shows when the page carries hotspots -->
-    <div class="zoom-hint">ಓದಲು ಲೇಖನದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ</div>
+    <div class="zoom-hint" id="zoomHint" hidden>ಓದಲು ಲೇಖನದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ</div>
 
     <div class="zoom-buttons">
       <button onclick="zoomBy(1.5)" aria-label="ಝೂಮ್ ಹೆಚ್ಚಿಸಿ">
@@ -75,11 +58,12 @@
       </button>
     </div>
 
-    <button class="zoom-close" onclick="location.href='../flipbook-reader/'" aria-label="ಮುಚ್ಚಿ">
+    <button class="zoom-close" id="zoomClose" onclick="location.href=this.dataset.href || '../flipbook-reader/'" aria-label="ಮುಚ್ಚಿ">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 
+  <script src="../../shared/edition-data.js"></script>
   <script src="mock.js"></script>
 </body>
 </html>

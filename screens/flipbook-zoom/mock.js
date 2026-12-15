@@ -15,3 +15,37 @@ function setTheme(mode) {
   if (mode === 'system') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', mode);
 }
+
+// Real page (shared/editions): ?ed=KEY&p=N, default the first page after the index
+// page. Article hotspots come from coords.json.
+(function () {
+  const V = window.VSEdition, q = new URLSearchParams(location.search);
+  const ed0 = q.get('ed');
+  if (ed0 && /^(SU|MY)-/.test(ed0)) document.documentElement.dataset.pub = V.pubOf(ed0);
+  const key = V.editionFor(document.documentElement.dataset.pub);
+  V.load(key).then((ed) => {
+    const asked = parseInt(q.get('p'), 10);
+    const n = Math.max(1, Math.min(ed.pages.length, asked > 0 ? asked : ed.indexPage + 1));
+    const pg = ed.pages[n - 1];
+    const img = document.getElementById('zoomImg');
+    img.src = pg.src; img.alt = 'ಪುಟ ' + n;
+    document.getElementById('zoomPno').textContent = 'ಪುಟ ' + n;
+    const back = '../flipbook-reader/?ed=' + key + '&p=' + n;
+    document.getElementById('zoomBack').href = back;
+    document.getElementById('zoomClose').dataset.href = back;
+    const host = document.getElementById('zoomPage');
+    pg.hot.forEach((h) => {
+      const a = document.createElement('a');
+      a.className = 'zoom-hotspot';
+      a.href = '../article-paywall/?ed=' + key + '&id=' + h.id;
+      a.style.cssText = 'top:' + h.top + ';left:' + h.left + ';width:' + h.width + ';height:' + h.height;
+      const t = ed.articles[h.id] && ed.articles[h.id].title;
+      a.setAttribute('aria-label', 'ಲೇಖನ ಓದಿ' + (t ? ': ' + t : '')); a.title = 'ಓದಲು ಟ್ಯಾಪ್ ಮಾಡಿ';
+      host.appendChild(a);
+    });
+    document.getElementById('zoomHint').hidden = pg.hot.length === 0;
+  }).catch((e) => {
+    console.warn(e);
+    document.getElementById('zoomPno').textContent = 'ಪುಟ ಲೋಡ್ ಆಗಲಿಲ್ಲ — ಸ್ಥಳೀಯ ಸರ್ವರ್ ಮೂಲಕ ತೆರೆಯಿರಿ';
+  });
+})();
