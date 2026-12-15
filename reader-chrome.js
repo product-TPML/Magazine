@@ -130,7 +130,48 @@
     document.body.setAttribute('data-plans', plans);
     document.querySelectorAll('.mockbar [data-plans]').forEach(function (b) { b.classList.toggle('on', b.dataset.plans === plans); });
   }
-  function init() { build(); applyQuery(); }
+  // MOCK-ONLY: the Mockbar can be dragged by its title and remembers where it was
+  // left (all screens share the spot). Double-click the title to send it back.
+  function dragMockbar() {
+    var bar = document.querySelector('.mockbar'), handle = bar && bar.querySelector('strong');
+    if (!handle) return;
+    var KEY = 'mockbar-pos';
+    handle.style.cursor = 'move'; handle.style.touchAction = 'none'; handle.title = 'Drag to move · double-click to reset';
+    function place(x, y) {
+      var r = bar.getBoundingClientRect();
+      x = Math.max(4, Math.min(x, innerWidth - r.width - 4));
+      y = Math.max(4, Math.min(y, innerHeight - r.height - 4));
+      bar.style.left = x + 'px'; bar.style.top = y + 'px'; bar.style.right = 'auto'; bar.style.bottom = 'auto';
+      return { x: x, y: y };
+    }
+    try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) place(saved.x, saved.y); } catch (e) {}
+    var start = null;
+    handle.addEventListener('pointerdown', function (e) {
+      var r = bar.getBoundingClientRect();
+      start = { px: e.clientX, py: e.clientY, x: r.left, y: r.top, moved: false };
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener('pointermove', function (e) {
+      if (!start) return;
+      var dx = e.clientX - start.px, dy = e.clientY - start.py;
+      if (!start.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+      start.moved = true;
+      start.pos = place(start.x + dx, start.y + dy);
+    });
+    handle.addEventListener('pointerup', function () {
+      if (start && start.moved && start.pos) localStorage.setItem(KEY, JSON.stringify(start.pos));
+      start = null;
+    });
+    handle.addEventListener('dblclick', function () {
+      localStorage.removeItem(KEY);
+      bar.style.left = bar.style.top = bar.style.right = bar.style.bottom = '';
+    });
+    addEventListener('resize', function () {
+      if (bar.style.left) place(parseFloat(bar.style.left), parseFloat(bar.style.top));
+    });
+  }
+
+  function init() { build(); applyQuery(); dragMockbar(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
