@@ -280,3 +280,32 @@ body[data-reader="sub"]    .r-meter   { display: none !important; }
 .red-card small { font-size: 12.5px; color: var(--muted); }
 .red-card.is-current small { color: var(--accent); font-weight: 600; }
 .red-all { display: inline-flex; align-items: center; min-height: 44px; margin: 12px 8px 0; color: var(--accent); font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+
+/* ── Walls fit one screen on phones (.rfold: article walls, magazine page wall) ──
+   Plans become compact rows (name + price | short button), the badge sits on the
+   card's top edge, and secondary lines drop out. */
+@media (max-width: 599px) {
+  .rfold { gap: 8px; padding: 14px 14px 16px; }
+  .rfold .rpay-title { font-size: 17px; line-height: 1.35; }
+  .rfold .rpay-lede { font-size: 13.5px; line-height: 1.4; }
+  .rfold .rpay-chip { margin-bottom: -2px; }
+  .rfold .rpay-benefits:not(.rpay-benefits--icons) { display: none; }
+  .rfold .rpay-benefits--icons { gap: 4px; font-size: 13.5px; }
+  .rfold .rpay-benefits--icons li::before { width: 20px; height: 18px; }
+  .rfold .rpay-cta { margin-top: 0; }
+  .rfold .rpay-or { margin: 0; }
+  .rfold .rpay-sub-h { display: none; }
+  .rfold .rpay-plans { gap: 8px; }
+  body:not([data-plans="1"]) .rfold .rpay-plans { padding-top: 8px; }
+  .rfold .rplan { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 8px 8px 8px 12px; }
+  .rfold .rplan-badge { position: absolute; top: -10px; left: 10px; padding: 0 8px; }
+  .rfold .rplan-name { grid-column: 1; font-size: 14px; white-space: nowrap; }
+  .rfold .rplan-price { grid-column: 1; font-size: 17px; white-space: nowrap; }
+  .rfold .rplan-note { display: none; }
+  .rfold .rplan-cta { grid-column: 2; grid-row: 1 / span 2; margin: 0; min-height: 44px; padding: 0 14px; font-size: 14px; }
+  .rfold .rplan-cta::before { display: none; }
+  .rfold .rplan-cta-x { display: none; }
+  .rfold .rpay-all { min-height: 44px; }
+}
+/* Very short phones: drop the explanation line too. */
+@media (max-width: 599px) and (max-height: 600px) { .rfold .rpay-lede { display: none; } }
