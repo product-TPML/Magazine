@@ -135,6 +135,13 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
 .rpay-benefits { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 14.5px; line-height: 1.4; }
 .rpay-benefits li { display: flex; gap: 10px; align-items: flex-start; }
 .rpay-benefits li::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--cta-gold-text); }
+/* Paid-paywall benefits carry the reader's icons in place of the gold bullet. */
+.rpay-benefits--icons { gap: 12px; }
+.rpay-benefits--icons li { align-items: center; }
+.rpay-benefits--icons li::before { width: 26px; height: 24px; margin: 0; border-radius: 0; background: center / contain no-repeat; }
+.rpay-benefits--icons .rb-stories::before { background-image: url("shared/img/icon-premium-stories.svg"); }
+.rpay-benefits--icons .rb-epaper::before { background-image: url("shared/img/icon-epaper.svg"); }
+.rpay-benefits--icons .rb-adlite::before { background-image: url("shared/img/icon-ad-lite.svg"); }
 .rpay-plans { display: grid; gap: 10px; }
 body[data-plans="1"] .rplan--second { display: none; }
 .rplan { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md); background: rgba(255,255,255,.08); border: 1px solid rgba(255,211,77,.45); }
