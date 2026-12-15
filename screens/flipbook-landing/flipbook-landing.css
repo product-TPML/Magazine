@@ -1,105 +1,65 @@
 /* ============================================================================
-   flipbook-landing.css — F2 Flipbook landing (Sudha). Ported byte-faithful from
-   the emagazine's own landing: emagazine/src/components/Home.tsx markup +
-   emagazine/src/styles.css ".home-*" rules. Like the flipbook-reader screen it
-   CONSUMES the shared tokens (../../tokens.css, data-pub="su") instead of the
-   emagazine :root block; the one emagazine-only alias --accent-2 is mapped to
-   --gold here. Stitch-back: copy these rules into emagazine/src/styles.css.
-   This screen has no production footer and is not the full-viewport reader, so
-   the themed .mockfoot (from mock.css) sits inside the .home scroll container.
+   flipbook-landing.css — F2 Flipbook landing (Sudha e-magazine), restyled in the
+   Product Team reader's look:
+     • header + menu — shared reader-chrome.css / reader-chrome.js
+     • current-edition hero and past-edition cards — patterns copied from
+       screens/home/home.css (.hhero → .fhero) and the shared .rcard
+     • footer — themed .mockfoot from mock.css
+   Tokens from tokens.css (data-pub="su"); base.css carries the reset.
+   Mobile first: base CSS for ~375px, then min-width queries.
    ============================================================================ */
 
-/* app = the global dark util strip (desktop) + the landing, which fills the rest
-   and scrolls. Production renders <div class="app">{utilBar}<Home/></div> on the
-   bare slug, so the landing carries the same shared top strip as the reader. */
-.app { height: 100%; display: flex; flex-direction: column; }
-.app > .home { flex: 1 1 auto; min-height: 0; }
+/* ── Layout: centred column ─────────────────────────────────────────────── */
+.wrap { max-width: 960px; margin: 0 auto; padding: 12px 12px 40px; }
+.fl { display: grid; gap: 20px; }
 
-/* ── Global dark utility strip (shared with the reader + the web edition). The
-   util-bar grounds stay as production hardcodes (DESIGN-STANDARDS §7). Desktop
-   only — hidden on a phone, exactly as production hides it on touch. */
-.util { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 7px 22px; font-family: var(--font); font-size: 12px; background: #2B1014; color: #EBD9AE; }
-:root[data-pub="my"] .util { background: #0A2C3C; color: #CFE6EF; }
-.util-brand { opacity: .8; letter-spacing: .04em; }
-.util-links { display: flex; gap: 20px; }
-.util-links a { color: inherit; font-weight: 600; opacity: .9; text-decoration: none; }
-.util-links a:hover { opacity: 1; }
-@media (max-width: 640px) { .util { display: none; } }
+/* ── Current edition ────────────────────────────────────────────────────── */
+.fhero {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: center;
+  padding: 16px; border-radius: 12px; color: var(--bar-ink);
+  background: linear-gradient(132deg, var(--bar-deep) 37.64%, var(--bar) 91.6%);
+  box-shadow: 0 10px 26px rgba(0,0,0,.16);
+}
+.fhero-cover { display: block; width: min(100%, 300px); border-radius: 6px; }
+/* Cover art is never cropped: natural ratio, scaled to the column. */
+.fhero-cover img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.fhero-cover:focus-visible { outline: 3px solid var(--cta-gold-text); outline-offset: 3px; }
+.fhero-copy { display: grid; gap: 8px; width: 100%; min-width: 0; }
+.fhero-eyebrow { margin: 0; color: var(--cta-gold-text); font-family: var(--display); font-size: 13px; font-weight: 600; }
+.fhero-title { display: grid; margin: 0; color: var(--bar-ink); font-family: var(--headline); font-size: 21px; font-weight: 600; line-height: 1.2; }
+.fhero-title span { font-family: var(--sans); font-size: 14.5px; font-weight: 400; opacity: .9; }
+.fhero-read {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 2px;
+  border-radius: var(--r-md); background: #FFFFFF; color: var(--bar);
+  font-family: var(--sans); font-size: 16px; font-weight: 600; text-decoration: none;
+}
+.fhero-read:hover { filter: brightness(.96); }
+.fhero-read:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 
-/* ── Landing cover wall (bare slug) ─────────────────────── */
-.home { height: 100%; overflow-y: auto; background: var(--surround); color: var(--ink); -webkit-overflow-scrolling: touch; }
-.home-top {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
-  padding: 12px 20px; background: var(--bar); border-bottom: 2px solid var(--gold);
-  position: sticky; top: 0; z-index: 5;
-}
-.home-back { justify-self: start; color: var(--bar-ink); text-decoration: none; font-size: 13px; opacity: .9; white-space: nowrap; }
-.home-back:hover { opacity: 1; }
-.home-brand { justify-self: center; display: flex; align-items: center; }
-.home-brand .mast-logo { height: 42px; width: auto; display: block; }
-.home-brand .mast-title { font-family: var(--display); font-weight: 700; font-size: 26px; color: var(--bar-ink); }
-.home-top-spacer { justify-self: end; }
+/* Contents of the issue — quiet rows under the Read button. */
+.fhero-toc { margin-top: 8px; }
+.fhero-k { display: block; padding-bottom: 6px; color: var(--cta-gold-text); font-family: var(--display); font-size: 13px; font-weight: 600; }
+.fhero-toc ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.fhero-toc li { display: grid; gap: 2px; padding: 9px 0; border-top: 1px solid rgba(var(--bar-ink-rgb), .22); }
+.fhero-tk { color: var(--cta-gold-text); font-family: var(--display); font-size: 12px; font-weight: 600; }
+.fhero-hl { font-family: var(--headline); font-size: 15px; font-weight: 600; line-height: 1.35; }
+.fhero-by { font-family: var(--sans); font-size: 13px; opacity: .85; }
 
-.home-hero {
-  display: flex; gap: clamp(20px, 5vw, 56px); align-items: center;
-  max-width: 1000px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) 24px;
-  cursor: pointer; text-align: left; background: none; border: 0; width: 100%;
-  text-decoration: none; color: inherit;
-}
-.home-hero-cover {
-  flex: 0 0 auto; width: clamp(200px, 34vw, 340px); aspect-ratio: 3 / 4;
-  border-radius: 8px; overflow: hidden; background: var(--surround-2);
-  box-shadow: 0 20px 50px rgba(var(--accent-rgb),.28); outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.home-hero:hover .home-hero-cover { transform: translateY(-4px); box-shadow: 0 26px 60px rgba(var(--accent-rgb),.38); }
-.home-hero-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.home-hero-meta { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-.home-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.home-hero-title { font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 4vw, 40px); line-height: 1.1; color: var(--ink); text-wrap: balance; }
-.home-toc { max-width: 46ch; text-align: left; }
-.home-toc-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
-.home-toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.home-toc li { font-family: var(--serif); font-size: 15.5px; line-height: 1.35; color: var(--ink); }
-.home-toc-kicker { display: inline-block; font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-right: 7px; vertical-align: 1px; }
-.home-toc-title { font-weight: 600; }
-.home-toc-byline { color: var(--muted); font-family: var(--font); font-size: 13.5px; font-weight: 500; }
-.home-read {
-  margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px;
-  border: 0; border-radius: 999px; background: var(--accent); color: var(--on-ink); cursor: pointer;
-  font-family: var(--font); font-size: 15px; font-weight: 700; box-shadow: 0 6px 20px rgba(var(--accent-rgb),.4);
-  text-decoration: none;
-}
-.home-read:hover { filter: brightness(1.08); }
+/* ── Past editions: reader edition cards ────────────────────────────────── */
+.farch .rlist-h { margin-top: 4px; }
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fgrid .rcard strong { font-size: 13px; }
+.rcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.home-archive { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
-.home-archive-title {
-  font-family: var(--serif); font-weight: 700; font-size: 18px; color: var(--ink);
-  padding: 18px 0; border-top: 1px solid var(--line); margin: 0 0 20px;
-}
-.home-archive-title span { font-family: var(--font); font-weight: 600; font-size: 11px; color: var(--muted); margin-left: 9px; letter-spacing: .06em; text-transform: uppercase; }
-.home-grid { display: grid; gap: 24px 18px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.home-cell { display: flex; flex-direction: column; gap: 8px; padding: 0; background: none; border: 0; cursor: pointer; text-align: center; color: inherit; font: inherit; text-decoration: none; }
-.home-cell-cover {
-  aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: var(--surround-2);
-  box-shadow: 0 6px 18px rgba(var(--accent-rgb),.16); outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.home-cell:hover .home-cell-cover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(var(--accent-rgb),.28); }
-.home-cell-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.home-cell-date { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-
-@media (max-width: 640px) {
-  .home-hero { flex-direction: column; text-align: center; align-items: center; gap: 12px; padding: 14px 20px 18px; }
-  .home-hero-cover { width: 188px; }
-  .home-hero-meta { align-items: center; gap: 9px; }
-  .home-eyebrow { font-size: 11px; }
-  .home-hero-title { font-size: 24px; }
-  .home-toc { max-width: 100%; text-align: center; }
-  .home-toc ul { gap: 6px; }
-  .home-toc li { font-size: 14px; line-height: 1.3; }
-  .home-toc li:nth-child(n+4) { display: none; }
-  .home-read { height: 44px; margin-top: 2px; }
-  .home-archive-title { padding: 12px 0; margin-bottom: 14px; font-size: 16px; }
-  .home-archive { padding-bottom: 40px; }
+/* ── Tablet ─────────────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .wrap { padding: 24px 20px 48px; }
+  .fl { gap: 24px; }
+  .fhero { grid-template-columns: minmax(0, 340px) 1fr; justify-items: stretch; align-items: center; gap: 36px; padding: 28px; }
+  .fhero-cover { width: 100%; justify-self: center; }
+  .fhero-title { font-size: 32px; }
+  .fhero-title span { font-size: 17.5px; }
+  .fhero-read { justify-self: start; min-width: 224px; }
+  .fgrid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .fgrid .rcard strong { font-size: 14.5px; }
 }

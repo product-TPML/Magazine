@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="flipbook-landing.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body data-nav="emag">
+<body data-edition="ಡಿಸೆಂಬರ್ 17">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -30,153 +30,76 @@
     <a href="../../README.md">README →</a>
   </div>
 
-  <!-- The emagazine landing. Production renders <div class="app">{utilBar}<Home/></div>
-       on the bare slug, so the shared dark util strip sits above the landing (desktop
-       only). The .mockfoot sits INSIDE the .home scroll container so it scrolls into
-       view at the bottom. -->
-  <div class="app">
-    <div class="util">
-      <span class="util-brand">ಸುಧಾ · ಇ-ಮ್ಯಾಗಜಿನ್</span>
-      <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-        <a href="../home/">ವೆಬ್ ಆವೃತ್ತಿ</a>
-        <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-        <a href="#">ಪ್ರವೇಶ</a>
-      </nav>
-    </div>
-  <div class="home">
-    <header class="home-top">
-      <a class="home-back" href="../home/">← Web edition</a>
-      <div class="home-brand"><img class="mast-logo" src="img/masthead-su-dark.png" alt="ಸುಧಾ" /></div>
-      <span class="home-top-spacer"></span>
-    </header>
+  <main class="wrap fl">
 
-    <a class="home-hero" href="../flipbook-reader/" aria-label="17 December 2026 ಸಂಚಿಕೆ — ಓದಿ">
-      <div class="home-hero-cover"><img src="img/cover.jpg" alt="17 December 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="eager" /></div>
-      <div class="home-hero-meta">
-        <span class="home-eyebrow">ಈಗಿನ ಸಂಚಿಕೆ · Current issue</span>
-        <div class="home-hero-title">17 December 2026</div>
-        <div class="home-toc">
-          <span class="home-toc-label">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ · In this issue</span>
+    <!-- Current edition — cover at its natural ratio on the brand gradient, with
+         the issue's contents as list rows and the Read button. -->
+    <section class="fhero" aria-label="ಈಗಿನ ಸಂಚಿಕೆ">
+      <a class="fhero-cover" href="../flipbook-reader/" aria-label="17 December 2026 ಸಂಚಿಕೆ — ಓದಿ">
+        <img src="img/cover.jpg" alt="17 December 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="eager" />
+      </a>
+      <div class="fhero-copy">
+        <p class="fhero-eyebrow">ಈಗಿನ ಸಂಚಿಕೆ</p>
+        <h1 class="fhero-title">ಸುಧಾ ಇ-ಮ್ಯಾಗಜಿನ್<span>17 December 2026</span></h1>
+        <a class="fhero-read" href="../flipbook-reader/">ಈಗ ಓದಿ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <div class="fhero-toc">
+          <span class="fhero-k">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ</span>
           <ul>
-            <li><span class="home-toc-kicker">ಮುಖಪುಟ</span><span class="home-toc-title">ನಲವತ್ತರ ಮನ್ವಂತರ</span><span class="home-toc-byline"> — ಸುಮಲತಾ ಎನ್.</span></li>
-            <li><span class="home-toc-kicker">ಲೇಖನಗಳು</span><span class="home-toc-title">ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ! ಸೂರ್ಯ ಹತ್ತಿರವಿದ್ದರೂ ನಾವೇಕೆ ನಡುಗುತ್ತೇವೆ?</span><span class="home-toc-byline"> — ಚನಬಸನಗೌಡ ಎಸ್. ಪಾಟೀಲ</span></li>
-            <li><span class="home-toc-kicker">ಪ್ರವಾಸ</span><span class="home-toc-title">ಕಲಾಡಿಯ ಪುನರುತ್ಥಾನದ ಮಿಡಿಯುವ ಕಥನ</span></li>
-            <li><span class="home-toc-kicker">ಲೇಖನಗಳು</span><span class="home-toc-title">ಶುದ್ಧ ಆಹಾರ ಅರಿವಿನ 'ಲೆಮನ್ ಫಾರ್ಮ್'</span><span class="home-toc-byline"> — ಆನಂದತೀರ್ಥ ಪ್ಯಾಟಿ</span></li>
-            <li><span class="home-toc-kicker">ಫ್ಯಾಷನ್</span><span class="home-toc-title">ಶಾಲಿನ ಸುತ್ತಲೊಂದು ಬೆಚ್ಚನೆಯ ನೆನಪು</span><span class="home-toc-byline"> — ಸವಿತಾ ಶರತ್‌</span></li>
+            <li><span class="fhero-tk">ಮುಖಪುಟ</span><span class="fhero-hl">ನಲವತ್ತರ ಮನ್ವಂತರ</span><span class="fhero-by">ಸುಮಲತಾ ಎನ್.</span></li>
+            <li><span class="fhero-tk">ಲೇಖನಗಳು</span><span class="fhero-hl">ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ! ಸೂರ್ಯ ಹತ್ತಿರವಿದ್ದರೂ ನಾವೇಕೆ ನಡುಗುತ್ತೇವೆ?</span><span class="fhero-by">ಚನಬಸನಗೌಡ ಎಸ್. ಪಾಟೀಲ</span></li>
+            <li><span class="fhero-tk">ಪ್ರವಾಸ</span><span class="fhero-hl">ಕಲಾಡಿಯ ಪುನರುತ್ಥಾನದ ಮಿಡಿಯುವ ಕಥನ</span></li>
+            <li><span class="fhero-tk">ಲೇಖನಗಳು</span><span class="fhero-hl">ಶುದ್ಧ ಆಹಾರ ಅರಿವಿನ 'ಲೆಮನ್ ಫಾರ್ಮ್'</span><span class="fhero-by">ಆನಂದತೀರ್ಥ ಪ್ಯಾಟಿ</span></li>
+            <li><span class="fhero-tk">ಫ್ಯಾಷನ್</span><span class="fhero-hl">ಶಾಲಿನ ಸುತ್ತಲೊಂದು ಬೆಚ್ಚನೆಯ ನೆನಪು</span><span class="fhero-by">ಸವಿತಾ ಶರತ್‌</span></li>
           </ul>
         </div>
-        <span class="home-read">ಓದಿ · Read this issue</span>
-      </div>
-    </a>
-
-    <section class="home-archive">
-      <h2 class="home-archive-title">ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು <span>Past editions</span></h2>
-      <div class="home-grid">
-        <a class="home-cell" href="../flipbook-reader/" title="10 December 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261210.jpg" alt="10 December 2026" loading="lazy" /></div>
-          <span class="home-cell-date">10 December 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="3 December 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261203.jpg" alt="3 December 2026" loading="lazy" /></div>
-          <span class="home-cell-date">3 December 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="26 November 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261126.jpg" alt="26 November 2026" loading="lazy" /></div>
-          <span class="home-cell-date">26 November 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="19 November 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261119.jpg" alt="19 November 2026" loading="lazy" /></div>
-          <span class="home-cell-date">19 November 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="12 November 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261112.jpg" alt="12 November 2026" loading="lazy" /></div>
-          <span class="home-cell-date">12 November 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="5 November 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261105.jpg" alt="5 November 2026" loading="lazy" /></div>
-          <span class="home-cell-date">5 November 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="29 October 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261029.jpg" alt="29 October 2026" loading="lazy" /></div>
-          <span class="home-cell-date">29 October 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="22 October 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261022.jpg" alt="22 October 2026" loading="lazy" /></div>
-          <span class="home-cell-date">22 October 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="15 October 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261015.jpg" alt="15 October 2026" loading="lazy" /></div>
-          <span class="home-cell-date">15 October 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="8 October 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261008.jpg" alt="8 October 2026" loading="lazy" /></div>
-          <span class="home-cell-date">8 October 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="1 October 2026">
-          <div class="home-cell-cover"><img src="img/cov-20261001.jpg" alt="1 October 2026" loading="lazy" /></div>
-          <span class="home-cell-date">1 October 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="24 September 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260924.jpg" alt="24 September 2026" loading="lazy" /></div>
-          <span class="home-cell-date">24 September 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="17 September 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260917.jpg" alt="17 September 2026" loading="lazy" /></div>
-          <span class="home-cell-date">17 September 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="3 September 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260903.jpg" alt="3 September 2026" loading="lazy" /></div>
-          <span class="home-cell-date">3 September 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="20 August 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260820.jpg" alt="20 August 2026" loading="lazy" /></div>
-          <span class="home-cell-date">20 August 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="13 August 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260813.jpg" alt="13 August 2026" loading="lazy" /></div>
-          <span class="home-cell-date">13 August 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="6 August 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260806.jpg" alt="6 August 2026" loading="lazy" /></div>
-          <span class="home-cell-date">6 August 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="16 July 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260716.jpg" alt="16 July 2026" loading="lazy" /></div>
-          <span class="home-cell-date">16 July 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="9 July 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260709.jpg" alt="9 July 2026" loading="lazy" /></div>
-          <span class="home-cell-date">9 July 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="1 January 2026">
-          <div class="home-cell-cover"><img src="img/cov-20260101.jpg" alt="1 January 2026" loading="lazy" /></div>
-          <span class="home-cell-date">1 January 2026</span>
-        </a>
-        <a class="home-cell" href="../flipbook-reader/" title="20 November 2025">
-          <div class="home-cell-cover"><img src="img/cov-20251120.jpg" alt="20 November 2025" loading="lazy" /></div>
-          <span class="home-cell-date">20 November 2025</span>
-        </a>
       </div>
     </section>
 
-    <!-- Site footer (mock) — themed via tokens; same family as other screens. -->
-    <footer class="mockfoot">
-      <div class="mockfoot-top">
-        <span class="mockfoot-mast">ಸುಧಾ</span>
-        <nav class="mockfoot-nav">
-          <a href="../home/">ವೆಬ್ ಆವೃತ್ತಿ</a>
-          <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-          <a href="../subscribe-sumy/">ಚಂದಾ</a>
-          <a href="#">ನಮ್ಮ ಬಗ್ಗೆ</a>
-        </nav>
+    <section class="farch" aria-labelledby="farch-h">
+      <h2 class="rlist-h" id="farch-h">ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು</h2>
+      <div class="fgrid">
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261210.jpg" alt="10 December 2026" loading="lazy" /><strong>10 December 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261203.jpg" alt="3 December 2026" loading="lazy" /><strong>3 December 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261126.jpg" alt="26 November 2026" loading="lazy" /><strong>26 November 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261119.jpg" alt="19 November 2026" loading="lazy" /><strong>19 November 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261112.jpg" alt="12 November 2026" loading="lazy" /><strong>12 November 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261105.jpg" alt="5 November 2026" loading="lazy" /><strong>5 November 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261029.jpg" alt="29 October 2026" loading="lazy" /><strong>29 October 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261022.jpg" alt="22 October 2026" loading="lazy" /><strong>22 October 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261015.jpg" alt="15 October 2026" loading="lazy" /><strong>15 October 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261008.jpg" alt="8 October 2026" loading="lazy" /><strong>8 October 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261001.jpg" alt="1 October 2026" loading="lazy" /><strong>1 October 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260924.jpg" alt="24 September 2026" loading="lazy" /><strong>24 September 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260917.jpg" alt="17 September 2026" loading="lazy" /><strong>17 September 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260903.jpg" alt="3 September 2026" loading="lazy" /><strong>3 September 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260820.jpg" alt="20 August 2026" loading="lazy" /><strong>20 August 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260813.jpg" alt="13 August 2026" loading="lazy" /><strong>13 August 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260806.jpg" alt="6 August 2026" loading="lazy" /><strong>6 August 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260716.jpg" alt="16 July 2026" loading="lazy" /><strong>16 July 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260709.jpg" alt="9 July 2026" loading="lazy" /><strong>9 July 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20260101.jpg" alt="1 January 2026" loading="lazy" /><strong>1 January 2026</strong></a>
+        <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20251120.jpg" alt="20 November 2025" loading="lazy" /><strong>20 November 2025</strong></a>
       </div>
-      <div class="mockfoot-legal">
-        <span>© 2026 ವಾರ್ತಾಸೇತು · ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನೂ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ</span>
-        <a class="mockfoot-back" href="../../index.html">← All mocks</a>
-      </div>
-    </footer>
-  </div>
-  </div>
+    </section>
+
+  </main>
+
+  <!-- Site footer (mock) — themed via tokens; same family as other screens. -->
+  <footer class="mockfoot">
+    <div class="mockfoot-top">
+      <span class="mockfoot-mast">ಸುಧಾ</span>
+      <nav class="mockfoot-nav">
+        <a href="../home/">ವೆಬ್ ಆವೃತ್ತಿ</a>
+        <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a href="../subscribe-sumy/">ಚಂದಾ</a>
+        <a href="#">ನಮ್ಮ ಬಗ್ಗೆ</a>
+      </nav>
+    </div>
+    <div class="mockfoot-legal">
+      <span>© 2026 ವಾರ್ತಾಸೇತು · ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನೂ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ</span>
+      <a class="mockfoot-back" href="../../index.html">← All mocks</a>
+    </div>
+  </footer>
 
   <script>
     function setTheme(mode) {
@@ -185,6 +108,6 @@
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
     }
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
