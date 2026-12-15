@@ -10,13 +10,11 @@
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
   <link rel="stylesheet" href="../../chrome.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="search.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-auth="anon" data-nav="search">
-
-  <!-- MOCK CONTROL DOCK — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Search · ಹುಡುಕಾಟ</strong>
     <span class="mockbar-tag">mock</span>
@@ -42,41 +40,7 @@
     <a href="../../index.html">← All mocks</a>
   </div>
 
-  <!-- ░░ CHROME (current production Shell) ░░ -->
-  <div class="util"><div class="util-in">
-    <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
-    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a class="sign-in-link" href="../signin/">ಪ್ರವೇಶ</a>
-      <a class="account-link" href="../account/">ನನ್ನ ಖಾತೆ</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="ಬೆಳಕು/ಕತ್ತಲೆ ಬದಲಿಸಿ">
-        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
-      </button>
-    </nav>
-  </div></div>
-
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="../home/" aria-label="ಸುಧಾ">
-        <img class="brand-logo brand-logo-light" src="../edition/img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark" src="../edition/img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
-      </a>
-      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-    </div>
-    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
-      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
-      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
-      <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a class="secnav-link" href="../authors/">ಲೇಖಕರు</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
+  <main class="pg">
     <p class="sr-note"><code>noindex</code> — result pages are thin/duplicate of the hubs, so they carry a noindex meta (no visible chrome).</p>
 
     <div class="sr">
@@ -127,83 +91,22 @@
           <p class="sb-count">60 ಫಲಿತಾಂಶ</p>
 
           <section class="sb-sec" aria-label="ಸಂಚಿಕೆಗಳು">
-            <h2 class="sb-sec-h">ಸಂಚಿಕೆಗಳು</h2>
-            <div class="sb-list">
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-title">ಡಿಸೆಂಬರ್ 17, 2026</span>
-                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 17, 2026 · 32 ಲೇಖನ</span>
-                </span>
-                <span class="sb-row-go">ನೋಡಿ →</span>
-              </a>
+            <h2 class="rlist-h">ಸಂಚಿಕೆಗಳು</h2>
+            <div class="rlist">
+              <a class="rrow" href="../edition/"><span class="rrow-copy"><strong>ಡಿಸೆಂಬರ್ 17, 2026</strong><small>ಡಿಸೆಂಬರ್ 17, 2026 · 32 ಲೇಖನ</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
             </div>
           </section>
 
           <section class="sb-sec" aria-label="ಲೇಖನಗಳು">
-            <h2 class="sb-sec-h">ಲೇಖನಗಳು</h2>
-            <div class="sb-list">
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span></span>
-                  <span class="sb-row-title">ಸಿನಿಮಾಗಾಗಿ ಜೆಸಿಬಿ ಚಾಲನೆ ಕಲಿತ ಸನ್ನಿಧಿ!</span>
-                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span><span class="sb-row-free">ಉಚಿತ</span></span>
-                  <span class="sb-row-title">‘ಸಾಹಿತ್ಯವೇ ನನ್ನ ಸಿನಿಮಾಸಕ್ತಿಯ ಮೂಲ ಬೇರು’</span>
-                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 10, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span>
-                  <span class="sb-row-title">‘ಸಿನಿಮಾ ಕನಸಿಗೆ ಸಮಯದ ಪೆಟ್ಟು</span>
-                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 10, 2026 · ರಾಘವೇಂದ್ರ ಕೆ.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span><span class="sb-row-tag">Television</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span></span>
-                  <span class="sb-row-title">ಡಾನ್ಸ್‌ನಿಂದ ಸಿನಿಮಾತನಕ ಶ್ರೀಧರ ಪಯಣ</span>
-                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 3, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ಚಲನಚಿತ್ರ ನಿರ್ಮಾಣ</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಮುಖ್ಯಪುಟ</span></span>
-                  <span class="sb-row-title">ಸದ್ದಿಲ್ಲದೆ ಹಿಟ್‌ ಆದ ಸಿನಿಮಾಗಳು</span>
-                  <span class="sb-row-meta">ನವೆಂಬರ್ 12, 2026 · ಸಿದ್ದಯ್ಯ ಹಿರೇಮಠ</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ಚಿತ್ರರಂಗ</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಗ್ಲೋಸ್ / ಬಾಲಿವುಡ್</span></span>
-                  <span class="sb-row-title">ನೋಲನ್ ಇಷ್ಟದ ಭಾರತದ ಸಿನಿಮಾ</span>
-                  <span class="sb-row-meta">ಆಗಸ್ಟ್ 13, 2026 · ವಿಶಾಖ ಎನ್‌.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ವಿಶ್ವ ಸಿನಿಮಾ</span><span class="sb-row-tag">ಚಲನಚಿತ್ರ ವಿಮರ್ಶೆ</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-title">ರಕ್ತದಲ್ಲೇ ಸಿನಿಮಾ ಇದೆ ಎನ್ನುವ ಭರತ್‌ ಕುಮಾರ್‌</span>
-                  <span class="sb-row-meta">ಆಗಸ್ಟ್ 6, 2026 · ಕೆ.ಎಸ್‌.ವಿ</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ಚಿತ್ರರಂಗ</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
+            <h2 class="rlist-h">ಲೇಖನಗಳು</h2>
+            <div class="rlist">
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</small><strong>ಸಿನಿಮಾಗಾಗಿ ಜೆಸಿಬಿ ಚಾಲನೆ ಕಲಿತ ಸನ್ನಿಧಿ!</strong><small>ಡಿಸೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</small><strong>‘ಸಾಹಿತ್ಯವೇ ನನ್ನ ಸಿನಿಮಾಸಕ್ತಿಯ ಮೂಲ ಬೇರು’</strong><small>ಡಿಸೆಂಬರ್ 10, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small><strong>‘ಸಿನಿಮಾ ಕನಸಿಗೆ ಸಮಯದ ಪೆಟ್ಟು</strong><small>ಡಿಸೆಂಬರ್ 10, 2026 · ರಾಘವೇಂದ್ರ ಕೆ.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</small><strong>ಡಾನ್ಸ್‌ನಿಂದ ಸಿನಿಮಾತನಕ ಶ್ರೀಧರ ಪಯಣ</strong><small>ಡಿಸೆಂಬರ್ 3, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಮುಖ್ಯಪುಟ</small><strong>ಸದ್ದಿಲ್ಲದೆ ಹಿಟ್‌ ಆದ ಸಿನಿಮಾಗಳು</strong><small>ನವೆಂಬರ್ 12, 2026 · ಸಿದ್ದಯ್ಯ ಹಿರೇಮಠ</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಗ್ಲೋಸ್ / ಬಾಲಿವುಡ್</small><strong>ನೋಲನ್ ಇಷ್ಟದ ಭಾರತದ ಸಿನಿಮಾ</strong><small>ಆಗಸ್ಟ್ 13, 2026 · ವಿಶಾಖ ಎನ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ರಕ್ತದಲ್ಲೇ ಸಿನಿಮಾ ಇದೆ ಎನ್ನುವ ಭರತ್‌ ಕುಮಾರ್‌</strong><small>ಆಗಸ್ಟ್ 6, 2026 · ಕೆ.ಎಸ್‌.ವಿ</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
             </div>
           </section>
           <div class="sb-more-wrap"><button class="btn btn--ghost sb-more" type="button">ಇನ್ನಷ್ಟು ಫಲಿತಾಂಶ</button></div>
@@ -237,35 +140,11 @@
         <div id="sb-panel">
           <p class="sb-count">47 ಫಲಿತಾಂಶ</p>
           <section class="sb-sec" aria-label="ಲೇಖನಗಳು">
-            <h2 class="sb-sec-h">ಲೇಖನಗಳು</h2>
-            <div class="sb-list">
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span></span>
-                  <span class="sb-row-title">ಸಿನಿಮಾಗಾಗಿ ಜೆಸಿಬಿ ಚಾಲನೆ ಕಲಿತ ಸನ್ನಿಧಿ!</span>
-                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪ್ರೆಸ್ / ಬಾಲಿವುಡ್</span></span>
-                  <span class="sb-row-title">ನಿಶ್ಚಿತಾಗೆ ಜನ ಮೆಚ್ಚುವ ಸಿನಿಮಾದ ಕನಸು</span>
-                  <span class="sb-row-meta">ಸೆಪ್ಟೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
-              <a class="sb-row" href="#">
-                <span class="sb-row-main">
-                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿಬಿಟ್</span></span>
-                  <span class="sb-row-title">ದೊಡ್ಡ ಚಿತ್ರಕ್ಕೆ ಮುನ್ನ ರಜನಿ ‘ಧರ್ಮನ್’</span>
-                  <span class="sb-row-meta">ನವೆಂಬರ್ 19, 2026 · ವಿಶಾಖ ಎನ್.</span>
-                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
-                </span>
-                <span class="sb-row-go">ಓದಿ →</span>
-              </a>
+            <h2 class="rlist-h">ಲೇಖನಗಳು</h2>
+            <div class="rlist">
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</small><strong>ಸಿನಿಮಾಗಾಗಿ ಜೆಸಿಬಿ ಚಾಲನೆ ಕಲಿತ ಸನ್ನಿಧಿ!</strong><small>ಡಿಸೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪ್ರೆಸ್ / ಬಾಲಿವುಡ್</small><strong>ನಿಶ್ಚಿತಾಗೆ ಜನ ಮೆಚ್ಚುವ ಸಿನಿಮಾದ ಕನಸು</strong><small>ಸೆಪ್ಟೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿಬಿಟ್</small><strong>ದೊಡ್ಡ ಚಿತ್ರಕ್ಕೆ ಮುನ್ನ ರಜನಿ ‘ಧರ್ಮನ್’</strong><small>ನವೆಂಬರ್ 19, 2026 · ವಿಶಾಖ ಎನ್.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
             </div>
           </section>
           <div class="sb-more-wrap"><button class="btn btn--ghost sb-more" type="button">ಇನ್ನಷ್ಟು ಫಲಿತಾಂಶ</button></div>
@@ -328,6 +207,6 @@
       document.querySelectorAll('.sr .sb[data-state]').forEach((p) => { p.hidden = p.dataset.state !== s; });
     }
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
