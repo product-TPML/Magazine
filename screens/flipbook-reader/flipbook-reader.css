@@ -1,11 +1,12 @@
 /* ============================================================================
    flipbook-reader.css — magazine view (F1), in the Product Team reader's layout.
    Shared header, menu, paywall card, list rows and bottom bar come from
-   reader-chrome.css; this file holds only the page canvas, the page-access
-   states and the mock's representative page.
+   reader-chrome.css; this file holds only the page canvas, gestures, the
+   page-access states and this screen's panels.
 
-   Pages are the real scans from shared/editions (rendered by mock.js as .mv-img);
-   --pr on <body> is the page height/width ratio of the edition.
+   Pages are the real scans from shared/editions (rendered by mock.js as .mv-img
+   inside .mv-art, which also holds the article hotspots); --pr on <body> is the
+   page height/width ratio of the edition.
 
    Page access (body[data-page] × body[data-reader]; mock.js sets data-page from the visible pages):
      • data-page="free"  — pages up to and including the index page: sharp for all.
@@ -13,10 +14,16 @@
                            registered / expired: low-resolution page + prompt (.mv-low)
                            subscriber: sharp page.
    Layout (body[data-layout]): swipe = one page (two from 1024px) · vertical = stacked.
+
+   Gestures follow the product reader (js/gestures.js): drag with a preview of the
+   next page, pinch zoom + pan, tap a hotspot to open its article, tap the page to
+   hide / show the header and bottom bar (body.mv-chrome-hidden).
+   One place per selector (see AGENTS.md): state / size rules set only what differs.
    ============================================================================ */
 
 /* ── Stage ─────────────────────────────────────────────────────────────── */
 body { background: var(--surround); }
+body.has-rbar.mv-chrome-hidden { padding-bottom: 0; }
 .mv {
   position: relative;
   height: calc(100dvh - var(--rhead-h) - var(--rbar-h) - env(safe-area-inset-bottom));
@@ -28,29 +35,58 @@ body { background: var(--surround); }
   container-type: size;
   /* One page fills the canvas by height or width, whichever runs out first. */
   --page-h: min(100cqh - 24px, (100cqw - 16px) * var(--pr, 1.406));
-  touch-action: pan-y; /* horizontal swipes reach the pointer handlers */
+  touch-action: none; /* gestures are handled in mock.js, as in the reader */
 }
 .mv-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.mv-canvas.is-zoomed { cursor: grab; }
 
-/* Real page image: never cropped (contain), sized by --page-h; the aspect box holds the space while it loads. */
-.mv-img {
-  display: block; height: var(--page-h); width: auto; max-width: 100%; aspect-ratio: 1 / var(--pr, 1.406);
-  object-fit: contain; background: var(--surround-2); box-shadow: 0 6px 24px rgba(0,0,0,.18);
-}
-.mv-leaf + .mv-leaf .mv-img { box-shadow: 0 6px 24px rgba(0,0,0,.18), inset 8px 0 12px -10px rgba(0,0,0,.35); }
-.mv-error { margin: auto; max-width: 420px; padding: 24px; text-align: center; font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--ink); }
-
-.mv-spread { position: relative; display: flex; justify-content: center; align-items: center; }
+/* Zoom stage: mock.js sets transform (translate + scale) while zoomed. */
+.mv-spread { display: flex; justify-content: center; align-items: center; transform-origin: center; }
 .mv-leaf { flex: 0 0 auto; display: flex; }
 /* Phones / tablets: one page at a time (swipe). */
 .mv-leaf + .mv-leaf { display: none; }
 
-/* Prev / next — sides of the canvas. */
+/* Real page image: never cropped (contain), sized by --page-h; the aspect box holds the space while it loads. */
+.mv-art { position: relative; display: block; }
+.mv-img {
+  display: block; height: var(--page-h); width: auto; max-width: 100%; aspect-ratio: 1 / var(--pr, 1.406);
+  object-fit: contain; background: var(--surround-2); box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  -webkit-user-drag: none; user-select: none;
+}
+.mv-leaf + .mv-leaf .mv-img { box-shadow: 0 6px 24px rgba(0,0,0,.18), inset 8px 0 12px -10px rgba(0,0,0,.35); }
+.mv-error { margin: auto; max-width: 420px; padding: 24px; text-align: center; font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--ink); }
+
+/* Article hotspots on readable pages (reader's .hotspot): invisible until hover / focus. */
+.mv-hot {
+  position: absolute; z-index: 1; border: 1px solid transparent; border-radius: 4px;
+}
+.mv-hot:hover, .mv-hot:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 75%, transparent); outline: none;
+}
+
+/* Drag preview: the next / previous page slides in beside the current one. */
+.mv-preview {
+  position: absolute; inset: 0; z-index: 2; padding: inherit; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+/* Spring back after a short drag (reader: .page-settling). */
+.mv.is-settling .mv-leaf, .mv.is-settling .mv-gate, .mv.is-settling .mv-preview {
+  transition: transform .22s cubic-bezier(.2, .75, .3, 1);
+}
+/* Page turned: short fade-and-slide in (reader: .page-transition-next / -previous). */
+.mv.mv-turn-next .mv-leaf, .mv.mv-turn-next .mv-gate { animation: mv-turn-next .24s ease-out both; }
+.mv.mv-turn-prev .mv-leaf, .mv.mv-turn-prev .mv-gate { animation: mv-turn-prev .24s ease-out both; }
+@keyframes mv-turn-next { from { opacity: .45; transform: translateX(2.5rem); } to { opacity: 1; transform: translateX(0); } }
+@keyframes mv-turn-prev { from { opacity: .45; transform: translateX(-2.5rem); } to { opacity: 1; transform: translateX(0); } }
+
+/* Prev / next — sides of the canvas; above the wall so they stay usable. */
 .mv-nav {
-  position: absolute; top: 50%; z-index: 3; transform: translateY(-50%);
+  position: absolute; top: 50%; z-index: 6; transform: translateY(-50%);
   display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
   border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
   background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--ink);
+  transition: opacity .2s ease;
 }
 .mv-prev { left: 8px; } .mv-next { right: 8px; }
 .mv-nav:hover { background: var(--surface-2); }
@@ -64,66 +100,76 @@ body { background: var(--surround); }
 }
 .mv-zoom-btn:hover { background: var(--surface-2); }
 
+/* Tap the page: header and bottom bar slide away and the page area fills the screen (reader: chrome-hidden). */
+.rhead, .rbar { transition: transform .2s ease, opacity .2s ease; }
+body.mv-chrome-hidden .rhead { transform: translateY(-100%); }
+body.mv-chrome-hidden .rbar { transform: translateY(100%); opacity: 0; pointer-events: none; }
+body.mv-chrome-hidden .mv { height: 100dvh; margin-top: calc(-1 * var(--rhead-h)); }
+body.mv-chrome-hidden .mv-nav { opacity: 0; pointer-events: none; }
+
 /* Bottom-bar layout toggle shows the current mode's icon + label. */
 body[data-layout="swipe"] .mv-layout .lay-vert, body[data-layout="vertical"] .mv-layout .lay-swipe { display: none; }
 
 /* ── Vertical layout: pages stacked, the canvas scrolls ────────────────── */
-body[data-layout="vertical"] .mv-canvas { display: block; overflow-y: auto; padding: 12px; }
+body[data-layout="vertical"] .mv-canvas { display: block; overflow-y: auto; padding: 12px; container-type: normal; touch-action: pan-y pinch-zoom; }
 body[data-layout="vertical"] .mv-spread { flex-direction: column; align-items: center; gap: 12px; height: auto; }
-body[data-layout="vertical"] .mv-canvas { container-type: normal; }
-body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf { display: flex; width: min(100%, 720px); }
+body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf { display: flex; justify-content: center; width: min(100%, 720px); }
+body[data-layout="vertical"] .mv-art { width: 100%; }
 body[data-layout="vertical"] .mv-img { height: auto; width: 100%; }
-body[data-layout="vertical"] .mv-nav, body[data-layout="vertical"] .mv-zoom { display: none; }
+body[data-layout="vertical"] .mv-nav, body[data-layout="vertical"] .mv-zoom, body[data-layout="vertical"] .mv-view, body[data-layout="vertical"] .mv-hint { display: none; }
+/* Phones: one page per screen, snapping (reader: .page-canvas.is-snap). */
+@media (max-width: 1023px) {
+  body[data-layout="vertical"] .mv-canvas { padding: 0; container-type: size; scroll-snap-type: y mandatory; }
+  body[data-layout="vertical"] .mv-spread { gap: 0; }
+  body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf {
+    width: 100%; height: 100cqh; align-items: center; scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  body[data-layout="vertical"] .mv-art { width: min(100cqw - 16px, (100cqh - 16px) / var(--pr, 1.406)); }
+}
 
 /* ── Access: guest → registration wall over the blurred page ───────────── */
 body[data-reader="guest"] .mv-leaf[data-acc="after"] { filter: blur(10px); opacity: .55; pointer-events: none; user-select: none; }
+/* Swipe layout: the wall covers the whole page area (the spread is not its
+   containing block), so it gets the full screen height. It scrolls vertically;
+   sideways drags that start beside the card turn the page. */
 .mv-gate {
   position: absolute; inset: 0; z-index: 4; display: grid; justify-items: center; align-items: start;
-  padding: 12px; overflow-y: auto;
+  padding: 12px; overflow-y: auto; touch-action: pan-y;
 }
-/* Swipe layout: the wall covers the whole page area, not just the page, so it gets the full screen height. */
-body[data-layout="swipe"] .mv-spread { position: static; }
 body[data-page="free"] .mv-gate { display: none; }
-/* The wall and the low-res prompt scroll vertically; pan-y keeps sideways drags
-   on them as page swipes instead of letting the browser cancel them. */
-.mv, .mv * { touch-action: pan-y; }
-/* Swipe: page, wall and low-res prompt move together with the finger. */
-body:not([data-layout="vertical"]) .mv-spread,
-body:not([data-layout="vertical"]) .mv-gate,
-.mv-low .rlow, .mv-low-strip { transform: translateX(var(--dx, 0px)); }
-.mv.is-sliding .mv-spread, .mv.is-sliding .mv-gate, .mv.is-sliding .mv-low .rlow, .mv.is-sliding .mv-low-strip { transition: transform .22s ease-out; }
-/* Desktop: prev / next stay usable above the wall. */
-@media (min-width: 1024px) { .mv-nav { z-index: 6; } }
+/* Auto margins centre the card without clipping its top when it scrolls. */
 .mv-gate .rpay { width: min(100%, 440px); margin-block: auto; }
-@media (min-width: 1024px) { .mv-gate .rpay { width: min(100%, 600px); } .mv-gate .rpay-plans { grid-template-columns: 1fr 1fr; } } /* auto margins centre it without clipping the top when it scrolls */
-body[data-layout="vertical"] .mv-gate { position: sticky; inset: auto; top: 0; height: 0; overflow: visible; padding: 0; place-items: start center; } /* mock.js puts it before the first page after the index, so it pins over the blurred pages as the guest scrolls */
+/* mock.js puts the wall before the first page after the index, so it pins over the blurred pages as the guest scrolls. */
+body[data-layout="vertical"] .mv-gate { position: sticky; inset: auto; top: 0; height: 0; overflow: visible; padding: 0; place-items: start center; }
 body[data-layout="vertical"] .mv-gate .rpay { margin-top: 0; }
 
 /* ── Access: registered / expired → low-resolution page + docked prompt ── */
 body[data-reader="reg"]    .mv-leaf[data-acc="after"] .mv-img,
 body[data-reader="lapsed"] .mv-leaf[data-acc="after"] .mv-img { filter: blur(1.6px) contrast(.92); }
-body[data-page="free"] .mv-low { display: none; }
 .mv-low {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 100%;
   display: flex; justify-content: center; padding: 0 8px 8px; pointer-events: none;
 }
+body[data-page="free"] .mv-low { display: none; }
 .mv-low > * { pointer-events: auto; }
-.mv-low .rlow { width: min(100%, 560px); max-height: calc(100% - 16px); overflow-y: auto; gap: 8px; padding: 14px 16px 12px; }
-.mv-low { max-height: 100%; }
+.mv-low .rlow { width: min(100%, 560px); max-height: calc(100% - 16px); overflow-y: auto; gap: 8px; padding: 14px 16px 12px; touch-action: pan-y; }
+.mv-low .rlow > * { flex-shrink: 0; }
 .mv-low .rpay-title { font-size: 17px; padding-right: 40px; }
 .mv-low .rpay-lede { font-size: 13.5px; }
-.mv-low .rplan { grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 12px; }
-.mv-low .rplan-cta { grid-column: 2; grid-row: 1 / span 3; padding: 0 12px; margin: 0; min-height: 44px; font-size: 14px; }
 /* Phones: plan cards are compact rows (name + price | button), stacked.
    From 600px two plans sit side by side, each card stacking its button. */
+.mv-low .rplan { grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 12px; }
+.mv-low .rplan-cta { grid-column: 2; grid-row: 1 / span 3; padding: 0 12px; margin: 0; min-height: 44px; font-size: 14px; }
 .mv-low .rplan-note { display: none; }
+.mv-low .rplan-price, .mv-low .rplan-name { white-space: nowrap; }
 @media (min-width: 600px) {
   .mv-low .rplan-note { display: block; }
   body[data-plans="2"] .mv-low .rpay-plans { grid-template-columns: 1fr 1fr; }
   body[data-plans="2"] .mv-low .rplan { grid-template-columns: 1fr; }
   body[data-plans="2"] .mv-low .rplan-cta { grid-column: auto; grid-row: auto; margin-top: 6px; }
 }
-.mv-low .rplan-price, .mv-low .rplan-name { white-space: nowrap; }
+/* Short screens: drop the explanation line so more of the page shows. */
+@media (max-height: 700px) and (max-width: 1023px) { .mv-low .rpay-lede { display: none; } }
 .mv-low-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 .mv-low-x {
   position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px;
@@ -141,16 +187,17 @@ body[data-page="free"] .mv-low { display: none; }
 body[data-lowres="closed"] .mv-low .rlow { display: none; }
 body[data-lowres="closed"] .mv-low-strip { display: flex; }
 
-/* ── Desktop: two-page spread, zoom controls ───────────────────────────── */
-@media (min-width: 1024px) {
-  .mv-canvas { padding: 20px 72px; --page-h: min(100cqh - 40px, (100cqw - 144px) / 2 * var(--pr, 1.406)); }
-  .mv-leaf + .mv-leaf { display: flex; }
-  .mv-prev { left: 16px; } .mv-next { right: 16px; }
-  .mv-zoom { display: flex; }
-  .mv-low { padding-bottom: 16px; }
-  body[data-layout="vertical"] .mv-spread { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf { width: min(48%, 560px); }
-}
+/* Low-res prompt: articles on these pages, on one line that swipes sideways so the prompt stays short on small phones. */
+.mv-low-arts { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; font-family: var(--sans);
+  margin-inline: -16px; padding: 2px 16px; }
+.mv-low-arts::-webkit-scrollbar { display: none; }
+.mv-low-arts[hidden] { display: none; }
+.mv-low-arts > * { flex: 0 0 auto; white-space: nowrap; }
+.mv-low-arts-h { font-size: 13.5px; opacity: .85; }
+.mv-low-art { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.45); color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.mv-low-art:hover { background: rgba(255,255,255,.12); }
+.mv-low-art:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 
 /* ── Desktop view switch (one page / two-page spread) ─────────────────── */
 .mv-view { position: absolute; left: 12px; bottom: 12px; z-index: 3; display: none; gap: 4px; padding: 4px;
@@ -159,40 +206,38 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
   background: transparent; color: var(--muted); font-family: var(--sans); font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .mv-view-btn[aria-pressed="true"] { background: var(--tint); color: var(--ink); }
 .mv-view-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-@media (min-width: 1024px) {
-  .mv-view { display: flex; }
-  body[data-spread="one"] .mv-leaf + .mv-leaf { display: none; }
-  body[data-spread="one"] .mv-canvas { --page-h: min(100cqh - 40px, (100cqw - 144px) * var(--pr, 1.406)); }
-}
-body[data-layout="vertical"] .mv-view { display: none; }
 
 /* ── Phones: one-time swipe hint ───────────────────────────────────────── */
 .mv-hint { position: absolute; top: 16px; left: 50%; z-index: 6; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); min-height: 44px; padding: 6px 16px;
   border: 0; border-radius: 999px; background: rgba(20,16,12,.86); color: #FFFFFF; cursor: pointer;
   font-family: var(--sans); font-size: 13.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
-.mv-hint[hidden], body[data-layout="vertical"] .mv-hint { display: none; }
-@media (min-width: 1024px) { .mv-hint { display: none; } }
+.mv-hint[hidden] { display: none; }
 
-/* ── Low-res prompt: articles on these pages ───────────────────────────── */
-/* One line that swipes sideways, so the prompt stays short on small phones. */
-.mv-low-arts { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; font-family: var(--sans);
-  margin-inline: -16px; padding: 2px 16px; }
-.mv-low-arts::-webkit-scrollbar { display: none; }
-.mv-low .rlow > * { flex-shrink: 0; }
-/* Short screens: drop the explanation line so more of the page shows. */
-@media (max-height: 700px) and (max-width: 1023px) { .mv-low .rpay-lede { display: none; } }
-.mv-low-arts > * { flex: 0 0 auto; white-space: nowrap; }
-.mv-low-arts-h { font-size: 13.5px; opacity: .85; }
-.mv-low-art { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.45); color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none; }
-.mv-low-art:hover { background: rgba(255,255,255,.12); }
-.mv-low-art:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
+/* ── Desktop: two-page spread, zoom controls, view switch ──────────────── */
+@media (min-width: 1024px) {
+  .mv-canvas { padding: 20px 72px; --page-h: min(100cqh - 40px, (100cqw - 144px) / 2 * var(--pr, 1.406)); }
+  .mv-leaf + .mv-leaf { display: flex; }
+  .mv-prev { left: 16px; } .mv-next { right: 16px; }
+  .mv-zoom, .mv-view { display: flex; }
+  .mv-hint { display: none; }
+  .mv-low { padding-bottom: 16px; }
+  .mv-gate .rpay { width: min(100%, 600px); }
+  .mv-gate .rpay-plans { grid-template-columns: 1fr 1fr; }
+  body[data-spread="one"] .mv-leaf + .mv-leaf { display: none; }
+  body[data-spread="one"] .mv-canvas { --page-h: min(100cqh - 40px, (100cqw - 144px) * var(--pr, 1.406)); }
+  body[data-layout="vertical"] .mv-spread { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf { width: min(48%, 560px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv.mv-turn-next .mv-leaf, .mv.mv-turn-next .mv-gate, .mv.mv-turn-prev .mv-leaf, .mv.mv-turn-prev .mv-gate { animation: none; }
+  .mv.is-settling .mv-leaf, .mv.is-settling .mv-gate, .mv.is-settling .mv-preview, .rhead, .rbar { transition: none; }
+}
 
 /* ── ಲೇಖನ ಓದಿ: direct link (one story) or stories panel (several) ───────── */
 /* body[data-reads] = how many stories the visible pages hold: 0 hides the button, 1 links straight in, 2+ opens the list. */
 body[data-reads="0"] .mv-read-one, body[data-reads="0"] .mv-read-many, body[data-reads="1"] .mv-read-many, body[data-reads="n"] .mv-read-one { display: none; }
-.mv-low-arts[hidden] { display: none; }
 
 /* ── Pages panel: slider + thumbnails ──────────────────────────────────── */
 .rmenu--wide { width: min(100%, 640px); }
@@ -207,7 +252,7 @@ body[data-long="1"] .mv-scrub { display: flex; }
 .mv-th.is-current { color: var(--ink); font-weight: 700; }
 .mv-th:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .mv-th-img { position: relative; display: flex; flex-direction: column; width: 100%; aspect-ratio: 1 / var(--pr, 1.406); overflow: hidden;
-  border: 2px solid transparent; border-radius: 3px; background: #FAF5EC; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+  border: 2px solid transparent; border-radius: 3px; background: var(--surface); box-shadow: 0 3px 10px rgba(0,0,0,.15); }
 .mv-th.is-current .mv-th-img { border-color: var(--accent); }
 .mv-th:hover .mv-th-img { border-color: var(--cta-gold-line); }
 .mv-th-pic { display: block; width: 100%; height: 100%; object-fit: contain; }

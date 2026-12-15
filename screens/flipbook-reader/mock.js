@@ -94,7 +94,7 @@ function clampPage(p) { return Math.max(1, Math.min(ed.pages.length, p || 1)); }
 function goTo(p) {
   page = clampPage(p);
   if (!isVertical() && useSpread()) page = spreadStart(page);
-  renderLeaves(); update();
+  resetZoom(); renderLeaves(); update();
 }
 function step(dir) {
   if (isVertical()) return;
@@ -103,11 +103,18 @@ function step(dir) {
   goTo(dir > 0 ? (s === 1 ? 2 : s + 2) : (s <= 2 ? 1 : s - 2));
 }
 
-function leafHtml(pg, lazy) {
-  const free = pg.n <= ed.indexPage;
-  const full = free || body.dataset.reader === 'sub'; // low-res = the thumbnail, scaled up
-  return '<div class="mv-leaf" data-n="' + pg.n + '" data-acc="' + (free ? 'free' : 'after') + '">'
-    + '<img class="mv-img" ' + (lazy ? 'loading="lazy" ' : '') + 'decoding="async" src="' + (full ? pg.src : pg.thumb) + '" alt="ಪುಟ ' + pg.n + '"></div>';
+// A page the reader may read in full: up to the index page, or any page for subscribers.
+const readable = (n) => n <= ed.indexPage || body.dataset.reader === 'sub';
+
+// One page. Readable pages carry article hotspots (coords.json); the drag preview leaves them out.
+function leafHtml(pg, lazy, preview) {
+  const full = readable(pg.n); // low-res = the thumbnail, scaled up
+  const hots = full && !preview ? pg.hot.filter((h) => ed.articles[h.id]).map((h) =>
+    '<a class="mv-hot" href="' + artUrl(h.id) + '" style="top:' + h.top + ';left:' + h.left + ';width:' + h.width + ';height:' + h.height
+    + '" aria-label="ಓದಿ: ' + esc(ed.articles[h.id].title || 'ಲೇಖನ') + '"></a>').join('') : '';
+  return '<div class="mv-leaf" data-n="' + pg.n + '" data-acc="' + (pg.n <= ed.indexPage ? 'free' : 'after') + '"><div class="mv-art">'
+    + '<img class="mv-img" ' + (lazy ? 'loading="lazy" ' : '') + 'decoding="async" draggable="false" src="' + (full ? pg.src : pg.thumb) + '" alt="ಪುಟ ' + pg.n + '">'
+    + hots + '</div></div>';
 }
 
 function renderLeaves() {
@@ -213,64 +220,186 @@ function start() {
   }).catch((e) => { if (token === loadToken) { console.warn(e); showError(); } });
 }
 
-// ── Navigation: buttons, keys, swipe ──────────────────────────────────────────
-$('.mv-prev').addEventListener('click', () => ed && step(-1));
-$('.mv-next').addEventListener('click', () => ed && step(1));
+// ── Navigation and gestures (modelled on the product reader's js/gestures.js) ─
+// Phones and one-page view: the page follows the finger and the next page slides
+// in beside it (blurred if locked); release past max(50px, 20% of the width), or
+// flick, to turn; otherwise it settles back. Nothing moves at the first or last page.
+// Two-page spread: a drag of 50px turns, with no preview.
+// Swipes that start on the wall or the low-res card are left to the card (as in
+// the reader). Two fingers pinch-zoom readable pages; one finger pans while
+// zoomed. A tap on an article opens it; a tap elsewhere hides / shows the bars.
+const stage = $('.mv'), canvas = $('.mv-canvas'), spreadEl = $('#mv-spread');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const zoom = { scale: 1, x: 0, y: 0 };
+
+// Turn with the reader's short fade-and-slide (buttons, keys, swipes).
+function turn(dir) {
+  const before = visiblePages()[0];
+  step(dir);
+  if (visiblePages()[0] === before) return;
+  stage.classList.remove('mv-turn-next', 'mv-turn-prev');
+  void stage.offsetWidth; // restart the animation
+  stage.classList.add(dir > 0 ? 'mv-turn-next' : 'mv-turn-prev');
+}
+stage.addEventListener('animationend', () => stage.classList.remove('mv-turn-next', 'mv-turn-prev'));
+
+// Zoom: only pages shown in full resolution, up to their real pixels (max 4×).
+function maxZoom() {
+  const imgs = [...spreadEl.querySelectorAll('.mv-leaf .mv-img')].filter((i) => i.offsetParent && readable(Number(i.closest('.mv-leaf').dataset.n)));
+  if (!imgs.length) return 1;
+  return Math.min(4, ...imgs.map((i) => (i.naturalWidth && i.clientWidth ? Math.max(1, i.naturalWidth / i.clientWidth) : 1)));
+}
+function renderZoom() {
+  if (zoom.scale <= 1.01) { zoom.scale = 1; zoom.x = 0; zoom.y = 0; }
+  const mx = Math.max(0, (spreadEl.offsetWidth * zoom.scale - canvas.clientWidth) / 2);
+  const my = Math.max(0, (spreadEl.offsetHeight * zoom.scale - canvas.clientHeight) / 2);
+  zoom.x = Math.max(-mx, Math.min(mx, zoom.x));
+  zoom.y = Math.max(-my, Math.min(my, zoom.y));
+  spreadEl.style.transform = zoom.scale === 1 ? '' : 'translate3d(' + zoom.x + 'px,' + zoom.y + 'px,0) scale(' + zoom.scale + ')';
+  canvas.classList.toggle('is-zoomed', zoom.scale > 1);
+}
+// Anchor: the point (relative to the canvas centre) that stays under the fingers.
+function setZoom(scale, ax, ay) {
+  const prev = zoom.scale;
+  zoom.scale = Math.max(1, Math.min(maxZoom(), scale));
+  const r = zoom.scale / prev;
+  zoom.x = (zoom.x - ax) * r + ax;
+  zoom.y = (zoom.y - ay) * r + ay;
+  renderZoom();
+}
+function resetZoom() { zoom.scale = 1; renderZoom(); }
+
+function setChrome(visible) { body.classList.toggle('mv-chrome-hidden', !visible); }
+
+$('.mv-prev').addEventListener('click', () => ed && turn(-1));
+$('.mv-next').addEventListener('click', () => ed && turn(1));
 document.addEventListener('keydown', (e) => {
   if (!ed || (e.target.closest && e.target.closest('input, textarea, select')) || document.querySelector('.rmenu-host:not([hidden])')) return;
-  if (e.key === 'ArrowLeft') step(-1);
-  else if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') turn(-1);
+  else if (e.key === 'ArrowRight') turn(1);
 });
+
 (function () {
-  const canvas = $('.mv-canvas');
-  let x0 = null, y0 = 0;
-  // Like the reader: page turns are tracked on the whole page area. A clearly
-  // sideways drag turns the page even when it starts on the wall or the low-res
-  // prompt (on phones they cover most of the page); taps still reach buttons and
-  // links, and vertical drags still scroll the card.
-  // The page, the wall and the low-res prompt follow the finger (as in the
-  // reader); past the threshold they slide off and the next page slides in,
-  // otherwise they spring back.
-  let swiped = false, dragging = false;
-  const stage = $('.mv'); // page area + the docked low-res prompt
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let slideTimer = 0;
-  const setDx = (px, animate) => {
-    clearTimeout(slideTimer);
-    stage.classList.toggle('is-sliding', !!animate);
-    stage.style.setProperty('--dx', px + 'px');
-    if (animate) slideTimer = setTimeout(() => stage.classList.remove('is-sliding'), 260);
-  };
-  stage.addEventListener('pointerdown', (e) => {
-    if (isVertical() || stage.classList.contains('is-sliding') || e.target.closest('input, .mv-zoom, .mv-view, .mv-nav, .mv-low-x')) { x0 = null; return; }
-    x0 = e.clientX; y0 = e.clientY; swiped = false; dragging = false;
+  const pointers = new Map();
+  let g = null;      // the one-finger gesture: start point, intent, preview
+  let pinch = null;  // the two-finger gesture
+  let suppressClick = false;
+  const IGNORE = '.mv-gate .rpay, .mv-low, .mv-nav, .mv-zoom, .mv-view, .mv-hint';
+  const moving = () => [...spreadEl.querySelectorAll('.mv-leaf'), spreadEl.querySelector('.mv-gate')].filter(Boolean);
+  const centre = () => { const r = canvas.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  function place(travel, preview) {
+    moving().forEach((el) => { el.style.transform = travel ? 'translateX(' + travel + 'px)' : ''; });
+    if (preview) preview.el.style.transform = 'translateX(' + (travel + preview.dir * canvas.clientWidth) + 'px)';
+  }
+  // The neighbouring page, placed off-screen on the side it will come from.
+  function beginPreview(dir) {
+    if (useSpread() || zoom.scale > 1) return null;
+    const n = page + dir;
+    if (n < 1 || n > ed.pages.length) return null;
+    const el = document.createElement('div');
+    el.className = 'mv-preview';
+    el.innerHTML = leafHtml(ed.pages[n - 1], false, true);
+    canvas.appendChild(el);
+    return { el, dir };
+  }
+  function clearPreview() { if (g && g.preview) { g.preview.el.remove(); g.preview = null; } }
+  function settle() {
+    const preview = g && g.preview;
+    stage.classList.add('is-settling');
+    place(0, preview);
+    setTimeout(() => { stage.classList.remove('is-settling'); if (preview) preview.el.remove(); }, reduceMotion.matches ? 0 : 230);
+    if (g) g.preview = null;
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!ed || e.button > 0 || stage.classList.contains('is-settling')) return;
+    if (e.target.closest(IGNORE)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2 && !isVertical()) {
+      // Second finger: pinch. Drop any page drag in progress.
+      if (g && g.dir) settle();
+      const [a, b] = [...pointers.values()];
+      pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, scale: zoom.scale };
+      g = null;
+      [...pointers.keys()].forEach((id) => { try { canvas.setPointerCapture(id); } catch (_) {} });
+      return;
+    }
+    if (pointers.size > 1) return;
+    g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, t: e.timeStamp, vx: 0, panX: zoom.x, panY: zoom.y,
+      moved: false, swipe: false, dir: 0, preview: null, target: e.target };
   });
-  stage.addEventListener('pointermove', (e) => {
-    if (x0 === null || !ed) return;
-    const dx = e.clientX - x0, dy = e.clientY - y0;
-    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) dragging = true;
-    if (dragging) setDx(dx, false);
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()], [cx, cy] = centre();
+      setZoom(pinch.scale * Math.hypot(a.x - b.x, a.y - b.y) / pinch.dist, (a.x + b.x) / 2 - cx, (a.y + b.y) / 2 - cy);
+      return;
+    }
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+    const dt = e.timeStamp - g.t;
+    if (dt > 0) g.vx = (e.clientX - g.x) / dt;
+    g.x = e.clientX; g.t = e.timeStamp;
+    if (!g.moved && Math.hypot(dx, dy) > 8) {
+      g.moved = true;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    if (isVertical()) return; // the canvas scrolls natively
+    if (zoom.scale > 1) { zoom.x = g.panX + dx; zoom.y = g.panY + dy; renderZoom(); return; }
+    if (!g.swipe && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) g.swipe = true;
+    if (!g.swipe || useSpread()) return;
+    const dir = dx < 0 ? 1 : -1;
+    if (dir !== g.dir) { clearPreview(); g.dir = dir; g.preview = beginPreview(dir); }
+    if (!g.preview) return; // first / last page: nothing moves
+    const w = canvas.clientWidth;
+    place(Math.max(-w, Math.min(w, dx)), g.preview);
   });
-  const finish = (e) => {
-    if (x0 === null || !ed) return;
-    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-    const wasDragging = dragging; dragging = false;
-    const turn = Math.abs(dx) >= 50 && Math.abs(dx) >= Math.abs(dy) * 1.5;
-    if (!turn) { if (wasDragging) setDx(0, true); return; }
-    swiped = true;
-    const before = page, dir = dx < 0 ? 1 : -1;
-    if (reduce.matches) { setDx(0, false); step(dir); return; }
-    const width = stage.clientWidth;
-    step(dir);
-    if (page === before) { setDx(0, true); return; } // first / last page: spring back
-    // New page comes in from the side the finger came from.
-    setDx(dir * width, false); // next page enters from the right, previous from the left
-    requestAnimationFrame(() => requestAnimationFrame(() => setDx(0, true)));
-  };
-  stage.addEventListener('pointerup', finish);
-  // A swipe that started on a link or button must not also "click" it.
-  stage.addEventListener('click', (e) => { if (swiped) { swiped = false; e.preventDefault(); e.stopPropagation(); } }, true);
-  stage.addEventListener('pointercancel', () => { x0 = null; if (dragging) { dragging = false; setDx(0, true); } });
+
+  function end(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pinch) { if (pointers.size === 0) pinch = null; return; }
+    if (!g || e.pointerId !== g.id) return;
+    const cur = g; 
+    const dx = e.clientX - cur.x0;
+    if (cur.moved) suppressClick = true;
+    if (!cur.moved) {
+      g = null;
+      // Tap: links (articles, buttons) work as normal; elsewhere the bars toggle.
+      if (!cur.target.closest('a, button, input, .rpay, .rlow')) setChrome(body.classList.contains('mv-chrome-hidden'));
+      return;
+    }
+    if (isVertical() || zoom.scale > 1 || !cur.swipe) { g = null; return; }
+    const w = canvas.clientWidth;
+    const dir = dx < 0 ? 1 : -1;
+    const flick = Math.abs(cur.vx) > 0.7 && Math.sign(cur.vx) === -dir;
+    if (useSpread()) { g = null; if (Math.abs(dx) > 50) turn(dir); return; }
+    if (cur.preview && (Math.abs(dx) > Math.max(50, w * 0.2) || flick)) {
+      clearPreview(); place(0); g = null; turn(dir);
+    } else { settle(); g = null; }
+  }
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pinch) { if (pointers.size === 0) pinch = null; return; }
+    if (g && e.pointerId === g.id) { if (g.preview) settle(); g = null; }
+  });
+  // A drag that started on an article must not also open it.
+  canvas.addEventListener('click', (e) => { if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  canvas.addEventListener('pointerdown', () => { suppressClick = false; }, true);
+
+  // Desktop: Ctrl / Cmd + wheel zooms around the pointer (as in the reader).
+  canvas.addEventListener('wheel', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || isVertical() || !ed) return;
+    e.preventDefault();
+    const [cx, cy] = centre();
+    setZoom(zoom.scale * Math.exp(-e.deltaY * 0.01), e.clientX - cx, e.clientY - cy);
+  }, { passive: false });
+
   // Vertical layout: the page nearest the top of the canvas is the current page.
   let raf = 0;
   canvas.addEventListener('scroll', () => {
