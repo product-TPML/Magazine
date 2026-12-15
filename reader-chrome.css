@@ -35,6 +35,8 @@
 .rhead-edition span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rhead-edition:hover { background: rgba(255,255,255,.1); }
 .rhead-gap { flex: 1 1 auto; }
+/* House (both magazines) pages have no single edition to pick. */
+[data-pub="sumy"] .rhead-edition { display: none; }
 .rhead-sub { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .rhead-sub span {
   display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 4px;
@@ -51,6 +53,14 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
 .ri { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .rhead-save[aria-pressed="true"] .ri { fill: currentColor; }
 .rhead a:focus-visible, .rhead button:focus-visible { outline: 2px solid var(--bar-ink); outline-offset: 2px; }
+/* Phones: tighter spacing so the edition date fits beside Subscribe. */
+@media (max-width: 479px) {
+  .rhead-row { gap: 2px; }
+  .rhead-edition { gap: 2px; padding: 0 4px; font-size: 14px; }
+  .rhead-edition .ri { width: 16px; height: 16px; }
+  .rhead-sub span { padding: 6px 7px; font-size: 12.5px; }
+  .rhead-row > .ricon { width: 40px; }
+}
 @media (min-width: 768px) {
   .rhead-logo img { width: 92px; }
   .rhead-sub span { font-size: 14.5px; padding: 8px 14px; }
