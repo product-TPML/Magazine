@@ -9,13 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="library.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-nav="library">
-
-  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Library · /su/issues</strong>
     <span class="mockbar-tag">mock</span>
@@ -30,41 +28,9 @@
     <a href="../../README.md">README →</a>
   </div>
 
-  <div class="util"><div class="util-in">
-    <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
-    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-      <a href="#">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a href="#">ಪ್ರವೇಶ</a>
-    </nav>
-  </div></div>
-
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="../home/" aria-label="ಸುಧಾ">
-        <img class="brand-logo brand-logo-light" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
-      </a>
-      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-    </div>
-    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
-      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
-      <a class="secnav-link" href="#">ಈ ಸಂಚಿಕೆ</a>
-      <a class="secnav-link active" href="#">ಗ್ರಂಥಾಲಯ</a>
-      <a class="secnav-link" href="../authors/">ಲೇಖಕರು</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <nav class="crumbs" aria-label="ಮಾರ್ಗ">
-      <a href="../home/">ಮುಖಪುಟ</a><span aria-hidden="true">›</span><span aria-current="page">ಗ್ರಂಥಾಲಯ</span>
-    </nav>
+  <main class="pg">
 
     <header class="arch-hd">
-      <span class="arch-kicker">ಸಂಚಿಕೆಗಳು</span>
       <h1 class="arch-title">ಗ್ರಂಥಾಲಯ</h1>
       <p class="arch-sub">Sudha — ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಸಂಗ್ರಹ · 22 ಸಂಚಿಕೆಗಳು</p>
     </header>
@@ -84,101 +50,35 @@
 
     <div class="arch-years">
       <section class="arch-year" data-year="2026" aria-label="2026ರ ಸಂಚಿಕೆಗಳು">
-        <div class="arch-year-h"><h2 class="arch-year-n">2026</h2><span class="arch-year-c">21 ಸಂಚಿಕೆ</span></div>
-        <div class="issues-grid">
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 17 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261217.jpg" alt="ಡಿಸೆಂಬರ್ 17 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಡಿಸೆಂಬರ್ 17</span><span class="su-cov__count">32 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 10 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261210.jpg" alt="ಡಿಸೆಂಬರ್ 10 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಡಿಸೆಂಬರ್ 10</span><span class="su-cov__count">33 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 3 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261203.jpg" alt="ಡಿಸೆಂಬರ್ 3 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಡಿಸೆಂಬರ್ 3</span><span class="su-cov__count">33 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 26 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261126.jpg" alt="ನವೆಂಬರ್ 26 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 26</span><span class="su-cov__count">32 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 19 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261119.jpg" alt="ನವೆಂಬರ್ 19 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 19</span><span class="su-cov__count">30 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 12 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261112.jpg" alt="ನವೆಂಬರ್ 12 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 12</span><span class="su-cov__count">34 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 5 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261105.jpg" alt="ನವೆಂಬರ್ 5 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 5</span><span class="su-cov__count">41 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 29 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261029.jpg" alt="ಅಕ್ಟೋಬರ್ 29 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಅಕ್ಟೋಬರ್ 29</span><span class="su-cov__count">36 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 22 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261022.jpg" alt="ಅಕ್ಟೋಬರ್ 22 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಅಕ್ಟೋಬರ್ 22</span><span class="su-cov__count">33 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 15 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261015.jpg" alt="ಅಕ್ಟೋಬರ್ 15 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಅಕ್ಟೋಬರ್ 15</span><span class="su-cov__count">32 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 8 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261008.jpg" alt="ಅಕ್ಟೋಬರ್ 8 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಅಕ್ಟೋಬರ್ 8</span><span class="su-cov__count">32 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 1 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261001.jpg" alt="ಅಕ್ಟೋಬರ್ 1 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಅಕ್ಟೋಬರ್ 1</span><span class="su-cov__count">33 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಸೆಪ್ಟೆಂಬರ್ 24 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260924.jpg" alt="ಸೆಪ್ಟೆಂಬರ್ 24 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಸೆಪ್ಟೆಂಬರ್ 24</span><span class="su-cov__count">30 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಸೆಪ್ಟೆಂಬರ್ 17 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260917.jpg" alt="ಸೆಪ್ಟೆಂಬರ್ 17 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಸೆಪ್ಟೆಂಬರ್ 17</span><span class="su-cov__count">32 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಸೆಪ್ಟೆಂಬರ್ 3 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260903.jpg" alt="ಸೆಪ್ಟೆಂಬರ್ 3 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಸೆಪ್ಟೆಂಬರ್ 3</span><span class="su-cov__count">34 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಆಗಸ್ಟ್ 20 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260820.jpg" alt="ಆಗಸ್ಟ್ 20 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಆಗಸ್ಟ್ 20</span><span class="su-cov__count">31 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಆಗಸ್ಟ್ 13 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260813.jpg" alt="ಆಗಸ್ಟ್ 13 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಆಗಸ್ಟ್ 13</span><span class="su-cov__count">31 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಆಗಸ್ಟ್ 6 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260806.jpg" alt="ಆಗಸ್ಟ್ 6 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಆಗಸ್ಟ್ 6</span><span class="su-cov__count">34 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಜುಲೈ 16 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260716.jpg" alt="ಜುಲೈ 16 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಜುಲೈ 16</span><span class="su-cov__count">24 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಜುಲೈ 9 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260709.jpg" alt="ಜುಲೈ 9 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಜುಲೈ 9</span><span class="su-cov__count">20 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ಜನವರಿ 1 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260101.jpg" alt="ಜನವರಿ 1 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ಜನವರಿ 1</span><span class="su-cov__count">22 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
+        <div class="arch-year-h"><h2 class="rlist-h arch-year-n">2026</h2><span class="arch-year-c">21 ಸಂಚಿಕೆ</span></div>
+        <div class="igrid">
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 17 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261217.jpg" alt="ಡಿಸೆಂಬರ್ 17 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಡಿಸೆಂಬರ್ 17</strong><small>32 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 10 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261210.jpg" alt="ಡಿಸೆಂಬರ್ 10 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಡಿಸೆಂಬರ್ 10</strong><small>33 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 3 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261203.jpg" alt="ಡಿಸೆಂಬರ್ 3 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಡಿಸೆಂಬರ್ 3</strong><small>33 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 26 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261126.jpg" alt="ನವೆಂಬರ್ 26 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ನವೆಂಬರ್ 26</strong><small>32 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 19 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261119.jpg" alt="ನವೆಂಬರ್ 19 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ನವೆಂಬರ್ 19</strong><small>30 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 12 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261112.jpg" alt="ನವೆಂಬರ್ 12 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ನವೆಂಬರ್ 12</strong><small>34 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 5 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261105.jpg" alt="ನವೆಂಬರ್ 5 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ನವೆಂಬರ್ 5</strong><small>41 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 29 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261029.jpg" alt="ಅಕ್ಟೋಬರ್ 29 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಅಕ್ಟೋಬರ್ 29</strong><small>36 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 22 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261022.jpg" alt="ಅಕ್ಟೋಬರ್ 22 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಅಕ್ಟೋಬರ್ 22</strong><small>33 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 15 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261015.jpg" alt="ಅಕ್ಟೋಬರ್ 15 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಅಕ್ಟೋಬರ್ 15</strong><small>32 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 8 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261008.jpg" alt="ಅಕ್ಟೋಬರ್ 8 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಅಕ್ಟೋಬರ್ 8</strong><small>32 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಅಕ್ಟೋಬರ್ 1 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20261001.jpg" alt="ಅಕ್ಟೋಬರ್ 1 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಅಕ್ಟೋಬರ್ 1</strong><small>33 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಸೆಪ್ಟೆಂಬರ್ 24 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260924.jpg" alt="ಸೆಪ್ಟೆಂಬರ್ 24 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಸೆಪ್ಟೆಂಬರ್ 24</strong><small>30 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಸೆಪ್ಟೆಂಬರ್ 17 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260917.jpg" alt="ಸೆಪ್ಟೆಂಬರ್ 17 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಸೆಪ್ಟೆಂಬರ್ 17</strong><small>32 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಸೆಪ್ಟೆಂಬರ್ 3 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260903.jpg" alt="ಸೆಪ್ಟೆಂಬರ್ 3 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಸೆಪ್ಟೆಂಬರ್ 3</strong><small>34 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಆಗಸ್ಟ್ 20 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260820.jpg" alt="ಆಗಸ್ಟ್ 20 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಆಗಸ್ಟ್ 20</strong><small>31 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಆಗಸ್ಟ್ 13 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260813.jpg" alt="ಆಗಸ್ಟ್ 13 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಆಗಸ್ಟ್ 13</strong><small>31 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಆಗಸ್ಟ್ 6 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260806.jpg" alt="ಆಗಸ್ಟ್ 6 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಆಗಸ್ಟ್ 6</strong><small>34 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಜುಲೈ 16 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260716.jpg" alt="ಜುಲೈ 16 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಜುಲೈ 16</strong><small>24 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಜುಲೈ 9 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260709.jpg" alt="ಜುಲೈ 9 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಜುಲೈ 9</strong><small>20 ಲೇಖನ</small></a>
+            <a class="rcard" href="../flipbook-reader/" aria-label="ಜನವರಿ 1 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20260101.jpg" alt="ಜನವರಿ 1 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ಜನವರಿ 1</strong><small>22 ಲೇಖನ</small></a>
         </div>
       </section>
       <section class="arch-year" data-year="2025" aria-label="2025ರ ಸಂಚಿಕೆಗಳು">
-        <div class="arch-year-h"><h2 class="arch-year-n">2025</h2><span class="arch-year-c">1 ಸಂಚಿಕೆ</span></div>
-        <div class="issues-grid">
-            <div class="su-cov">
-              <a class="su-cov__img" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 20 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20251120.jpg" alt="ನವೆಂಬರ್ 20 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><span class="su-cov__genre">ಚಿತ್ರ ಸಂಚಿಕೆ</span><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a>
-              <a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 20</span><span class="su-cov__count">0 ಲೇಖನ · ವೆಬ್ <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-            </div>
+        <div class="arch-year-h"><h2 class="rlist-h arch-year-n">2025</h2><span class="arch-year-c">1 ಸಂಚಿಕೆ</span></div>
+        <div class="igrid">
+            <a class="rcard" href="../flipbook-reader/" aria-label="ನವೆಂಬರ್ 20 — ಇ-ಮ್ಯಾಗಜಿನ್"><img src="img/cov-20251120.jpg" alt="ನವೆಂಬರ್ 20 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="lazy" /><strong>ನವೆಂಬರ್ 20</strong><small>ಚಿತ್ರ ಸಂಚಿಕೆ</small></a>
         </div>
       </section>
     </div>
@@ -240,6 +140,6 @@
       sections.forEach((s) => { s.hidden = year !== 'all' && s.dataset.year !== year; });
     });
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
