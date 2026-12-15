@@ -4,7 +4,6 @@
    date). Searches all content. Shared header from reader-chrome; footer from
    chrome.css. Tokens only.
    ============================================================================ */
-.pg { max-width: 960px; margin: 0 auto; padding: 12px 12px 40px; font-family: var(--sans); }
 .sr { max-width: 720px; margin: 0 auto; }
 .sr-h1 { margin: 8px 0 12px; font-family: var(--headline); font-size: 22px; font-weight: 600; color: var(--ink); }
 .sb[hidden] { display: none; }
@@ -33,7 +32,6 @@
 .sb-chip.on { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 .sb-chip-n { font-size: 12px; font-weight: 400; opacity: .8; font-variant-numeric: tabular-nums; }
 
-.rlist { display: flex; flex-direction: column; }
 .sb-sec-k { color: var(--accent); font-weight: 600; }
 .sb-more-wrap { display: flex; justify-content: center; padding: 16px 0 2px; }
 .sb-more { min-height: 44px; font-size: var(--fs-base); }
@@ -41,6 +39,5 @@
 .sr-note { max-width: 720px; margin: 8px auto 0; font-size: 12px; color: var(--muted); }
 .sr-note code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--tint); color: var(--accent); padding: 1px 6px; border-radius: 4px; }
 @media (min-width: 768px) {
-  .pg { padding: 20px 20px 56px; }
   .sr-h1 { font-size: 26px; }
 }

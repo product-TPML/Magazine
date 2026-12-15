@@ -21,7 +21,6 @@
 body { margin: 0; min-height: 100vh; font-family: var(--sans); background: var(--surface); }
 
 /* brand name toggle (mockbar sets data-pub on <html>) */
-.pv { display: none; }
 [data-pub="su"] .pv-su, [data-pub="my"] .pv-my, [data-pub="sumy"] .pv-sumy { display: inline; }
 
 /* ── Page around the widget: shared reader header (reader-chrome) · centred

@@ -3,14 +3,11 @@
    reader's style: shared header (reader-chrome), name rows as .rrow, centred
    column. Footer comes from chrome.css. Tokens only.
    ============================================================================ */
-.pg { max-width: 960px; margin: 0 auto; padding: 12px 12px 40px; font-family: var(--sans); }
 .pg-hd { margin: 8px 0 12px; }
 .pg-title { margin: 0 0 4px; font-family: var(--headline); font-size: 22px; font-weight: 600; color: var(--ink); }
 .pg-sub { margin: 0; font-size: 14.5px; color: var(--muted); }
 .pg-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .pg-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.rlist { display: flex; flex-direction: column; }
 @media (min-width: 768px) {
-  .pg { padding: 20px 20px 56px; }
   .pg-title { font-size: 26px; }
 }

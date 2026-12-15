@@ -6,39 +6,6 @@
    Tokens from tokens.css; base.css carries reset + Kannada rules.
    ============================================================================ */
 
-/* ── Layout (reader style: centred column, 12px sides on phones, 20px from 768px) ── */
-.wrap { max-width: 960px; margin: 0 auto; padding: 8px 12px 40px; }
-@media (min-width: 768px) { .wrap { padding: 12px 20px 56px; } }
-
-.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 8px 0 4px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
-.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
-.crumbs a::after { content: '/'; margin-left: 8px; color: var(--muted); font-weight: 400; }
-.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.crumbs span[aria-current] { color: var(--muted); }
-
-/* ── Footer (production Shell, unchanged) ─────────────────────────────── */
-.foot { margin-top: 40px; background: var(--fill); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); }
-.foot-main { max-width: var(--wrap); margin: 0 auto; padding: 40px 22px 34px; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 30px 40px; }
-.foot-brand { display: flex; flex-direction: column; gap: 14px; }
-.foot-logo { height: 40px; width: auto; display: block; }
-.foot-blurb { font-family: var(--serif); font-size: 15px; line-height: 1.6; margin: 0; max-width: 34ch; opacity: .92; }
-.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
-.foot-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
-.foot-link { font-size: 14px; opacity: .9; }
-.foot-link:hover { color: var(--gold); opacity: 1; }
-.foot-legal { background: var(--bar); }
-.foot-legal-in { max-width: var(--wrap); margin: 0 auto; padding: 15px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
-.foot-copy { opacity: .82; }
-.foot-sisters { opacity: .82; letter-spacing: .04em; white-space: nowrap; }
-.foot-sisters a:hover { color: var(--gold); }
-.foot-back { color: var(--gold); font-weight: 700; }
-.foot-back:hover { text-decoration: underline; }
-@media (max-width: 720px) {
-  .foot-main { grid-template-columns: 1fr 1fr; gap: 26px 30px; }
-  .foot-brand { grid-column: 1 / -1; }
-  .foot-legal-in { flex-direction: column; align-items: flex-start; gap: 7px; }
-}
-
 /* ── Section archive ───────────────────────────────────────────────────── */
 .seccol { margin: 0 auto; }
 .sec-hd { margin: 4px 0 8px; padding: 0 12px; }
@@ -46,12 +13,8 @@
 .sec-title { margin: 2px 0 4px; font-family: var(--headline); font-size: 26px; font-weight: 600; line-height: 1.3; color: var(--ink); text-wrap: balance; }
 .sec-sub { margin: 0; font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
 @media (min-width: 768px) { .sec-title { font-size: 30px; } }
-.rlist-h { padding: 0 12px; }
-.rrow-fb { display: flex; align-items: center; justify-content: center; background: var(--accent); }
-.rrow-fb img { width: 30px; height: 30px; object-fit: contain; opacity: .92; }
 
 .sec-block { margin: 0 0 20px; }
-.rlist { display: flex; flex-direction: column; }
 
 /* issue group: cover + label + count + link, then its rows */
 .sissue { margin: 0 0 8px; }

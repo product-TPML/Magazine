@@ -7,14 +7,8 @@
    Tokens from tokens.css; base.css carries reset + Kannada rules.
    ============================================================================ */
 
-/* ── su · my content toggle (mockbar sets data-pub on <html>) ─────────────── */
-.pv { display: none; }
-[data-pub="su"] .pv-su, [data-pub="my"] .pv-my { display: inline; }
-/* pub gating for the footer logos */
-[data-pub="su"] .mh-my, [data-pub="my"] .mh-su { display: none !important; }
-
 /* ── Page column — reader-style text column, 12px gutters (20px from 768px) ── */
-.wrap { max-width: 720px; margin: 0 auto; padding: 24px 12px 20px; }
+.wrap { max-width: 720px; padding: 24px 12px 20px; }
 @media (min-width: 768px) { .wrap { padding: 40px 20px 20px; } }
 
 /* ── ComingSoon card (ported from ComingSoon.astro <style>) ───────────────── */
@@ -26,24 +20,7 @@
 .soon-back:hover { background: var(--tint); }
 .soon-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ── Footer (Shell parity; themed per pub) ────────────────────────────────── */
-.foot { margin-top: 40px; background: var(--fill); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); }
-.foot-main { max-width: var(--wrap); margin: 0 auto; padding: 40px 22px 34px; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 30px 40px; }
-.foot-brand { display: flex; flex-direction: column; gap: 14px; }
-.foot-logo { height: 40px; width: auto; display: block; }
-.foot-blurb { font-family: var(--serif); font-size: 15px; line-height: 1.6; margin: 0; max-width: 34ch; opacity: .92; }
-.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
-.foot-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
-.foot-link { font-size: 14px; opacity: .9; }
-.foot-link:hover { color: var(--gold); opacity: 1; }
-.foot-legal { background: var(--bar); }
-.foot-legal-in { max-width: var(--wrap); margin: 0 auto; padding: 15px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
-.foot-copy { opacity: .82; }
-.foot-back { color: var(--gold); font-weight: 700; }
-.foot-back:hover { text-decoration: underline; }
-@media (max-width: 720px) {
-  .foot-main { grid-template-columns: 1fr 1fr; gap: 26px 30px; }
-  .foot-brand { grid-column: 1 / -1; }
-  .foot-legal-in { flex-direction: column; align-items: flex-start; gap: 7px; }
-}
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* ── Footer — shared in reader-chrome.css ─────────────────────────────────── */
+/* This footer's "sisters" line is unstyled (no letter-spacing, dimming or no-wrap). */
+.foot-sisters { opacity: 1; letter-spacing: normal; white-space: normal; }
+.foot-sisters a:hover { color: inherit; }

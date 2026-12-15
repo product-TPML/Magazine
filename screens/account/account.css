@@ -29,8 +29,6 @@ body[data-reader="reg"] .rpay.only-reg, body[data-reader="lapsed"] .rpay.only-la
 body[data-reader="lapsed"] .rpay-chip.only-lapsed { display: inline-flex; }
 body[data-reader="guest"] .acct-signed { display: none; }
 body:not([data-reader="guest"]) .acct-guestwrap { display: none; }
-.pv { display: none; }
-[data-pub="su"] .pv-su, [data-pub="my"] .pv-my { display: inline; }
 
 /* ── Guest card ────────────────────────────────────────────────────────────── */
 .acct-guest { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }

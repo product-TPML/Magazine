@@ -2,9 +2,8 @@
    edition.css — Issue contents (Sudha), restyled in the Product Team reader's
    contents panel: cover + date on top, then contents grouped by section as
    .rrow rows (title, byline, page number). Shared header from reader-chrome;
-   paywall as .rpay. Footer rules kept from production Shell. Tokens only.
+   paywall as .rpay. Footer from reader-chrome.css. Tokens only.
    ============================================================================ */
-.pg { max-width: 960px; margin: 0 auto; padding: 12px 12px 40px; font-family: var(--sans); }
 .ed-hd { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 14px; align-items: center; margin: 8px 0 16px; }
 .ed-cover { display: block; border-radius: 6px; }
 .ed-cover img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
@@ -23,32 +22,8 @@
 .ed-cont:hover { background: var(--tint-hover); }
 .ed-cont small { color: var(--accent); font-weight: 600; }
 .ed-read { color: var(--accent); font-weight: 600; }
-.rlist { display: flex; flex-direction: column; }
 @media (min-width: 768px) {
-  .pg { padding: 20px 20px 56px; }
   .ed-hd { grid-template-columns: 220px 1fr; gap: 24px; }
   .ed-date { font-size: 26px; }
 }
 
-/* ── Footer (Shell parity) ─────────────────────────────────────────────── */
-.foot { margin-top: 40px; background: var(--fill); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); }
-.foot-main { max-width: var(--wrap); margin: 0 auto; padding: 40px 22px 34px; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 30px 40px; }
-.foot-brand { display: flex; flex-direction: column; gap: 14px; }
-.foot-logo { height: 40px; width: auto; display: block; }
-.foot-blurb { font-family: var(--serif); font-size: 15px; line-height: 1.6; margin: 0; max-width: 34ch; opacity: .92; }
-.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
-.foot-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
-.foot-link { font-size: 14px; opacity: .9; }
-.foot-link:hover { color: var(--gold); opacity: 1; }
-.foot-legal { background: var(--bar); }
-.foot-legal-in { max-width: var(--wrap); margin: 0 auto; padding: 15px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
-.foot-copy { opacity: .82; }
-.foot-sisters { opacity: .82; letter-spacing: .04em; white-space: nowrap; }
-.foot-sisters a:hover { color: var(--gold); }
-.foot-back { color: var(--gold); font-weight: 700; }
-.foot-back:hover { text-decoration: underline; }
-@media (max-width: 720px) {
-  .foot-main { grid-template-columns: 1fr 1fr; gap: 26px 30px; }
-  .foot-brand { grid-column: 1 / -1; }
-  .foot-legal-in { flex-direction: column; align-items: flex-start; gap: 7px; }
-}
