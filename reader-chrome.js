@@ -119,6 +119,9 @@
     var edBtn = head.querySelector('.rhead-edition');
     if (edBtn) {
       var IMG = ROOT + 'screens/home/img/';
+      // With edition data on the page (VSEdition), the current card is the brand's real
+      // edition: its cover and date. The other cards stay placeholders.
+      var V = window.VSEdition;
       var EDS = [
         ['cover.jpg', 'ಡಿಸೆಂಬರ್ 17', 'ಈಗ ಓದುತ್ತಿರುವ ಸಂಚಿಕೆ', true],
         ['back1.jpg', 'ಡಿಸೆಂಬರ್ 10', 'ಪುಟ 12ರಿಂದ ಮುಂದುವರಿಸಿ'],
@@ -137,12 +140,26 @@
           '<div class="rmenu-body"><p class="red-note">ಓದಲು ಸಂಚಿಕೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</p><div class="red-grid">' +
             EDS.map(function (e) {
               return '<a class="red-card' + (e[3] ? ' is-current' : '') + '" href="' + ROOT + 'screens/flipbook-reader/"' + (e[3] ? ' aria-current="true"' : '') + '>' +
-                '<span class="red-cover"><img loading="lazy" src="' + IMG + e[0] + '" alt=""></span>' +
-                '<strong>' + e[1] + '</strong><small>' + e[2] + '</small></a>';
+                '<span class="red-cover"><img loading="lazy" src="' + (e[3] && V ? V.coverUrl(V.editionFor(pub)) : IMG + e[0]) + '" alt=""></span>' +
+                '<strong>' + (e[3] && V ? V.dateLabel(V.editionFor(pub)) : e[1]) + '</strong><small>' + e[2] + '</small></a>';
             }).join('') +
           '</div><a class="red-all" href="' + ROOT + 'screens/library/">ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು →</a></div>' +
         '</div>';
       body.insertBefore(eds, menu.nextSibling);
+      // Real edition: follow the Mockbar brand switch (cover, date, header label, link).
+      if (V) {
+        var syncEd = function () {
+          var p = document.documentElement.getAttribute('data-pub') || 'su', key = V.editionFor(p), lbl = V.dateLabel(key);
+          var card = eds.querySelector('.red-card.is-current');
+          card.querySelector('img').src = V.coverUrl(key);
+          card.querySelector('strong').textContent = lbl;
+          card.href = ROOT + 'screens/flipbook-reader/?ed=' + key;
+          edBtn.querySelector('span').textContent = lbl;
+          edBtn.setAttribute('aria-label', 'ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ: ' + lbl);
+        };
+        new MutationObserver(syncEd).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pub'] });
+        syncEd();
+      }
       edBtn.setAttribute('aria-haspopup', 'dialog');
       var edOpen = function (e) { e.preventDefault(); eds.hidden = false; edBtn.setAttribute('aria-expanded', 'true'); eds.querySelector('.red-card').focus(); };
       var edClose = function () { if (eds.hidden) return; eds.hidden = true; edBtn.setAttribute('aria-expanded', 'false'); edBtn.focus(); };
