@@ -70,10 +70,10 @@ body[data-layout="vertical"] .mv-nav, body[data-layout="vertical"] .mv-zoom { di
 /* ── Access: guest → registration wall over the blurred page ───────────── */
 body[data-page="after"][data-reader="guest"] .mv-spread--after .mv-leaf { filter: blur(10px); opacity: .55; pointer-events: none; user-select: none; }
 .mv-gate {
-  position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
+  position: absolute; inset: 0; z-index: 4; display: grid; justify-items: center; align-items: start;
   padding: 12px; overflow-y: auto;
 }
-.mv-gate .rpay { width: min(100%, 440px); }
+.mv-gate .rpay { width: min(100%, 440px); margin-block: auto; } /* auto margins centre it without clipping the top when it scrolls */
 body[data-layout="vertical"] .mv-gate { position: sticky; top: 12px; inset: auto; height: 0; overflow: visible; padding: 0; place-items: start center; }
 body[data-layout="vertical"] .mv-gate .rpay { margin-top: 24px; }
 
