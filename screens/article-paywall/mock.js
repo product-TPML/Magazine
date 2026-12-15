@@ -187,10 +187,30 @@ function setBack(key, page) {
   })(0);
 }
 
-function showArticleError() {
-  $('#a-hl').textContent = 'ಲೇಖನ ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ';
-  $('#a-preview').innerHTML = '<p>ಈ ಪುಟವನ್ನು ಸ್ಥಳೀಯ ಸರ್ವರ್ (http://localhost) ಮೂಲಕ ತೆರೆಯಿರಿ.</p>';
-  $('#a-rest').innerHTML = '';
+// Load state: body[data-load] = loading (placeholder) · ok (story) · error (message + retry).
+// The Mockbar "Load" switch shows each state; the article load sets it for real.
+function setLoad(state) {
+  document.body.dataset.load = state;
+  document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
+}
+let lastId = null;
+function retryArticle() { startArticle(lastId); }
+
+function showArticleError(page) {
+  const back = $('#a-err-back');
+  back.href = '../flipbook-reader/' + (page ? '?ed=' + V.editionFor(document.documentElement.dataset.pub) + '&p=' + page : '');
+  back.textContent = page ? 'ಪುಟ ' + page + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ' : 'ಪುಟಗಳಿಗೆ ಹಿಂತಿರುಗಿ';
+  setLoad('error');
+}
+
+// Share (as in the reader): the system share sheet where there is one, otherwise copy the link.
+function shareArticle() {
+  const url = location.href, title = $('#a-hl').textContent;
+  if (navigator.share) {
+    navigator.share({ title, url }).catch((e) => { if (e.name !== 'AbortError') window.rToast('ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'); });
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => window.rToast('ಲೇಖನದ ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ.'), () => window.rToast('ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'));
+  } else window.rToast('ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
 }
 
 function renderArticle(key, ed, a) {
@@ -245,14 +265,21 @@ function renderArticle(key, ed, a) {
 
 function startArticle(idFromUrl) {
   const key = V.editionFor(document.documentElement.dataset.pub), token = ++startToken;
+  let page = 0;
+  lastId = idFromUrl;
+  setLoad('loading');
   V.load(key).then((ed) => {
     const id = idFromUrl && ed.articles[idFromUrl] ? Promise.resolve(idFromUrl) : V.defaultArticle(key);
-    return id.then((id) => V.article(key, id).then((a) => {
-      if (token !== startToken) return;
-      renderArticle(key, ed, a);
-      history.replaceState(null, '', location.pathname + '?ed=' + key + '&id=' + a.id);
-    }));
-  }).catch((e) => { if (token === startToken) { console.warn(e); showArticleError(); } });
+    return id.then((id) => {
+      lastId = id; page = ed.articles[id] ? ed.articles[id].page : 0;
+      return V.article(key, id).then((a) => {
+        if (token !== startToken) return;
+        renderArticle(key, ed, a);
+        setLoad('ok');
+        history.replaceState(null, '', location.pathname + '?ed=' + key + '&id=' + a.id);
+      });
+    });
+  }).catch((e) => { if (token === startToken) { console.warn('Article failed to load (open the mocks through a local server):', e); showArticleError(page); } });
 }
 
 startArticle(new URLSearchParams(location.search).get('id'));

@@ -40,6 +40,12 @@
       <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
     </span>
     <span class="mockbar-group">
+      <span class="lbl">Load:</span>
+      <button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button>
+      <button data-load="loading" onclick="setLoad('loading')">Loading</button>
+      <button data-load="error" onclick="setLoad('error')">Error</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Brand:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
       <button data-pub="my" onclick="setPub('my')">Mayura</button>
@@ -60,7 +66,23 @@
   <main class="afeed">
 
     <!-- ░░ Article 1 ░░ -->
-    <article class="astory" lang="kn">
+    <article class="astory astory--main" lang="kn">
+      <!-- Loading: a placeholder in the shape of a story (title, byline, photo, text). -->
+      <div class="askel" role="status">
+        <span class="sr-only">ಲೇಖನ ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+        <span class="rskel askel-title"></span><span class="rskel askel-title askel-short"></span>
+        <span class="rskel askel-meta"></span>
+        <span class="rskel askel-hero"></span>
+        <span class="rskel askel-line"></span><span class="rskel askel-line"></span><span class="rskel askel-line"></span><span class="rskel askel-line askel-short"></span>
+      </div>
+      <!-- Load failed: say so, offer a retry and the way back to the printed page. -->
+      <div class="aerr" role="alert">
+        <p class="aerr-msg">ಈ ಲೇಖನವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</p>
+        <div class="aerr-acts">
+          <button class="btn aerr-retry" type="button" onclick="retryArticle()">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+          <a class="btn btn--ghost aerr-back" id="a-err-back" href="../flipbook-reader/">ಪುಟಗಳಿಗೆ ಹಿಂತಿರುಗಿ</a>
+        </div>
+      </div>
       <header class="ahead">
         <span class="akicker" id="a-kicker"></span>
         <h1 class="ahl" id="a-hl"></h1>
@@ -168,7 +190,7 @@
   <nav class="rbar" aria-label="ಲೇಖನ ಕ್ರಿಯೆಗಳು">
     <button class="rbar-btn" type="button" onclick="stepText(-1)"><span class="rbar-glyph" aria-hidden="true">ಅ−</span><span>ಚಿಕ್ಕದು</span></button>
     <button class="rbar-btn" type="button" onclick="stepText(1)"><span class="rbar-glyph" aria-hidden="true">ಅ+</span><span>ದೊಡ್ಡದು</span></button>
-    <button class="rbar-btn" type="button"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span>ಹಂಚಿಕೊಳ್ಳಿ</span></button>
+    <button class="rbar-btn" type="button" onclick="shareArticle()"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span>ಹಂಚಿಕೊಳ್ಳಿ</span></button>
   </nav>
 
   <!-- Subscribe bar: gold pill above the bottom bar (the reader's sticky subscribe). -->

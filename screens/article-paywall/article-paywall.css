@@ -53,6 +53,24 @@
 .aphoto figcaption { padding: 10px 14px 12px; color: #F4F1EA; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; }
 
 /* Body — the reader's article column. */
+/* Load states (body[data-load], set by mock.js): loading shows the placeholder, error the message; the story and its walls stay hidden. */
+.askel { display: none; }
+body[data-load="loading"] .askel { display: grid; gap: 14px; padding-bottom: 24px; }
+body[data-load="error"] .aerr { display: block; }
+body[data-load="loading"] .astory--main > :not(.askel),
+body[data-load="error"] .astory--main > :not(.aerr),
+body[data-load="loading"] .afeed > :not(.astory--main),
+body[data-load="error"] .afeed > :not(.astory--main) { display: none; }
+.askel-title { height: 28px; width: 92%; }
+.askel-meta { height: 14px; width: 45%; margin-bottom: 8px; }
+.askel-hero { width: 100%; aspect-ratio: 3 / 2; border-radius: 4px; }
+.askel-line { height: 16px; width: 100%; }
+.askel-short { width: 60%; }
+.aerr { display: none; margin: 8px 0 24px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); font-family: var(--sans); color: var(--ink); }
+.aerr-msg { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
+.aerr-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.aerr .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .abody { color: var(--ink); font-family: var(--serif); font-size: 1em; line-height: 2; }
 .abody p { margin: 0 0 1.5em; }
 .abody--loading { -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
