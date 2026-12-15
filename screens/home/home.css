@@ -131,14 +131,14 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
 @media (min-width: 1024px) {
   .home { grid-template-columns: 1fr minmax(288px, 368px); grid-template-areas: "hero shelf" "hero pay"; align-items: start; gap: 32px; padding: 32px 24px 48px; }
   .hhero {
-    grid-area: hero; position: sticky; top: calc(var(--rhead-h) + 24px);
+    grid-area: hero; position: sticky; top: calc(var(--rhead-h) + 32px); /* = .home padding-top: no shift when it sticks */
     grid-template-columns: minmax(0, 42%) 1fr; align-items: stretch; gap: 40px; padding: 40px;
-    height: calc(100vh - var(--rhead-h) - 48px); min-height: 416px; max-height: 768px;
+    height: calc(100vh - var(--rhead-h) - 64px); min-height: 416px; max-height: 768px;
   }
   /* Cover art is never cropped: it scales to fit the panel at its natural ratio. */
   .hhero-cover { display: flex; align-items: center; justify-content: center; min-height: 0; }
   .hhero-art { display: inline-block; }
-  .hhero-cover img { width: auto; max-width: 100%; height: auto; max-height: min(688px, calc(100vh - var(--rhead-h) - 128px)); border-radius: 12px; }
+  .hhero-cover img { width: auto; max-width: 100%; height: auto; max-height: min(688px, calc(100vh - var(--rhead-h) - 144px)); border-radius: 12px; }
   .hhero-copy { gap: 14px; align-content: center; }
   .hhero-eyebrow { font-size: 16px; }
   .hhero-title { font-size: 44px; }
