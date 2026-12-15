@@ -258,6 +258,17 @@
     sync();
   }
 
+  // Short status message (.rtoast), announced to screen readers. Screens call window.rToast(text).
+  var toastTimer = 0;
+  window.rToast = function (text) {
+    var t = document.querySelector('.rtoast');
+    if (!t) { t = el('<p class="rtoast" role="status" aria-live="polite"></p>'); document.body.appendChild(t); }
+    t.textContent = text;
+    requestAnimationFrame(function () { t.classList.add('is-on'); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
+  };
+
   function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); favicon(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

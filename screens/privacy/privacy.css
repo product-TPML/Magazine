@@ -26,16 +26,14 @@
 body[data-auth="anon"] .pc { display: none; }
 body[data-auth="anon"] .pc-signedout { display: flex; }
 
-/* Loading skeleton — consent config being fetched (signed-in only). */
+/* Loading skeleton — consent config being fetched (signed-in only). Shimmer: .rskel in reader-chrome.css. */
 .pc-loading { display: none; flex-direction: column; gap: 14px; }
 body[data-pcstate="loading"] .pc { display: none; }
 body[data-pcstate="loading"][data-auth="sub"] .pc-loading { display: flex; }
 body[data-auth="anon"] .pc-loading { display: none; }
 .pc-skel-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; }
-.pc-skel-h { border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 25%, color-mix(in srgb, var(--line) 18%, transparent) 50%, color-mix(in srgb, var(--line) 55%, transparent) 75%); background-size: 200% 100%; animation: pc-shimmer 1.3s linear infinite; height: 14px; width: 40%; }
-.pc-skel-row { border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 25%, color-mix(in srgb, var(--line) 18%, transparent) 50%, color-mix(in srgb, var(--line) 55%, transparent) 75%); background-size: 200% 100%; animation: pc-shimmer 1.3s linear infinite; height: 44px; width: 100%; }
-@keyframes pc-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .pc-skel-h, .pc-skel-row { animation: none; } }
+.pc-skel-h { height: 14px; width: 40%; }
+.pc-skel-row { height: 44px; width: 100%; }
 
 /* Save-error banner — a consent write failed (production retries on tap). */
 .pc-saveerror { display: none; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, #C0392B 14%, var(--surface-2)); border: 1px solid color-mix(in srgb, #C0392B 45%, var(--line)); color: #C0392B; }
