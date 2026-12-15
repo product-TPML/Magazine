@@ -17,7 +17,7 @@
      "after" = pages after the index page. Access then depends on the reader:
      guest → registration wall · registered/expired → low-resolution page + prompt
      · subscriber → high-resolution page. -->
-<body class="has-rbar" data-reader="guest" data-page="after" data-plans="2" data-layout="swipe" data-lowres="open" data-spread="two" data-long="0" data-edition="ಡಿಸೆಂಬರ್ 17">
+<body class="has-rbar" data-reader="guest" data-page="after" data-reads="0" data-plans="2" data-layout="swipe" data-lowres="open" data-spread="two" data-long="0">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
@@ -34,8 +34,9 @@
     </span>
     <span class="mockbar-group">
       <span class="lbl">Pages:</span>
-      <button data-page="free" onclick="setPage('free')">2–3 (to index)</button>
-      <button data-page="after" class="on" onclick="setPage('after')">18–19 (after index)</button>
+      <button type="button" onclick="jumpTo('cover')">Cover</button>
+      <button type="button" onclick="jumpTo('index')">Index page</button>
+      <button type="button" onclick="jumpTo('after')">After index</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Plans:</span>
@@ -53,11 +54,6 @@
       <button data-theme="light" onclick="setTheme('light')">Light</button>
       <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
     </span>
-    <span class="mockbar-group">
-      <span class="lbl">Edition:</span>
-      <button data-long="0" class="on" onclick="setLong('0')">64 pages</button>
-      <button data-long="1" onclick="setLong('1')">96 pages (slider)</button>
-    </span>
     <span class="spacer"></span>
     <a href="../flipbook-zoom/">HD zoom →</a>
     <a href="../../index.html">← All mocks</a>
@@ -68,67 +64,9 @@
   <main class="mv" aria-label="ಪುಟ ನೋಟ">
     <div class="mv-canvas" tabindex="0" aria-label="ಸಂಚಿಕೆಯ ಪುಟಗಳು">
 
-      <!-- ░░ Pages 2–3: up to and including the index page — free for everyone ░░ -->
-      <div class="mv-spread mv-spread--free">
-        <div class="mv-leaf">
-          <div class="rep-page" role="img" aria-label="ಪುಟ 2 — ಸಂಪಾದಕೀಯ, ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
-            <div class="rp-folio"><span class="rp-sec">ಸಂಪಾದಕೀಯ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">2</span></div>
-            <h2 class="rp-hl">ಓದುಗರೊಂದಿಗೆ</h2>
-            <p class="rp-dek">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಮಹಿಳೆಯರ ಆರೋಗ್ಯ, ಚಳಿಗಾಲದ ಪ್ರವಾಸ ಮತ್ತು ಹೊಸ ಧಾರಾವಾಹಿಯ ಮೊದಲ ಕಂತು.</p>
-            <div class="rp-cols">
-              <p>ಚಳಿಗಾಲ ಮತ್ತೆ ಬಂದಿದೆ. ಬೆಳಗಿನ ಮಂಜು, ಸಂಜೆಯ ಚಳಿ — ಓದಿಗೆ ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಕಾಲ ಬೇರೆ ಇಲ್ಲ.</p>
-              <p>ಈ ವಾರದ ಮುಖ್ಯ ಲೇಖನ ನಲವತ್ತರ ವಯಸ್ಸಿನ ಬದಲಾವಣೆಗಳ ಬಗ್ಗೆ. ಓದಿ, ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ತಿಳಿಸಿ.</p>
-            </div>
-            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
-          </div>
-        </div>
-        <div class="mv-leaf">
-          <div class="rep-page" role="img" aria-label="ಪುಟ 3 — ಪರಿವಿಡಿ, ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
-            <div class="rp-folio"><span class="rp-sec">ಪರಿವಿಡಿ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">3</span></div>
-            <h2 class="rp-hl">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ</h2>
-            <ol class="rp-index">
-              <li><span>ನಲವತ್ತರ ಮನ್ವಂತರ</span><b>18</b></li>
-              <li><span>ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!</span><b>24</b></li>
-              <li><span>ಕಥೆ: ಮಳೆಯ ಹಾಡು</span><b>30</b></li>
-              <li><span>ಧಾರಾವಾಹಿ</span><b>40</b></li>
-              <li><span>ಸಿನಿಮಾ</span><b>52</b></li>
-              <li><span>ಪದಬಂಧ</span><b>62</b></li>
-            </ol>
-            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ░░ Pages 18–19: after the index page — access depends on the reader ░░ -->
-      <div class="mv-spread mv-spread--after">
-        <div class="mv-leaf">
-          <div class="rep-page" role="img" aria-label="ಪುಟ 18 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
-            <div class="rp-folio"><span class="rp-sec">ಆರೋಗ್ಯ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">18</span></div>
-            <h2 class="rp-hl">ನಲವತ್ತರ ಮನ್ವಂತರ</h2>
-            <div class="rp-byline">ಸುಮಲತಾ ಎನ್.</div>
-            <p class="rp-dek">ಮಹಿಳೆಯರ ನಲವತ್ತನೇ ವಯಸ್ಸಿನ ದೈಹಿಕ ಮತ್ತು ಮಾನಸಿಕ ಬದಲಾವಣೆಗಳು ಹಾಗೂ ಅವುಗಳ ನಿರ್ವಹಣೆ.</p>
-            <figure class="rp-fig"><img src="assets/rel1.jpg" alt="" /></figure>
-            <div class="rp-cols">
-              <p>ನಲವತ್ತರ ಹೊಸ್ತಿಲು ಬದುಕಿನ ಮಹತ್ವದ ತಿರುವು. ದೇಹದಲ್ಲಿ ಬದಲಾವಣೆಗಳು ಮೆಲ್ಲಗೆ ಆರಂಭವಾಗುತ್ತವೆ.</p>
-              <p>ಸರಿಯಾದ ಆಹಾರ, ನಿಯಮಿತ ವ್ಯಾಯಾಮ ಮತ್ತು ಸಮಯಕ್ಕೆ ತಕ್ಕ ತಪಾಸಣೆ — ಇವು ಈ ಹಂತವನ್ನು ಸುಲಭಗೊಳಿಸುತ್ತವೆ.</p>
-            </div>
-            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
-          </div>
-        </div>
-        <div class="mv-leaf">
-          <div class="rep-page" role="img" aria-label="ಪುಟ 19 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
-            <div class="rp-folio"><span class="rp-sec">ಆರೋಗ್ಯ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">19</span></div>
-            <h3 class="rp-hl rp-hl--sm">ನಿದ್ದೆ, ನೀರು, ನಡಿಗೆ</h3>
-            <figure class="rp-fig"><img src="assets/hero.jpg" alt="" /></figure>
-            <div class="rp-cols">
-              <p>ಮಾನಸಿಕ ಆರೋಗ್ಯವೂ ದೈಹಿಕ ಆರೋಗ್ಯದಷ್ಟೇ ಮುಖ್ಯ. ಮನಸ್ಸಿನ ಏರಿಳಿತಗಳನ್ನು ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.</p>
-              <p>ವೈದ್ಯರ ಸಲಹೆಯೊಂದಿಗೆ ಜೀವನಶೈಲಿಯಲ್ಲಿ ಸಣ್ಣ ಬದಲಾವಣೆಗಳನ್ನು ಮಾಡಿಕೊಂಡರೆ ನಲವತ್ತರ ನಂತರದ ಬದುಕು ಹಗುರ.</p>
-              <p>ನಿದ್ದೆ, ನೀರು ಮತ್ತು ನಡಿಗೆ — ಈ ಮೂರನ್ನು ಮರೆಯಬೇಡಿ ಎನ್ನುತ್ತಾರೆ ತಜ್ಞರು.</p>
-            </div>
-            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
-          </div>
-        </div>
-
+      <!-- Real page images, rendered by mock.js from shared/editions (see shared/edition-data.js).
+           .mv-gate (guest wall) sits in the spread, after the leaves. -->
+      <div class="mv-spread" id="mv-spread">
         <!-- GUEST: registration wall over the blurred page. -->
         <div class="mv-gate r-anon">
           <section class="rpay rwall rfold" aria-labelledby="rwall-title">
@@ -202,12 +140,8 @@
             <a class="rplan-cta" href="../checkout/"><span class="rplan-cta-x">ಈ ಯೋಜನೆ </span>ಆಯ್ಕೆಮಾಡಿ</a>
           </article>
         </div>
-        <!-- Articles on these pages: readable now (counts against the article meter). -->
-        <div class="mv-low-arts">
-          <span class="mv-low-arts-h">ಈ ಪುಟಗಳಲ್ಲಿ ಓದಿ:</span>
-          <a class="mv-low-art" href="../article-paywall/">ನಲವತ್ತರ ಮನ್ವಂತರ</a>
-          <a class="mv-low-art" href="../article-paywall/">ನಿದ್ದೆ, ನೀರು, ನಡಿಗೆ</a>
-        </div>
+        <!-- Articles on these pages (max 3), filled by mock.js: readable now, counts against the article meter. -->
+        <div class="mv-low-arts" hidden></div>
         <div class="mv-low-links">
           <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
         </div>
@@ -226,15 +160,7 @@
     <div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="contents-title">
       <div class="rmenu-head"><h2 id="contents-title">ವಿಷಯಸೂಚಿ</h2>
         <button class="ricon" type="button" data-close-panel aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <div class="rmenu-body">
-        <h3 class="rlist-h">ಲೇಖನಗಳು</h3>
-        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ನಲವತ್ತರ ಮನ್ವಂತರ</strong><small>ಸುಮಲತಾ ಎನ್.</small></span><span class="rrow-meta">ಪುಟ 18</span></a>
-        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!</strong><small>ಚನಬಸನಗೌಡ ಎಸ್. ಪಾಟೀಲ</small></span><span class="rrow-meta">ಪುಟ 24</span></a>
-        <h3 class="rlist-h">ಕಥೆ</h3>
-        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ಮಳೆಯ ಹಾಡು</strong><small>ಕಥೆ</small></span><span class="rrow-meta">ಪುಟ 30</span></a>
-        <h3 class="rlist-h">ಧಾರಾವಾಹಿ</h3>
-        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ಧಾರಾವಾಹಿ · ಕಂತು 12</strong><small>ಧಾರಾವಾಹಿ</small></span><span class="rrow-meta">ಪುಟ 40</span></a>
-      </div>
+      <div class="rmenu-body" id="contents-body"></div>
     </div>
   </div>
 
@@ -244,10 +170,7 @@
     <div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="stories-title">
       <div class="rmenu-head"><h2 id="stories-title">ಈ ಪುಟದ ಲೇಖನಗಳು</h2>
         <button class="ricon" type="button" data-close-panel aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <div class="rmenu-body">
-        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ನಲವತ್ತರ ಮನ್ವಂತರ</strong><small>ಸುಮಲತಾ ಎನ್.</small></span><span class="rrow-meta">ಪುಟ 18</span></a>
-        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ನಿದ್ದೆ, ನೀರು, ನಡಿಗೆ</strong><small>ತಜ್ಞರ ಸಲಹೆ</small></span><span class="rrow-meta">ಪುಟ 19</span></a>
-      </div>
+      <div class="rmenu-body" id="stories-body"></div>
     </div>
   </div>
 
@@ -283,6 +206,7 @@
     <button class="rbar-btn mv-read-many" type="button" data-open-panel="stories"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span>ಲೇಖನ ಓದಿ</span></button>
   </nav>
 
+  <script src="../../shared/edition-data.js"></script>
   <script src="mock.js"></script>
   <script src="../../reader-chrome.js"></script>
 </body>
