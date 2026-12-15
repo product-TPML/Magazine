@@ -42,7 +42,7 @@
 
 /* Add-on — the OTHER title's colour, from --o-* vars set per add-on variant */
 .addon-my, .addon-su { --o-fill: var(--fill); --o-accent: var(--accent); }
-.ck-addon { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 16px 0 0; padding: 14px; border: 1.5px solid color-mix(in srgb, var(--o-accent) 45%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--o-fill) 6%, transparent); cursor: pointer; min-height: 44px; }
+.ck-addon { display: none; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 16px 0 0; padding: 14px; border: 1.5px solid color-mix(in srgb, var(--o-accent) 45%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--o-fill) 6%, transparent); cursor: pointer; min-height: 44px; }
 .ck-addon-box { width: 22px; height: 22px; border: 2px solid color-mix(in srgb, var(--o-accent) 60%, var(--line)); border-radius: 5px; margin-top: 1px; position: relative; transition: background .12s, border-color .12s; }
 .ck-addon-body { display: flex; flex-direction: column; gap: 3px; }
 .ck-addon-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -51,7 +51,7 @@
 .ck-addon-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.5; }
 .ck-addon-ref { font-family: var(--sans); font-size: 13px; color: var(--muted); text-decoration: line-through; opacity: .8; }
 /* Bundle = the add-on pre-checked (the one honest pre-tick, 11c). */
-body[data-plan="bundle"] .addon-my { border-color: var(--o-accent); background: color-mix(in srgb, var(--o-fill) 11%, transparent); }
+body[data-plan="bundle"] .addon-my { display: grid; border-color: var(--o-accent); background: color-mix(in srgb, var(--o-fill) 11%, transparent); }
 body[data-plan="bundle"] .addon-my .ck-addon-box { background: var(--o-fill); border-color: var(--o-fill); }
 body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid var(--on-fill); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 
@@ -76,8 +76,8 @@ body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position:
 .ck-bd-total b { font-family: var(--sans); font-weight: 600; font-size: 27px; color: var(--accent); }
 
 /* Primary actions: the reader's gold call-to-action (same as .rpay-cta). */
-.ck-pay-cta, .ck-obtn--primary, .ck-upsell-btn { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); }
-.ck-pay-cta { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
+.ck-pay-cta { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
+.ck-obtn--primary { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); }
 .ck-pay-cta:hover, .ck-obtn--primary:hover { filter: brightness(1.04); }
 .ck-pay-cta:focus-visible, .ck-obtn:focus-visible, .ck-upsell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ck-terms { font-family: var(--sans); font-size: 13px; color: var(--muted); text-align: center; margin: 12px 0 0; line-height: 1.5; }
@@ -120,9 +120,7 @@ body[data-plan="pv"]     .pv-prem { display: inline; }
 
 /* Add-on row: Mayura for su & bundle, Sudha for my. Never on Prajavani Premium
    (both magazines already included at the flat price) or a single issue. */
-.ck-addon { display: none; }
 body[data-plan="su"]     .addon-my,
-body[data-plan="bundle"] .addon-my,
 body[data-plan="my"]     .addon-su { display: grid; }
 
 /* ── Single-issue plan (₹25 buy-this-issue) — no add-on, no promo, + upsell ── */
@@ -134,7 +132,7 @@ body[data-plan="issue"] .ck-upsell { display: grid; }
 .ck-upsell-k { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--accent); }
 .ck-upsell-h { font-family: var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
 .ck-upsell-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }
-.ck-upsell-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 6px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.ck-upsell-btn { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 6px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
 .ck-upsell:hover .ck-upsell-btn { filter: brightness(1.08); }
 
 /* ── Outcome states (paying · success · failed · owned) ───────────────────── */

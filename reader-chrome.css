@@ -42,7 +42,7 @@
   display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 4px;
   background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
   border: 1px solid var(--cta-gold-line); box-shadow: 0 2px 0 var(--cta-gold-shadow);
-  font-family: var(--sans); font-size: 13px; font-weight: 600; white-space: nowrap;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; white-space: nowrap; gap: 6px;
 }
 body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: none; }
 /* Nandi mark (Product Team reader's premium-icon) on every subscribe action. */
@@ -51,7 +51,6 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
   -webkit-mask: url("shared/img/premium-icon.svg") center / contain no-repeat;
           mask: url("shared/img/premium-icon.svg") center / contain no-repeat;
 }
-.rhead-sub span { gap: 6px; }
 .ricon {
   display: inline-grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; padding: 0;
   color: inherit; background: transparent; border: 0; border-radius: 10px; cursor: pointer;
@@ -144,8 +143,7 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
 .rpay-benefits--icons .rb-adlite::before { background-image: url("shared/img/icon-ad-lite.svg"); }
 .rpay-plans { display: grid; gap: 10px; }
 body[data-plans="1"] .rplan--second { display: none; }
-.rplan { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md); background: rgba(255,255,255,.08); border: 1px solid rgba(255,211,77,.45); }
-.rplan { position: relative; }
+.rplan { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md); background: rgba(255,255,255,.08); border: 1px solid rgba(255,211,77,.45); position: relative; }
 .rplan-badge {
   justify-self: start; display: none; align-items: center; padding: 2px 10px; border-radius: 999px;
   background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
@@ -185,9 +183,8 @@ body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text)
 }
 .rpay-all:hover { background: rgba(255,255,255,.12); border-color: #FFFFFF; }
 .rpay-login { margin: 0; text-align: center; font-family: var(--sans); font-size: 14.5px; color: #FFFFFF; }
-.rpay-login a { display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 /* Login link: the reader's login-arrow icon after the text (icon not underlined). */
-.rpay-login a { gap: 5px; text-decoration: none; }
+.rpay-login a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none; text-underline-offset: 3px; }
 .rpay-login a::after {
   content: ""; flex: 0 0 auto; width: 14px; height: 14px; background-color: currentColor;
   -webkit-mask: url("shared/img/icon-login-arrow.svg") center / contain no-repeat;

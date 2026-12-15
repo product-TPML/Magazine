@@ -32,9 +32,8 @@ body[data-pcstate="loading"] .pc { display: none; }
 body[data-pcstate="loading"][data-auth="sub"] .pc-loading { display: flex; }
 body[data-auth="anon"] .pc-loading { display: none; }
 .pc-skel-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; }
-.pc-skel-h, .pc-skel-row { border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 25%, color-mix(in srgb, var(--line) 18%, transparent) 50%, color-mix(in srgb, var(--line) 55%, transparent) 75%); background-size: 200% 100%; animation: pc-shimmer 1.3s linear infinite; }
-.pc-skel-h { height: 14px; width: 40%; }
-.pc-skel-row { height: 44px; width: 100%; }
+.pc-skel-h { border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 25%, color-mix(in srgb, var(--line) 18%, transparent) 50%, color-mix(in srgb, var(--line) 55%, transparent) 75%); background-size: 200% 100%; animation: pc-shimmer 1.3s linear infinite; height: 14px; width: 40%; }
+.pc-skel-row { border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 25%, color-mix(in srgb, var(--line) 18%, transparent) 50%, color-mix(in srgb, var(--line) 55%, transparent) 75%); background-size: 200% 100%; animation: pc-shimmer 1.3s linear infinite; height: 44px; width: 100%; }
 @keyframes pc-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .pc-skel-h, .pc-skel-row { animation: none; } }
 
