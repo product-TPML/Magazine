@@ -10,13 +10,11 @@
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
   <link rel="stylesheet" href="../../chrome.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="authors.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-auth="anon" data-nav="authors">
-
-  <!-- MOCK CONTROL DOCK — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Authors · ಲೇಖಕರು</strong>
     <span class="mockbar-tag">mock</span>
@@ -35,85 +33,43 @@
     <a href="../../index.html">&larr; All mocks</a>
   </div>
 
-  <!-- CHROME (current production Shell) -->
-  <div class="util"><div class="util-in">
-    <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
-    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a class="sign-in-link" href="../signin/">ಪ್ರವೇಶ</a>
-      <a class="account-link" href="../account/">ನನ್ನ ಖಾತೆ</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="ಬೆಳಕು/ಕತ್ತಲೆ ಬದಲಿಸಿ">
-        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
-      </button>
+  <main class="pg">
+    <header class="pg-hd">
+      <h1 class="pg-title">ಲೇಖಕರು</h1>
+      <p class="pg-sub">29 ಲೇಖಕರು · ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳಿಂದ</p>
+      <a class="pg-link" href="../sections/">ವಿಭಾಗಗಳ ಪ್ರಕಾರ ಹುಡುಕಿ →</a>
+    </header>
+    <nav class="rlist" aria-label="ಲೇಖಕರು">
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ವಿಶಾಖ ಎನ್‌.</strong><small>ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್ · ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿಬಿಟ್ಸ್</small></span><span class="rrow-meta">23 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಶಶಿಕುಮಾರ್ ಸಿ.</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು · ಮುಖ್ಯಪುಟ</small></span><span class="rrow-meta">23 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ರಶ್ಮಿ ಎಸ್‌</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು · ನಮ್ಮ ಸೀರೆ ಸಿರಿ</small></span><span class="rrow-meta">20 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ರಾಹುಲ ಬೆಳಗಲಿ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು · ಇತರ</small></span><span class="rrow-meta">19 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ರಾಘವೇಂದ್ರ ಕೆ.</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">18 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ರಾಮ್‌</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">18 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">17 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</strong><small>ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್ · ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿಬಿಟ್ಸ್</small></span><span class="rrow-meta">17 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಗಿರೀಶ ದೊಡ್ಡಮನಿ</strong><small>ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">10 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಜಿ.ವಿ. ಆನಂದಮೂರ್ತಿ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">9 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಉಮಾ ಅನಂತ್‌</strong><small>ಲೇಖನಗಳು · ಕಥೆ</small></span><span class="rrow-meta">7 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಗಿರೀಶ್‌ ಸಿ.ಜಿ. ಚಾರ್ಟೆಂಡ್‌ ಅಕೌಂಟೆಂಟ್‌</strong><small>ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">7 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಮೀನಾಕ್ಷಿ ಬಾಳಿ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">7 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಸಂಜಯ್‌ ಗುಬ್ಬಿ</strong><small>ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">6 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ವಿಕ್ರಂ ಕಾಂತಿಕೆರೆ</strong><small>ಲೇಖನಗಳು</small></span><span class="rrow-meta">5 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ವೀಣಾ ಶಂಕರ್</strong><small>ಲೇಖನಗಳು · ಬೆನ್ನುಡಿ</small></span><span class="rrow-meta">5 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಸವಿತಾ ಶರತ್‌</strong><small>ಫ್ಯಾಷನ್</small></span><span class="rrow-meta">4 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಕವಿತಾ ವಿನು ಭಟ್ಟ</strong><small>ಸೌಂದರ್ಯ · ಲೇಖನಗಳು</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಕೆ.ಎಸ್‌.ವಿ.</strong><small>ಲೇಖನಗಳು · ಗಾಂಧಿನಗರ ನ್ಯೂಸ್ / ಸಿನಿಬಿಟ್</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಗಾಯತ್ರಿ ಎಸ್.ಎನ್.</strong><small>ಲೇಖನಗಳು · ಧಾರಾವಾಹಿ-14</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಗೋವರ್ಧನ ಎಸ್‌.ಎನ್‌.</strong><small>ಇತರ · ನಮ್ಮ ಸೀರೆ ಸಿರಿ</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಪ್ರಮೋದ ಕುಲಕರ್ಣಿ</strong><small>ಲೇಖನಗಳು</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಮನೋಜಕುಮಾರ್ ಗುದ್ದಿ</strong><small>ಆಹಾ 'ಸವಿ'ಗನ್ನಡ · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಶಶಿಕಾಂತ ಎಸ್‌. ಶೆಂಬೆಳ್ಳಿ</strong><small>ಆಹಾ 'ಸವಿ'ಗನ್ನಡ · ಲೇಖನಗಳು</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಶ್ರೀರಂಜನಿ ಅಡಿಗ</strong><small>ಲೇಖನಗಳು · ಧಾರಾವಾಹಿ-23</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಶ್ವೇತಾ ಕೃಷ್ಣಮೂರ್ತಿ</strong><small>ಫ್ಯಾಷನ್ · ಲೇಖನಗಳು</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಸಿದ್ದಯ್ಯ ಹಿರೇಮಠ</strong><small>ಲೇಖನಗಳು · ಮುಖ್ಯಪುಟ</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಸುಧಾ ಪ್ರಭಾಕರ್</strong><small>ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
+        <a class="rrow" href="../author/"><span class="rrow-copy"><strong>ಸುಮಾವೀಣಾ</strong><small>ಲೇಖನಗಳು · ಧಾರಾವಾಹಿ-11</small></span><span class="rrow-meta">3 ಲೇಖನ</span></a>
     </nav>
-  </div></div>
-
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="../home/" aria-label="ಸುಧಾ">
-        <img class="brand-logo brand-logo-light" src="../edition/img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark" src="../edition/img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
-      </a>
-      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-    </div>
-    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
-      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
-      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
-      <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a class="secnav-link active" href="../authors/">ಲೇಖಕರు</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <div class="authcol">
-      <nav class="crumbs" aria-label="ಮಾರ್ಗ">
-        <a href="../home/">ಮುಖಪುಟ</a><span aria-current="page">ಲೇಖಕರು</span>
-      </nav>
-
-      <header class="auth-hd">
-        <span class="auth-eyebrow">ಹಬ್</span>
-        <h1 class="auth-title">ಲೇಖಕರు</h1>
-        <p class="auth-sub">29 ಲೇಖಕರు · ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳಿಂದ</p>
-        <a class="hub-switch" href="../sections/">ವಿಭಾಗಗಳ ಪ್ರಕಾರ ಹುಡುಕಿ →</a>
-      </header>
-
-      <ul class="hub-list">
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ವಿಶಾಖ ಎನ್‌.</span><span class="hub-kicker">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್ · ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿಬಿಟ್ಸ್</span></span><span class="hub-count">23</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಶಶಿಕುಮಾರ್ ಸಿ.</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು · ಮುಖ್ಯಪುಟ</span></span><span class="hub-count">23</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ರಶ್ಮಿ ಎಸ್‌</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು · ನಮ್ಮ ಸೀರೆ ಸಿರಿ</span></span><span class="hub-count">20</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ರಾಹುಲ ಬೆಳಗಲಿ</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು · ಇತರ</span></span><span class="hub-count">19</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ರಾಘವೇಂದ್ರ ಕೆ.</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span><span class="hub-count">18</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ರಾಮ್‌</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span><span class="hub-count">18</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span><span class="hub-count">17</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span><span class="hub-kicker">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್ · ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿಬಿಟ್ಸ್</span></span><span class="hub-count">17</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಗಿರೀಶ ದೊಡ್ಡಮನಿ</span><span class="hub-kicker">ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳు</span></span><span class="hub-count">10</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಜಿ.ವಿ. ಆನಂದಮೂರ್ತಿ</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span><span class="hub-count">9</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಉಮಾ ಅನಂತ್‌</span><span class="hub-kicker">ಲೇಖನಗಳು · ಕಥೆ</span></span><span class="hub-count">7</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಗಿರೀಶ್‌ ಸಿ.ಜಿ. ಚಾರ್ಟೆಂಡ್‌ ಅಕೌಂಟೆಂಟ್‌</span><span class="hub-kicker">ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span><span class="hub-count">7</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಮೀನಾಕ್ಷಿ ಬಾಳಿ</span><span class="hub-kicker">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span><span class="hub-count">7</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಸಂಜಯ್‌ ಗುಬ್ಬಿ</span><span class="hub-kicker">ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳు</span></span><span class="hub-count">6</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ವಿಕ್ರಂ ಕಾಂತಿಕೆರೆ</span><span class="hub-kicker">ಲೇಖನಗಳು</span></span><span class="hub-count">5</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ವೀಣಾ ಶಂಕರ್</span><span class="hub-kicker">ಲೇಖನಗಳು · ಬೆನ್ನುಡಿ</span></span><span class="hub-count">5</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಸವಿತಾ ಶರತ್‌</span><span class="hub-kicker">ಫ್ಯಾಷನ್</span></span><span class="hub-count">4</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಕವಿತಾ ವಿನು ಭಟ್ಟ</span><span class="hub-kicker">ಸೌಂದರ್ಯ · ಲೇಖನಗಳು</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಕೆ.ಎಸ್‌.ವಿ.</span><span class="hub-kicker">ಲೇಖನಗಳు · ಗಾಂಧಿನಗರ ನ್ಯೂಸ್ / ಸಿನಿಬಿಟ್</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಗಾಯತ್ರಿ ಎಸ್.ಎನ್.</span><span class="hub-kicker">ಲೇಖನಗಳು · ಧಾರಾವಾಹಿ-14</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಗೋವರ್ಧನ ಎಸ್‌.ಎನ್‌.</span><span class="hub-kicker">ಇತರ · ನಮ್ಮ ಸೀರೆ ಸಿರಿ</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಪ್ರಮೋದ ಕುಲಕರ್ಣಿ</span><span class="hub-kicker">ಲೇಖನಗಳು</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಮನೋಜಕುಮಾರ್ ಗುದ್ದಿ</span><span class="hub-kicker">ಆಹಾ 'ಸವಿ'ಗನ್ನಡ · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳు</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಶಶಿಕಾಂತ ಎಸ್‌. ಶೆಂಬೆಳ್ಳಿ</span><span class="hub-kicker">ಆಹಾ 'ಸವಿ'ಗನ್ನಡ · ಲೇಖನಗಳು</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಶ್ರೀರಂಜನಿ ಅಡಿಗ</span><span class="hub-kicker">ಲೇಖನಗಳು · ಧಾರಾವಾಹಿ-23</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಶ್ವೇತಾ ಕೃಷ್ಣಮೂರ್ತಿ</span><span class="hub-kicker">ಫ್ಯಾಷನ್ · ಲೇಖನಗಳು</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಸಿದ್ದಯ್ಯ ಹಿರೇಮಠ</span><span class="hub-kicker">ಲೇಖನಗಳು · ಮುಖ್ಯಪುಟ</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಸುಧಾ ಪ್ರಭಾಕರ್</span><span class="hub-kicker">ಲೇಖನಗಳು · ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span><span class="hub-count">3</span></a></li>
-        <li><a class="hub-row" href="../author/"><span class="hub-main"><span class="hub-name">ಸುಮಾವೀಣಾ</span><span class="hub-kicker">ಲೇಖನಗಳು · ಧಾರಾವಾಹಿ-11</span></span><span class="hub-count">3</span></a></li>
-      </ul>
-    </div>
   </main>
 
   <footer class="foot">
@@ -153,6 +109,6 @@
       document.body.setAttribute('data-auth', mode);
     }
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
