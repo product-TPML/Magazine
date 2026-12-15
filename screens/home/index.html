@@ -44,6 +44,11 @@
       <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
     </span>
     <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
       <button data-theme="light" onclick="setTheme('light')">Light</button>
@@ -62,15 +67,15 @@
          edition's hero story link. The "new edition" notice sits on the cover and
          fades after a few seconds (body[data-newed="on"]). ── -->
     <section class="hhero" aria-label="ಈ ವಾರದ ಸಂಚಿಕೆ">
-      <a class="hhero-cover" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆ ಓದಿ">
+      <a class="hhero-cover" id="hhero-cover" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆ ಓದಿ">
         <span class="hhero-art">
-          <img src="img/cover.jpg" alt="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" />
+          <img id="hhero-img" src="img/cover.jpg" alt="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" />
           <span class="hnew" role="status"><span class="hnew-dot" aria-hidden="true"></span>ಹೊಸ ಸಂಚಿಕೆ</span>
         </span>
       </a>
       <div class="hhero-copy">
         <p class="hhero-eyebrow">ಈ ವಾರದ ಸಂಚಿಕೆ</p>
-        <h1 class="hhero-title">ಸುಧಾ<span>ಡಿಸೆಂಬರ್ 17, 2026</span></h1>
+        <h1 class="hhero-title"><b id="hhero-brand">ಸುಧಾ</b><span id="hhero-date">ಡಿಸೆಂಬರ್ 17, 2026</span></h1>
         <a class="hhero-read" href="../flipbook-reader/">ಈಗ ಓದಿ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <a class="hhero-link hhero-continue r-in" href="../article-paywall/">
           <span class="hhero-k">ಓದು ಮುಂದುವರಿಸಿ · ಪುಟ 24</span>
@@ -168,6 +173,7 @@
     </div>
   </footer>
 
+  <script src="../../shared/edition-data.js"></script>
   <script src="mock.js"></script>
   <script src="../../reader-chrome.js"></script>
 </body>

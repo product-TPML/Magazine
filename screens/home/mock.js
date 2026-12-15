@@ -37,3 +37,28 @@ function setPlans(count) {
     b.classList.toggle('on', b.dataset.plans === count));
   document.body.setAttribute('data-plans', count);
 }
+
+// Brand (Sudha / Mayura): the hero shows the real cover of that brand's edition.
+function setPub(pub) {
+  document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+  document.documentElement.setAttribute('data-pub', pub);
+  syncHero();
+}
+function syncHero() {
+  const V = window.VSEdition;
+  if (!V) return;
+  const key = V.editionFor(document.documentElement.getAttribute('data-pub') || 'su'), label = V.dateLabel(key);
+  const my = V.pubOf(key) === 'my';
+  document.getElementById('hhero-img').src = V.coverUrl(key);
+  document.getElementById('hhero-img').alt = label + ' ಸಂಚಿಕೆಯ ಮುಖಪುಟ';
+  document.getElementById('hhero-brand').textContent = my ? 'ಮಯೂರ' : 'ಸುಧಾ';
+  document.getElementById('hhero-date').textContent = label;
+  const link = document.getElementById('hhero-cover');
+  link.href = '../flipbook-reader/?ed=' + key;
+  link.setAttribute('aria-label', label + ' ಸಂಚಿಕೆ ಓದಿ');
+  document.querySelector('.hhero-read').href = '../flipbook-reader/?ed=' + key;
+}
+(function () {
+  const ed0 = new URLSearchParams(location.search).get('ed');
+  if (ed0 && /^(SU|MY)-/.test(ed0)) setPub(window.VSEdition.pubOf(ed0)); else syncHero();
+})();
