@@ -244,14 +244,14 @@ body.has-rbar { padding-bottom: calc(var(--rbar-h) + env(safe-area-inset-bottom)
    body[data-reader] = guest | reg | sub | lapsed. lapsed = expired subscriber,
    treated as a non-subscriber. r-in = any signed-in reader; r-convert = not an
    active subscriber; r-meter = registered or expired (signed-in, on the meter). */
-body:not([data-reader="guest"])  .r-anon   { display: none !important; }
-body:not([data-reader="reg"])    .r-reg    { display: none !important; }
-body:not([data-reader="sub"])    .r-sub    { display: none !important; }
-body:not([data-reader="lapsed"]) .r-lapsed { display: none !important; }
-body[data-reader="guest"]  .r-in      { display: none !important; }
-body[data-reader="sub"]    .r-convert { display: none !important; }
-body[data-reader="guest"]  .r-meter   { display: none !important; }
-body[data-reader="sub"]    .r-meter   { display: none !important; }
+body:not([data-reader="guest"])  .r-anon   { display: none; }
+body:not([data-reader="reg"])    .r-reg    { display: none; }
+body:not([data-reader="sub"])    .r-sub    { display: none; }
+body:not([data-reader="lapsed"]) .r-lapsed { display: none; }
+body[data-reader="guest"]  .r-in      { display: none; }
+body[data-reader="sub"]    .r-convert { display: none; }
+body[data-reader="guest"]  .r-meter   { display: none; }
+body[data-reader="sub"]    .r-meter   { display: none; }
 
 /* Offline banner (reader behaviour): pill under the header. */
 .roffline {
@@ -323,7 +323,7 @@ body[data-reader="sub"]    .r-meter   { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* Footer (Shell parity): brand + three sitemap columns, then a legal bar. Show only the active title's footer mark. */
-[data-pub="su"] .mh-my, [data-pub="my"] .mh-su { display: none !important; }
+[data-pub="su"] .mh-my, [data-pub="my"] .mh-su { display: none; }
 .foot { margin-top: 40px; background: var(--fill); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); }
 .foot-main { max-width: var(--wrap); margin: 0 auto; padding: 40px 22px 34px; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 30px 40px; }
 .foot-brand { display: flex; flex-direction: column; gap: 14px; }

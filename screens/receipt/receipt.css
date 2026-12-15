@@ -34,7 +34,7 @@
 .rd-pdf svg { flex: none; }
 
 @media print {
-  .mockbar, .rhead, .rmenu-host, .foot, .rd-back, .rd-pdf { display: none !important; }
+  body :is(.mockbar, .rhead, .rmenu-host, .foot, .rd-back, .rd-pdf) { display: none; }
   .rd-card { border: 0; padding: 0; box-shadow: none; }
 }
 

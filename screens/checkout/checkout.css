@@ -139,7 +139,7 @@ body[data-plan="issue"] .ck-upsell { display: grid; }
 body[data-ck="paying"]  .step--review, body[data-ck="paying"]  .step--signin,
 body[data-ck="success"] .step--review, body[data-ck="success"] .step--signin,
 body[data-ck="failed"]  .step--review, body[data-ck="failed"]  .step--signin,
-body[data-ck="owned"]   .step--review, body[data-ck="owned"]   .step--signin { display: none !important; }
+body[data-ck="owned"]   .step--review, body[data-ck="owned"]   .step--signin { display: none; }
 body[data-ck="paying"]  .step--paying  { display: flex; }
 body[data-ck="success"] .step--success { display: flex; }
 body[data-ck="failed"]  .step--failed  { display: flex; }
