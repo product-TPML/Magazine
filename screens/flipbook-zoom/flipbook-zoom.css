@@ -51,7 +51,7 @@ body { margin: 0; font-family: var(--sans); background: var(--surround); overflo
   font-size: 3cqw; line-height: 1.42; margin: 0 0 3cqw;
 }
 .zoom-page .rp-fig { margin: 0 0 3.4cqw; }
-.zoom-page .rp-fig img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 2px; }
+.zoom-page .rp-fig img { width: 100%; height: auto; display: block; border-radius: 2px; }
 .zoom-page .rp-cols {
   flex: 1; min-height: 0; overflow: hidden; columns: 2; column-gap: 5.5cqw;
   font-family: var(--serif); font-size: 2.75cqw; line-height: 1.5; color: #241d19; text-align: justify;
