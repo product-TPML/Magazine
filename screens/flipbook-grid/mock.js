@@ -26,7 +26,7 @@ function pageTile(n, kind) {
   } else {
     body = cols;
   }
-  t.innerHTML = `<div class="gt-band"><b>ಸುಧಾ</b><span>${n}</span></div><div class="gt-body">${body}</div>`;
+  t.innerHTML = `<div class="gt-band" aria-hidden="true"></div><div class="gt-body">${body}</div>`;
   return t;
 }
 
@@ -44,7 +44,8 @@ function buildGrid() {
     const n = i + 1;
     const cell = document.createElement('button');
     cell.className = 'grid-cell' + (i === CURRENT ? ' is-current' : '');
-    cell.setAttribute('aria-label', 'ಪುಟ ' + n);
+    cell.setAttribute('aria-label', 'ಪುಟ ' + n + (i === CURRENT ? ' — ನೀವು ಇಲ್ಲಿದ್ದೀರಿ' : ''));
+    if (i === CURRENT) cell.setAttribute('aria-current', 'page');
     // Vary the layout so the grid reads like a real magazine, not identical tiles.
     const kind = n % 5 === 0 ? 'feature' : (i % 2 ? 'photo' : 'text');
     const thumb = i === 0 ? coverTile() : pageTile(n, kind);

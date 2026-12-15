@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All-pages grid — ಎಲ್ಲಾ ಪುಟ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>All pages — ಪುಟಗಳು</title>
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="flipbook-grid.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body>
+<body data-edition="ಡಿಸೆಂಬರ್ 17">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -30,18 +28,19 @@
   </div>
 
   <!-- Full-screen all-pages grid (emagazine Grid.tsx) -->
-  <div class="grid-overlay" role="dialog" aria-modal="true" aria-label="All pages">
-    <div class="grid-head">
-      <span class="gh-title">
-        <img class="gh-mast gh-light" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="gh-mast gh-dark" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <span class="gh-count">17 December 2026 · 64 ಪುಟಗಳು</span>
-      </span>
-      <button class="grid-close" onclick="location.href='../flipbook-reader/'" aria-label="Close grid">×</button>
+  <!-- Header + menu are injected by reader-chrome.js. -->
+  <main class="pgrid" aria-labelledby="pgrid-title">
+    <div class="pgrid-head">
+      <a class="pgrid-back" href="../flipbook-reader/" aria-label="ಪುಟ ನೋಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7M8 12h12"/></svg></a>
+      <div>
+        <h1 id="pgrid-title">ಪುಟಗಳು</h1>
+        <p>ಡಿಸೆಂಬರ್ 17, 2026 · 64 ಪುಟಗಳು</p>
+      </div>
     </div>
     <div class="grid-body" id="gridBody"><!-- cells injected by mock.js --></div>
-  </div>
+  </main>
 
   <script src="mock.js"></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
