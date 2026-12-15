@@ -46,7 +46,8 @@ function toggleLayout() {
 function updatePageLabel() {
   const free = document.body.dataset.page === 'free';
   const wide = window.matchMedia('(min-width: 1024px)').matches;
-  const label = free ? (wide ? 'ಪುಟ 2–3 / 64' : 'ಪುಟ 3 / 64') : (wide ? 'ಪುಟ 18–19 / 64' : 'ಪುಟ 18 / 64');
+  // Same as the reader: "ಪುಟ N" for one page, "ಪುಟಗಳು A–B" for a spread; no total.
+  const label = free ? (wide ? 'ಪುಟಗಳು 2–3' : 'ಪುಟ 3') : (wide ? 'ಪುಟಗಳು 18–19' : 'ಪುಟ 18');
   document.querySelector('.mv-pno').textContent = label;
 }
 
