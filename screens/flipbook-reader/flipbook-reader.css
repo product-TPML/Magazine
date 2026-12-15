@@ -73,9 +73,12 @@ body[data-page="after"][data-reader="guest"] .mv-spread--after .mv-leaf { filter
   position: absolute; inset: 0; z-index: 4; display: grid; justify-items: center; align-items: start;
   padding: 12px; overflow-y: auto;
 }
-.mv-gate .rpay { width: min(100%, 440px); margin-block: auto; } /* auto margins centre it without clipping the top when it scrolls */
-body[data-layout="vertical"] .mv-gate { position: sticky; top: 12px; inset: auto; height: 0; overflow: visible; padding: 0; place-items: start center; }
-body[data-layout="vertical"] .mv-gate .rpay { margin-top: 24px; }
+/* Swipe layout: the wall covers the whole page area, not just the page, so it gets the full screen height. */
+body[data-layout="swipe"] .mv-spread--after { position: static; }
+.mv-gate .rpay { width: min(100%, 440px); margin-block: auto; }
+@media (min-width: 1024px) { .mv-gate .rpay { width: min(100%, 600px); } .mv-gate .rpay-plans { grid-template-columns: 1fr 1fr; } } /* auto margins centre it without clipping the top when it scrolls */
+body[data-layout="vertical"] .mv-gate { position: sticky; inset: auto; top: 0; height: 0; overflow: visible; padding: 0; order: -1; place-items: start center; } /* first in the column, so it stays pinned over the blurred pages */
+body[data-layout="vertical"] .mv-gate .rpay { margin-top: 0; }
 
 /* ── Access: registered / expired → low-resolution page + docked prompt ── */
 body[data-page="after"][data-reader="reg"]    .mv-spread--after .rep-page,
