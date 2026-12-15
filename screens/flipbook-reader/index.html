@@ -16,7 +16,7 @@
      "after" = pages after the index page. Access then depends on the reader:
      guest → registration wall · registered/expired → low-resolution page + prompt
      · subscriber → high-resolution page. -->
-<body class="has-rbar" data-reader="guest" data-page="after" data-plans="2" data-layout="swipe" data-lowres="open" data-edition="ಡಿಸೆಂಬರ್ 17">
+<body class="has-rbar" data-reader="guest" data-page="after" data-plans="2" data-layout="swipe" data-lowres="open" data-spread="two" data-long="0" data-edition="ಡಿಸೆಂಬರ್ 17">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
@@ -52,8 +52,12 @@
       <button data-theme="light" onclick="setTheme('light')">Light</button>
       <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
     </span>
+    <span class="mockbar-group">
+      <span class="lbl">Edition:</span>
+      <button data-long="0" class="on" onclick="setLong('0')">64 pages</button>
+      <button data-long="1" onclick="setLong('1')">96 pages (slider)</button>
+    </span>
     <span class="spacer"></span>
-    <a href="../flipbook-grid/">All pages →</a>
     <a href="../flipbook-zoom/">HD zoom →</a>
     <a href="../../index.html">← All mocks</a>
   </div>
@@ -113,6 +117,7 @@
         <div class="mv-leaf">
           <div class="rep-page" role="img" aria-label="ಪುಟ 19 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
             <div class="rp-folio"><span class="rp-sec">ಆರೋಗ್ಯ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">19</span></div>
+            <h3 class="rp-hl rp-hl--sm">ನಿದ್ದೆ, ನೀರು, ನಡಿಗೆ</h3>
             <figure class="rp-fig"><img src="assets/hero.jpg" alt="" /></figure>
             <div class="rp-cols">
               <p>ಮಾನಸಿಕ ಆರೋಗ್ಯವೂ ದೈಹಿಕ ಆರೋಗ್ಯದಷ್ಟೇ ಮುಖ್ಯ. ಮನಸ್ಸಿನ ಏರಿಳಿತಗಳನ್ನು ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.</p>
@@ -145,6 +150,13 @@
         <button class="mv-zoom-btn" type="button" aria-label="ಝೂಮ್ ಕಡಿಮೆ ಮಾಡಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
         <a class="mv-zoom-btn" href="../flipbook-zoom/" aria-label="ಝೂಮ್ ಹೆಚ್ಚಿಸಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
       </div>
+      <!-- Desktop: one page or two-page spread (the reader's view switch). -->
+      <div class="mv-view" role="group" aria-label="ಪುಟ ನೋಟ">
+        <button class="mv-view-btn" type="button" data-spread="one" aria-pressed="false" onclick="setSpread('one')"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="1.5"/></svg><span>ಒಂದು ಪುಟ</span></button>
+        <button class="mv-view-btn" type="button" data-spread="two" aria-pressed="true" onclick="setSpread('two')"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="9" height="14" rx="1.2"/><rect x="12.5" y="5" width="9" height="14" rx="1.2"/></svg><span>ಎರಡು ಪುಟ</span></button>
+      </div>
+      <!-- Phones: one-time hint (production remembers it was dismissed). -->
+      <button class="mv-hint" type="button" onclick="this.hidden = true"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5 2 12l2.5 2.5M19.5 9.5 22 12l-2.5 2.5M6 12h12"/></svg><span>ಪುಟ ತಿರುಗಿಸಲು ಅಡ್ಡಡ್ಡ ಸ್ವೈಪ್ ಮಾಡಿ</span></button>
     </div>
 
     <!-- REGISTERED / EXPIRED, after the index page: low-resolution page with a
@@ -170,9 +182,14 @@
             <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
           </article>
         </div>
+        <!-- Articles on these pages: readable now (counts against the article meter). -->
+        <div class="mv-low-arts">
+          <span class="mv-low-arts-h">ಈ ಪುಟಗಳಲ್ಲಿ ಓದಿ:</span>
+          <a class="mv-low-art" href="../article-paywall/">ನಲವತ್ತರ ಮನ್ವಂತರ</a>
+          <a class="mv-low-art" href="../article-paywall/">ನಿದ್ದೆ, ನೀರು, ನಡಿಗೆ</a>
+        </div>
         <div class="mv-low-links">
           <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
-          <a class="rpay-all" href="../article-paywall/">ಲೇಖನ ಓದಿ</a>
         </div>
       </div>
       <button class="mv-low-strip" type="button" onclick="setLowres('open')">
@@ -201,16 +218,49 @@
     </div>
   </div>
 
+  <!-- Stories on this page — opens from ಲೇಖನ ಓದಿ when the pages hold more than one story. -->
+  <div class="rmenu-host" id="stories" hidden>
+    <div class="rmenu-scrim" data-close-panel></div>
+    <div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="stories-title">
+      <div class="rmenu-head"><h2 id="stories-title">ಈ ಪುಟದ ಲೇಖನಗಳು</h2>
+        <button class="ricon" type="button" data-close-panel aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="rmenu-body">
+        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ನಲವತ್ತರ ಮನ್ವಂತರ</strong><small>ಸುಮಲತಾ ಎನ್.</small></span><span class="rrow-meta">ಪುಟ 18</span></a>
+        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ನಿದ್ದೆ, ನೀರು, ನಡಿಗೆ</strong><small>ತಜ್ಞರ ಸಲಹೆ</small></span><span class="rrow-meta">ಪುಟ 19</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pages panel (replaces the separate grid screen). The slider shows for
+       editions over 80 pages, as in the reader. Thumbnails built by mock.js. -->
+  <div class="rmenu-host" id="pages" hidden>
+    <div class="rmenu-scrim" data-close-panel></div>
+    <div class="rmenu rmenu--wide" role="dialog" aria-modal="true" aria-labelledby="pages-title">
+      <div class="rmenu-head"><h2 id="pages-title">ಪುಟಗಳು</h2>
+        <button class="ricon" type="button" data-close-panel aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="rmenu-body">
+        <div class="mv-scrub">
+          <label for="mv-scrub-range"><span>ಪುಟ <output id="mv-scrub-out">18</output> / <span class="mv-total">96</span></span></label>
+          <input id="mv-scrub-range" type="range" min="1" max="96" value="18" aria-label="ಪುಟ ಆಯ್ಕೆಮಾಡಿ" />
+          <button class="mv-scrub-go" type="button">ಹೋಗಿ</button>
+        </div>
+        <div class="mv-thumbs"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Bottom bar — the reader's page controls. -->
   <nav class="rbar" aria-label="ಪುಟ ಕ್ರಿಯೆಗಳು">
     <button class="rbar-btn" type="button" data-open-panel="contents"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>ವಿಷಯಸೂಚಿ</span></button>
-    <a class="rbar-btn" href="../flipbook-grid/"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="7" rx="1.2"/><rect x="4" y="13" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="13" width="6.5" height="7" rx="1.2"/></svg><span class="mv-pno">ಪುಟ 18</span></a>
+    <button class="rbar-btn" type="button" data-open-panel="pages"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="7" rx="1.2"/><rect x="4" y="13" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="13" width="6.5" height="7" rx="1.2"/></svg><span class="mv-pno">ಪುಟ 18</span></button>
     <button class="rbar-btn mv-layout" type="button" onclick="toggleLayout()" aria-label="ಪುಟ ವಿನ್ಯಾಸ: ಸ್ವೈಪ್. ಲಂಬಕ್ಕೆ ಬದಲಿಸಿ">
       <svg class="ri lay-swipe" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4.5" width="8" height="15" rx="1.5"/><path d="M4.5 9.5 2 12l2.5 2.5M19.5 9.5 22 12l-2.5 2.5"/></svg>
       <svg class="ri lay-vert" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="6.5" width="8" height="11" rx="1.5"/><path d="M9.5 4 12 1.8 14.5 4M9.5 20 12 22.2 14.5 20"/></svg>
       <span class="lay-swipe">ಸ್ವೈಪ್</span><span class="lay-vert">ಲಂಬ</span>
     </button>
-    <a class="rbar-btn" href="../article-paywall/"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span>ಲೇಖನ ಓದಿ</span></a>
+    <!-- ಲೇಖನ ಓದಿ: straight in when the pages hold one story (pages 2–3), a list when more (18–19). -->
+    <a class="rbar-btn mv-read-one" href="../article-paywall/"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span>ಲೇಖನ ಓದಿ</span></a>
+    <button class="rbar-btn mv-read-many" type="button" data-open-panel="stories"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span>ಲೇಖನ ಓದಿ</span></button>
   </nav>
 
   <script src="mock.js"></script>
