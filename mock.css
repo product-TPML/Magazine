@@ -8,8 +8,10 @@
    byte-for-byte copy of emagazine/src/styles.css and ports straight back.
    ============================================================================ */
 
-html, body { height: 100%; margin: 0; }
-body { min-height: 100%; }
+/* body grows with its content (min one screen tall). A fixed body height
+   would release the sticky reader header after one screen of scrolling. */
+html { height: 100%; }
+body { margin: 0; min-height: 100%; }
 #root { height: 100%; }
 
 /* The production CSS sets `display` on some of these elements (e.g.
