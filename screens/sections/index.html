@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
   <link rel="stylesheet" href="../../chrome.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="sections.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-auth="anon">
 
@@ -35,40 +35,6 @@
     <a href="../../index.html">&larr; All mocks</a>
   </div>
 
-  <!-- CHROME (current production Shell) -->
-  <div class="util"><div class="util-in">
-    <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
-    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a class="sign-in-link" href="../signin/">ಪ್ರವೇಶ</a>
-      <a class="account-link" href="../account/">ನನ್ನ ಖಾತೆ</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="ಬೆಳಕು/ಕತ್ತಲೆ ಬದಲಿಸಿ">
-        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
-      </button>
-    </nav>
-  </div></div>
-
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="../home/" aria-label="ಸುಧಾ">
-        <img class="brand-logo brand-logo-light" src="../edition/img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark" src="../edition/img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
-      </a>
-      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-    </div>
-    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
-      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
-      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
-      <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a class="secnav-link" href="../authors/">ಲೇಖಕರు</a>
-    </nav>
-  </header>
-
   <main class="wrap">
     <div class="authcol">
       <nav class="crumbs" aria-label="ಮಾರ್ಗ">
@@ -82,14 +48,14 @@
         <a class="hub-switch" href="../authors/">ಲೇಖಕರ ಪ್ರಕಾರ ಹುಡುಕಿ →</a>
       </header>
 
-      <ul class="hub-list">
-        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಸಮಾಜ</span></span><span class="hub-count">163</span></a></li>
-        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಸಿನಿಮಾ</span></span><span class="hub-count">89</span></a></li>
-        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಸಾಹಿತ್ಯ</span></span><span class="hub-count">77</span></a></li>
-        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಆರೋಗ್ಯ‑ಜೀವನ</span></span><span class="hub-count">108</span></a></li>
-        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಪ್ರಪಂಚ</span></span><span class="hub-count">142</span></a></li>
-        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಅಂಕಣಗಳು</span></span><span class="hub-count">75</span></a></li>
-      </ul>
+      <div class="rlist">
+        <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಸಮಾಜ</strong></span><span class="rrow-meta">163</span></a>
+        <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಸಿನಿಮಾ</strong></span><span class="rrow-meta">89</span></a>
+        <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಸಾಹಿತ್ಯ</strong></span><span class="rrow-meta">77</span></a>
+        <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಆರೋಗ್ಯ‑ಜೀವನ</strong></span><span class="rrow-meta">108</span></a>
+        <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಪ್ರಪಂಚ</strong></span><span class="rrow-meta">142</span></a>
+        <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಅಂಕಣಗಳು</strong></span><span class="rrow-meta">75</span></a>
+      </div>
     </div>
   </main>
 
@@ -130,6 +96,6 @@
       document.body.setAttribute('data-auth', mode);
     }
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
