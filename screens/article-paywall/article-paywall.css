@@ -138,3 +138,9 @@ body.lb-open { overflow: hidden; }
   .ahead { padding-left: 24px; }
   .awall { padding: 28px 32px 32px; }
 }
+
+/* Real article body: split preview, sub-heads, hidden-state helpers. */
+.anext[hidden], .astory--next[hidden], .atags[hidden], .agallery[hidden] { display: none; }
+.abody .asubhead { margin: 1.4em 0 .5em; color: var(--ink); font-family: var(--headline); font-size: 1.05em; font-weight: 600; line-height: 1.5; }
+.abody .ahalf { margin-bottom: 0; }
+.abody .acont { margin-top: 0; }

@@ -62,40 +62,27 @@
     <!-- ░░ Article 1 ░░ -->
     <article class="astory" lang="kn">
       <header class="ahead">
-        <span class="akicker">ಆರೋಗ್ಯ</span>
-        <h1 class="ahl">ನಲವತ್ತರ ಮನ್ವಂತರ</h1>
-        <p class="adek">ಮಹಿಳೆಯರ ನಲವತ್ತನೇ ವಯಸ್ಸಿನ ದೈಹಿಕ ಮತ್ತು ಮಾನಸಿಕ ಬದಲಾವಣೆಗಳು ಹಾಗೂ ಅವುಗಳ ನಿರ್ವಹಣೆ.</p>
-        <p class="abyline"><a href="../author/">ಸುಮಲತಾ ಎನ್.</a> · ಡಿಸೆಂಬರ್ 17, 2026 · 4 ನಿಮಿಷ</p>
-        <a class="apage" href="../flipbook-reader/">
+        <span class="akicker" id="a-kicker"></span>
+        <h1 class="ahl" id="a-hl"></h1>
+        <p class="abyline"><a href="../author/" id="a-by"></a><span id="a-sep"> · </span><span id="a-date"></span> · <span id="a-read"></span></p>
+        <a class="apage" id="a-page" href="../flipbook-reader/">
           <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg>
-          <span>ಮುದ್ರಿತ ಪುಟ 18 ನೋಡಿ</span>
+          <span id="a-page-t"></span>
         </a>
       </header>
 
-      <!-- Gallery at the top (product design). Photos are never cropped: each sits
-           on a blurred copy of itself. Tech to confirm which articles get it. -->
-      <section class="agallery" aria-label="ಗ್ಯಾಲರಿ">
-        <div class="agallery-track">
-          <figure class="aphoto" style="--photo:url(img/hero.jpg)">
-            <button class="aphoto-open" type="button" id="aphoto-open" aria-haspopup="dialog" aria-label="ಫೋಟೋ ದೊಡ್ಡದಾಗಿ ನೋಡಿ">
-              <img src="img/hero.jpg" alt="ಮಹಿಳೆಯರ ನಲವತ್ತನೇ ವಯಸ್ಸಿನ ಆರೋಗ್ಯ ಮತ್ತು ಯೋಗಕ್ಷೇಮ" />
-              <span class="aphoto-count" aria-hidden="true">1 / 3</span>
-            </button>
-            <figcaption>ನಲವತ್ತರ ನಂತರ ಆರೋಗ್ಯದತ್ತ ಹೆಚ್ಚಿನ ಗಮನ ಅಗತ್ಯ.</figcaption>
-          </figure>
-        </div>
+      <!-- Gallery at the top (product design): the article's real photos, filled by mock.js.
+           Photos are never cropped: each sits on a blurred copy of itself. Hidden when the article has none. -->
+      <section class="agallery" id="a-gallery" aria-label="ಗ್ಯಾಲರಿ" hidden>
+        <div class="agallery-track" id="a-track"></div>
       </section>
 
-      <div class="abody">
-        <!-- First 100 words: always shown. -->
-        <p>ನಲವತ್ತು — ಹೆಣ್ಣಿನ ಬದುಕಿನಲ್ಲಿ ಒಂದು ಮಹತ್ವದ ತಿರುವು. ದೇಹ ಮತ್ತು ಮನಸ್ಸು ಎರಡರಲ್ಲೂ ಹಲವು ಬದಲಾವಣೆಗಳು ಈ ವಯಸ್ಸಿನಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳಲಾರಂಭಿಸುತ್ತವೆ. ಹಾರ್ಮೋನ್‌ಗಳ ಏರಿಳಿತ, ಋತುಚಕ್ರದ ವ್ಯತ್ಯಾಸ, ನಿದ್ರೆಯ ತೊಂದರೆ — ಇವೆಲ್ಲ ಸಹಜ.</p>
-        <p class="apreview-last">ಅನೇಕ ಮಹಿಳೆಯರು ಈ ಹಂತದಲ್ಲಿ ಆಯಾಸ, ಕೀಲು ನೋವು, ತೂಕ ಏರಿಕೆ, ಮನಸ್ಥಿತಿಯ ಏರಿಳಿತಗಳನ್ನು ಅನುಭವಿಸುತ್ತಾರೆ. ಆದರೆ ಇವುಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು ಸರಿಯಾದ ಆಹಾರ, ವ್ಯಾಯಾಮ ಮತ್ತು ವಿಶ್ರಾಂತಿಯ ಮೂಲಕ ನಿರ್ವಹಿಸಬಹುದು. ಬದಲಾವಣೆಗಳನ್ನು ಭಯದಿಂದ ನೋಡದೆ, ತಿಳಿವಳಿಕೆಯಿಂದ ಎದುರಿಸುವುದೇ ಮುಖ್ಯ.</p>
+      <div class="abody" id="a-body">
+        <!-- First ~100 words: always shown (mock.js). -->
+        <div id="a-preview"></div>
         <!-- Rest of the article: hidden behind the wall for guests and for
              readers past their free limit. -->
-        <div class="arest">
-          <p>ಮಾನಸಿಕ ಆರೋಗ್ಯವೂ ಇಷ್ಟೇ ಮುಖ್ಯ. ಮಕ್ಕಳು ಬೆಳೆದು, ಜವಾಬ್ದಾರಿಗಳು ಬದಲಾಗುವ ಈ ಸಮಯದಲ್ಲಿ ತನ್ನ ಬಗ್ಗೆ ಗಮನ ಹರಿಸುವುದು, ಹವ್ಯಾಸಗಳಿಗೆ ಸಮಯ ಕೊಡುವುದು ಮಹಿಳೆಯರ ಮನಸ್ಸಿಗೆ ಹೊಸ ಚೈತನ್ಯ ತರುತ್ತದೆ.</p>
-          <p>ವೈದ್ಯರ ಸಲಹೆ, ನಿಯಮಿತ ತಪಾಸಣೆ ಮತ್ತು ಕುಟುಂಬದ ಬೆಂಬಲ ಇದ್ದರೆ ನಲವತ್ತರ ಈ ಮನ್ವಂತರವನ್ನು ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಎದುರಿಸಬಹುದು. ಇದು ಅಂತ್ಯವಲ್ಲ, ಹೊಸ ಆರಂಭ.</p>
-        </div>
+        <div class="arest" id="a-rest"></div>
       </div>
 
       <!-- GUEST → registration wall. -->
@@ -153,34 +140,27 @@
         <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
       </section>
 
-      <nav class="atags" aria-label="ವಿಷಯಗಳು">
-        <a class="atag" href="../tag/">ಮಹಿಳಾ ಆರೋಗ್ಯ</a>
-        <a class="atag" href="../tag/">ಜೀವನಶೈಲಿ</a>
-        <a class="atag" href="../tag/">ಮಾನಸಿಕ ಆರೋಗ್ಯ</a>
-      </nav>
+      <nav class="atags" id="a-tags" aria-label="ವಿಷಯಗಳು"></nav>
     </article>
 
     <!-- ░░ Infinite feed: the next article loads below. The divider marks the
          hand-off; at this point the progress bar restarts and the story header's
          "back to page" and save button switch to the next article. ░░ -->
-    <div class="anext" role="separator" aria-label="ಮುಂದಿನ ಲೇಖನ">
+    <div class="anext" id="a-anext" role="separator" aria-label="ಮುಂದಿನ ಲೇಖನ" hidden>
       <span>ಮುಂದಿನ ಲೇಖನ</span>
     </div>
 
-    <article class="astory astory--next" lang="kn">
+    <article class="astory astory--next" lang="kn" id="a-next" hidden>
       <header class="ahead">
-        <span class="akicker">ಲೇಖನಗಳು</span>
-        <h2 class="ahl">ಶುದ್ಧ ಆಹಾರ ಅರಿವಿನ ‘ಲೆಮನ್‌ ಫಾರ್ಮ್‌’</h2>
-        <p class="adek">ರಾಸಾಯನಿಕ ಮುಕ್ತ ಸಾವಯವ ಕೃಷಿಯ ಮೂಲಕ ಶುದ್ಧ ಆಹಾರದ ಅರಿವು ಮೂಡಿಸುತ್ತಿರುವ ‘ಲೆಮನ್‌ ಫಾರ್ಮ್‌’ನ ಯಶೋಗಾಥೆ.</p>
-        <p class="abyline"><a href="../author/">ಆನಂದತೀರ್ಥ ಪ್ಯಾಟಿ</a> · ಡಿಸೆಂಬರ್ 17, 2026 · 5 ನಿಮಿಷ</p>
-        <a class="apage" href="../flipbook-reader/">
+        <span class="akicker" id="n-kicker"></span>
+        <h2 class="ahl" id="n-hl"></h2>
+        <p class="abyline"><span id="n-by"></span><span id="n-sep"> · </span><span id="n-date"></span></p>
+        <a class="apage" id="n-page" href="../flipbook-reader/">
           <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg>
-          <span>ಮುದ್ರಿತ ಪುಟ 20 ನೋಡಿ</span>
+          <span id="n-page-t"></span>
         </a>
       </header>
-      <div class="abody abody--loading">
-        <p>ರಾಸಾಯನಿಕ ಮುಕ್ತ ಸಾವಯವ ಕೃಷಿಯ ಮೂಲಕ ಶುದ್ಧ ಆಹಾರದ ಅರಿವು ಮೂಡಿಸುತ್ತಿರುವ ‘ಲೆಮನ್‌ ಫಾರ್ಮ್‌’ನ ಯಶೋಗಾಥೆ.</p>
-      </div>
+      <div class="abody abody--loading" id="n-body"></div>
     </article>
   </main>
 
@@ -194,6 +174,7 @@
   <!-- Subscribe bar: gold pill above the bottom bar (the reader's sticky subscribe). -->
   <a class="asub" id="asub" href="../subscribe-sumy/"><i class="nandi" aria-hidden="true"></i><span>ಚಂದಾದಾರರಾಗಿ</span></a>
 
+  <script src="../../shared/edition-data.js"></script>
   <script src="mock.js"></script>
   <script src="../../reader-chrome.js"></script>
 </body>
