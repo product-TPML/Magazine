@@ -1,112 +1,44 @@
 /* ============================================================================
    subscribe-sumy.css — the combined subscription page /magazine/subscribe.
-   SOURCE: web-edition/src/pages/magazine/subscribe.astro <style is:global>.
-   Ported VERBATIM: the neutral HOUSE chrome (.whead-util · .whead · theme-toggle),
-   the .sc offer card, and the slim .hfoot footer. Consumes ../../tokens.css.
-
-   HOW BOTH BRANDS SHARE ONE PAGE
-   ------------------------------
-   The page root is data-pub="sumy" (House: warm-neutral + gold). Each single-
-   magazine card wraps itself in data-pub="su" / "my", so its --accent / --fill /
-   --gold resolve to that brand — maroon CTA on the Sudha card, cyan on Mayura —
-   with no duplicated CSS. The bundle card stays House; Prajavani Premium is its
-   own dark flagship. A ?from=su|my arrival rebrands the WHOLE shell to that title
-   (root data-pub), leads with its card (order) and gives it the ಶಿಫಾರಸು badge +
-   recommended styling. See DESIGN-STANDARDS §5.
-
-   Stitch-back: every rule below is byte-identical to the production <style>, so
-   it ports straight back. Mock-only bits (the from= card reorder) are flagged.
+   Restyled in the Product Team reader's look:
+     • header + menu — shared reader-chrome.css / reader-chrome.js
+     • plans — shared .rpay gradient card with .rplan cards (names and prices are
+       placeholders until business defines the plans)
+     • sample pages — shared .rrow list rows; FAQ — plain disclosure rows
+     • footer — slim House .hfoot (unchanged)
+   Page root is data-pub="sumy" (House); ?from=su|my rebrands the whole shell
+   (mock: "Arrived from"). Tokens from tokens.css; base.css carries the reset.
    ============================================================================ */
 
-/* ── HOUSE header (production magazine/subscribe.astro) ───────────────────── */
-.whead-util { background: var(--bar); color: var(--bar-ink); font-family: var(--sans); }
-.whead-util-in { max-width: var(--wrap); margin: 0 auto; padding: 7px 22px; display: flex; justify-content: flex-end; align-items: center; gap: 18px; font-size: 12px; }
-.whead-util a { color: inherit; font-weight: 600; opacity: .9; }
-.whead-util a:hover { color: var(--gold); opacity: 1; }
-.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: -6px 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: .9; }
-.theme-toggle:hover { color: var(--gold); opacity: 1; }
-.theme-toggle .ico-sun { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .ico-sun { display: block; }
-  :root:not([data-theme="light"]) .ico-moon { display: none; }
+/* ── Layout: centred column ─────────────────────────────────────────────── */
+.wrap { max-width: 960px; margin: 0 auto; padding: 12px 12px 40px; }
+.sub { display: grid; gap: 20px; }
+
+/* ── Plans card (shared .rpay) ──────────────────────────────────────────── */
+.spay-title { font-size: 21px; }
+.spay .rplan-cta { margin-top: 8px; }
+
+/* ── Sample pages ───────────────────────────────────────────────────────── */
+.ssample .rlist-h, .sfaq .rlist-h { margin-top: 4px; }
+.ssample-grid { display: grid; gap: 10px; }
+.ssamp { align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); }
+.ssamp + .ssamp { border-top: 1px solid var(--line); border-radius: 10px; }
+.ssamp .rrow-copy small { line-height: 1.5; }
+.ssamp .rrow-meta { align-self: center; color: var(--accent); font-size: 16px; }
+
+/* ── FAQ ────────────────────────────────────────────────────────────────── */
+.sc-q { border-bottom: 1px solid var(--line); }
+.sc-q summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 6px 4px;
+  font-family: var(--headline); font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--ink); cursor: pointer; list-style: none;
 }
-:root[data-theme="dark"] .ico-sun { display: block; }
-:root[data-theme="dark"] .ico-moon { display: none; }
-:root[data-theme="light"] .ico-sun { display: none; }
-:root[data-theme="light"] .ico-moon { display: block; }
-
-.whead { border-bottom: 1px solid var(--line); background: var(--surface-2); }
-.whead-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: var(--wrap); margin: 0 auto; padding: 14px 22px; }
-.whead-mast { font-family: var(--headline); font-weight: 700; font-size: 26px; color: var(--ink); display: inline-flex; align-items: baseline; gap: 10px; }
-.whead-mast .dot { color: var(--gold); }
-.whead-mast small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-.whead-signin { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--accent); border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 999px; padding: 7px 16px; min-height: 36px; display: inline-flex; align-items: center; }
-.whead-signin:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-
-.page { padding: 20px 22px 48px; }
-
-/* ── .sc card — identical to /[pub]/subscribe (ports straight back) ─────── */
-.crumbs { display: flex; gap: 8px; align-items: center; font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 auto 20px; max-width: 960px; }
-.crumbs a { color: var(--accent); font-weight: 600; }
-
-.sc { max-width: 960px; margin: 0 auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.sc-label { display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
-.sc-head { padding: 24px 28px 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
-.sc-kicker { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
-.sc-h { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 3.6vw, 26px); line-height: 1.28; margin: 0; color: var(--ink); }
-.sc-sub { font-family: var(--sans); font-size: 13px; color: var(--body); margin: 0; }
-.sc-offers { padding: 22px 28px 6px; }
-
-.sc-tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; align-items: stretch; }
-.sc-tier { position: relative; display: flex; flex-direction: column; gap: 5px; padding: 20px 16px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.sc-tier-badge { position: absolute; left: 16px; top: -11px; display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
-.sc-tier-name { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.2; }
-.sc-tier-cad { font-family: var(--sans); font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-.sc-tier-price { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; color: var(--ink); margin-top: 8px; }
-.sc-tier-ref { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: line-through; margin-left: 3px; }
-.sc-tier-per { font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
-.sc-tier-cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; border-radius: 6px; font-family: var(--sans); font-size: 13.5px; font-weight: 700; }
-.sc-tier--single .sc-tier-cta { border: 1.5px solid var(--accent); color: var(--accent); }
-.sc-tier--rec { border: 2px solid var(--accent); background: var(--panel); }
-.sc-tier--rec .sc-tier-name, .sc-tier--rec .sc-tier-price { color: var(--panel-ink); }
-.sc-tier--rec .sc-tier-cta { border: 0; background: var(--fill); color: var(--on-fill); }
-.sc-tier--bundle { background: var(--panel); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-.sc-tier--bundle .sc-tier-name, .sc-tier--bundle .sc-tier-price { color: var(--panel-ink); }
-.sc-tier--bundle .sc-tier-cta { background: var(--fill); color: var(--on-fill); }
-.sc-tier--pv { border: 1.5px solid var(--gold); background: linear-gradient(135deg, #1C1512 0%, #2A1E17 100%); }
-.sc-tier--pv .sc-tier-badge { background: var(--gold); color: #1C1512; }
-.sc-tier-mark { width: 34px; height: 34px; border-radius: 50%; margin-bottom: 2px; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--gold) 92%, #fff) 0%, var(--gold) 55%, color-mix(in srgb, var(--gold) 70%, #000) 100%); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 26%, transparent); }
-.sc-tier--pv .sc-tier-name { color: #F4ECE3; font-size: 16px; }
-.sc-tier--pv .sc-tier-cad { color: var(--gold); font-weight: 700; }
-.sc-tier--pv .sc-tier-price { color: var(--gold); }
-.sc-tier--pv .sc-tier-per { color: color-mix(in srgb, #F4ECE3 62%, transparent); }
-.sc-tier--pv .sc-tier-cta { background: var(--gold); color: #1C1512; }
-.sc-tier:hover { filter: brightness(1.03); }
-
-.sc-single { margin: 4px 0 2px; text-align: center; }
-.sc-single a { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); }
-.sc-single a:hover { color: var(--accent); }
-
-.sc-sample { padding: 22px 28px 26px; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 22%, var(--surface-2)); display: flex; flex-direction: column; gap: 14px; }
-.sc-sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.sc-samp { display: flex; flex-direction: column; gap: 9px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-.sc-samp:hover { border-color: var(--accent); }
-.sc-samp-h { display: flex; align-items: center; gap: 8px; color: var(--accent); }
-.sc-samp-h span { font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--ink); }
-.sc-samp p { font-family: var(--sans); font-size: 12.5px; line-height: 1.65; color: var(--body); margin: 0; }
-.sc-samp-cta { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--accent); }
-
-.sc-faq { padding: 20px 28px 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-.sc-q { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-.sc-q summary { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .sc-q summary::-webkit-details-marker { display: none; }
-.sc-q summary::after { content: '+'; flex: none; font-family: var(--sans); font-size: 18px; font-weight: 400; color: var(--muted); line-height: 1; }
+.sc-q summary::after { content: '+'; flex: none; font-family: var(--sans); font-size: 20px; font-weight: 400; color: var(--muted); line-height: 1; }
 .sc-q[open] summary::after { content: '−'; }
-.sc-q p { font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: var(--body); margin: 8px 0 0; }
-.sc-signin { font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-.sc-signin a { color: var(--accent); font-weight: 700; }
+.sc-q summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 10px; }
+.sc-q p { font-family: var(--sans); font-size: 14.5px; line-height: var(--lh-prose); color: var(--body); margin: 0 4px 12px; }
 
-.sc-home { display: block; text-align: center; padding: 16px; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--accent); }
+.sc-home { display: flex; align-items: center; justify-content: center; min-height: 44px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); }
 
 /* ── House footer (slim) ────────────────────────────────────────────────── */
 .hfoot { margin-top: 40px; background: var(--bar); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 22px; }
@@ -115,13 +47,10 @@
 .hfoot-sisters a:hover { color: var(--gold); }
 .hfoot-back { color: var(--gold); font-weight: 700; }   /* mock-only: back to gallery */
 
-@media (max-width: 900px) { .sc-tiers { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) {
-  .sc-tiers, .sc-sample-grid { grid-template-columns: 1fr; }
-  .whead-mast { font-size: 21px; }
+/* ── Tablet and up ──────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .wrap { padding: 24px 20px 48px; }
+  .sub { gap: 24px; }
+  .spay-title { font-size: 26px; }
+  .ssample-grid { grid-template-columns: 1fr 1fr; }
 }
-
-/* ── MOCK-ONLY: a ?from=my arrival leads with the Mayura card (production
-   reorders the server-rendered singles[] so the from= title is first). The
-   neutral + from=su orders already match DOM order, so only my needs a rule. */
-html[data-from="my"] #tier-my { order: -1; }

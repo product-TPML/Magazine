@@ -3,11 +3,9 @@
    the reader arrived through) and the chrome theme toggle. */
 
 // Which wall the reader arrived from. Production:
-//   • neutral  → root data-pub="sumy" (House chrome), masthead "ವಾರ್ತಾಸೇತು",
-//                neither single card leads.
-//   • su | my  → root data-pub rebrands to that title, masthead + headline + the
-//                single-issue price follow it, and its card leads (order) with the
-//                ಶಿಫಾರಸು badge + recommended styling.
+//   • neutral  → root data-pub="sumy" (House chrome), masthead "ವಾರ್ತಾಸೇತು".
+//   • su | my  → root data-pub rebrands the shell (header logo, colours) to that
+//                title and the headline follows it.
 var FROM = {
   neutral: { pub: 'sumy', mast: 'ವಾರ್ತಾಸೇತು', small: 'ಮ್ಯಾಗಜಿನ್',          head: 'ಸುಧಾ ಮತ್ತು ಮಯೂರ — ಒಂದೇ ಕಡೆ ಚಂದಾ, ಮುದ್ರಿತ ಪ್ರತಿಯಂತೆಯೇ' },
   su:      { pub: 'su',   mast: 'ಸುಧಾ',        small: 'ಸಾಪ್ತಾಹಿಕ · ಚಂದಾ',    head: 'ಸುಧಾ ಚಂದಾ — ಮುದ್ರಿತ ಪ್ರತಿಯಂತೆಯೇ' },
@@ -22,21 +20,8 @@ function setFrom(which) {
 
   var root = document.documentElement;
   root.setAttribute('data-pub', cfg.pub);   // rebrand the whole shell
-  root.setAttribute('data-from', which);     // drives the card reorder (CSS)
-  document.getElementById('mast-kn').textContent = cfg.mast;
-  document.getElementById('mast-small').textContent = cfg.small;
+  root.setAttribute('data-from', which);
   document.getElementById('sc-h').textContent = cfg.head;
-
-  // The from= card leads: recommended styling + the ಶಿಫಾರಸು badge.
-  document.getElementById('tier-su').classList.toggle('sc-tier--rec', which === 'su');
-  document.getElementById('tier-my').classList.toggle('sc-tier--rec', which === 'my');
-  document.getElementById('badge-su').hidden = which !== 'su';
-  document.getElementById('badge-my').hidden = which !== 'my';
-
-  // The single-issue quiet link follows the arrived-from title (su ₹25 / my ₹45).
-  document.getElementById('single-link').textContent = which === 'my'
-    ? 'ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹45 ಖರೀದಿಸಿ →'
-    : 'ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25 ಖರೀದಿಸಿ →';
 }
 
 // Three-state theme toggle: system (no attribute) / forced light / forced dark.

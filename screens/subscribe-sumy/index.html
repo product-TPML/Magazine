@@ -14,6 +14,7 @@
   <!-- TOKENS → BASE → SCREEN → MOCK -->
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="subscribe-sumy.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
@@ -41,125 +42,70 @@
     <a href="../../README.md">README / design contract →</a>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- HOUSE chrome — neutral (data-pub="sumy"). A ?from=su|my arrival        -->
-  <!-- rebrands the whole shell to that title (mock: the "Arrived from" dock).-->
-  <!-- ===================================================================== -->
-  <div class="whead-util">
-    <div class="whead-util-in">
-      <a href="#">ಸುಧಾ</a>
-      <a href="#">ಮಯೂರ</a>
-      <a href="#">ಗ್ರಂಥಾಲಯ</a>
-      <a href="#">ಪ್ರವೇಶ</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="ಬೆಳಕು/ಕತ್ತಲೆ ಬದಲಿಸಿ">
-        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
-      </button>
-    </div>
-  </div>
-  <header class="whead">
-    <div class="whead-brand">
-      <a class="whead-mast" href="#"><span id="mast-kn">ವಾರ್ತಾಸೇತು</span><span class="dot">·</span><small id="mast-small">ಮ್ಯಾಗಜಿನ್</small></a>
-      <a class="whead-signin" href="#">ಪ್ರವೇಶ</a>
-    </div>
-  </header>
+  <main class="wrap sub">
 
-  <main class="page">
-    <nav class="crumbs" aria-label="ಮಾರ್ಗ">
-      <a href="#">ಮುಖಪುಟ</a><span>›</span><span aria-current="page">ಚಂದಾ</span>
-    </nav>
-
-    <div class="sc">
-
-      <div class="sc-head">
-        <span class="sc-kicker">ಚಂದಾ</span>
-        <h2 class="sc-h" id="sc-h">ಸುಧಾ ಮತ್ತು ಮಯೂರ — ಒಂದೇ ಕಡೆ ಚಂದಾ, ಮುದ್ರಿತ ಪ್ರತಿಯಂತೆಯೇ</h2>
-        <p class="sc-sub">ವೆಬ್‌ನಲ್ಲಿ ಓದಿ ಅಥವಾ ಇ-ಮ್ಯಾಗಜಿನ್ ಪುಟಗಳನ್ನು ತಿರುಗಿಸಿ. ಒಂದೇ ಬಾರಿ ಪಾವತಿ, ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ.</p>
-      </div>
-
-      <div class="sc-offers">
-        <div class="sc-tiers">
-
-          <!-- 1 · Sudha only — brand-scoped (maroon accent/CTA). -->
-          <a class="sc-tier sc-tier--single" data-pub="su" id="tier-su" href="#">
-            <span class="sc-tier-badge" id="badge-su" hidden>ಶಿಫಾರಸು</span>
-            <span class="sc-tier-name">ಸುಧಾ</span>
-            <span class="sc-tier-cad">ಸಾಪ್ತಾಹಿಕ · 52 ಸಂಚಿಕೆ</span>
-            <span class="sc-tier-price">₹599</span>
-            <span class="sc-tier-per">ವಾರಕ್ಕೆ ಕೇವಲ ₹11.5</span>
-            <span class="sc-tier-cta">ಆರಿಸಿ</span>
-          </a>
-
-          <!-- 2 · Mayura only — brand-scoped (cyan accent/CTA). -->
-          <a class="sc-tier sc-tier--single" data-pub="my" id="tier-my" href="#">
-            <span class="sc-tier-badge" id="badge-my" hidden>ಶಿಫಾರಸು</span>
-            <span class="sc-tier-name">ಮಯೂರ</span>
-            <span class="sc-tier-cad">ಮಾಸಿಕ · 12 ಸಂಚಿಕೆ</span>
-            <span class="sc-tier-price">₹399</span>
-            <span class="sc-tier-per">ತಿಂಗಳಿಗೆ ಕೇವಲ ₹33.3</span>
-            <span class="sc-tier-cta">ಆರಿಸಿ</span>
-          </a>
-
-          <!-- 3 · both magazines, one term — 20% off separate. House panel. -->
-          <a class="sc-tier sc-tier--bundle" href="#">
-            <span class="sc-tier-name">ಸುಧಾ + ಮಯೂರ</span>
-            <span class="sc-tier-cad">ಎರಡೂ · ಒಂದೇ ಅವಧಿ</span>
-            <span class="sc-tier-price">₹799 <span class="sc-tier-ref">₹998</span></span>
-            <span class="sc-tier-per">20% ಉಳಿತಾಯ</span>
-            <span class="sc-tier-cta">ಬಂಡಲ್ ಆರಿಸಿ</span>
-          </a>
-
-          <!-- 4 · Prajavani Premium — newspaper + both magazines. Dark flagship. -->
-          <a class="sc-tier sc-tier--pv" href="#">
-            <span class="sc-tier-badge">ಪ್ರೀಮಿಯಂ</span>
-            <span class="sc-tier-mark" aria-hidden="true"></span>
-            <span class="sc-tier-name">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ</span>
-            <span class="sc-tier-cad">ಇ-ಪೇಪರ್ + ಸುಧಾ + ಮಯೂರ</span>
-            <span class="sc-tier-price">₹999</span>
-            <span class="sc-tier-per">1 ವರ್ಷ · ಇಲ್ಲೇ ಪಾವತಿಸಿ</span>
-            <span class="sc-tier-cta">ಬಂಡಲ್ ಆರಿಸಿ</span>
-          </a>
-
+    <!-- Plans — reader-style gradient card (.rpay) with one .rplan per plan. The
+         business still has to define the plans: names and prices are placeholders.
+         ?from=su|my rebrands the shell and headline (mock: "Arrived from"). -->
+    <section class="rpay spay" aria-labelledby="sc-h">
+      <span class="rpay-chip">ಚಂದಾ</span>
+      <h1 class="rpay-title spay-title" id="sc-h">ಸುಧಾ ಮತ್ತು ಮಯೂರ — ಒಂದೇ ಕಡೆ ಚಂದಾ, ಮುದ್ರಿತ ಪ್ರತಿಯಂತೆಯೇ</h1>
+      <p class="rpay-lede">ವೆಬ್‌ನಲ್ಲಿ ಓದಿ ಅಥವಾ ಇ-ಮ್ಯಾಗಜಿನ್ ಪುಟಗಳನ್ನು ತಿರುಗಿಸಿ. ಒಂದೇ ಬಾರಿ ಪಾವತಿ, ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ.</p>
+      <div class="rpay-plans">
+        <div class="rplan">
+          <span class="rplan-name">ಯೋಜನೆ 1</span>
+          <span class="rplan-price">₹— <small>/ ವರ್ಷ</small></span>
+          <span class="rplan-note">ಯೋಜನೆಯ ವಿವರ</span>
+          <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
         </div>
-
-        <p class="sc-single"><a id="single-link" href="#">ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25 ಖರೀದಿಸಿ →</a></p>
-      </div>
-
-      <div class="sc-sample">
-        <span class="sc-label">ಖರೀದಿಗೆ ಮುನ್ನ ನೋಡಿ</span>
-        <div class="sc-sample-grid">
-          <a class="sc-samp" href="#">
-            <div class="sc-samp-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4.5" y="10.5" width="15" height="10" rx="2" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg><span>ಸುಧಾ ಮಾದರಿ ಪುಟಗಳು</span></div>
-            <p>ಇತ್ತೀಚಿನ ಸಂಚಿಕೆಯ ಮೊದಲ ಪುಟಗಳು ಉಚಿತವಾಗಿ ನೋಡಿ — ಚಂದಾ ಬೇಡ</p>
-            <span class="sc-samp-cta">ಮಾದರಿ ನೋಡಿ →</span>
-          </a>
-          <a class="sc-samp" href="#">
-            <div class="sc-samp-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4.5" y="10.5" width="15" height="10" rx="2" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg><span>ಮಯೂರ ಮಾದರಿ ಪುಟಗಳು</span></div>
-            <p>ಇತ್ತೀಚಿನ ಸಂಚಿಕೆಯ ಮೊದಲ ಪುಟಗಳು ಉಚಿತವಾಗಿ ನೋಡಿ — ಚಂದಾ ಬೇಡ</p>
-            <span class="sc-samp-cta">ಮಾದರಿ ನೋಡಿ →</span>
-          </a>
+        <div class="rplan">
+          <span class="rplan-name">ಯೋಜನೆ 2</span>
+          <span class="rplan-price">₹— <small>/ ತಿಂಗಳು</small></span>
+          <span class="rplan-note">ಯೋಜನೆಯ ವಿವರ</span>
+          <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
+        </div>
+        <div class="rplan">
+          <span class="rplan-name">ಯೋಜನೆ 3</span>
+          <span class="rplan-price">₹— <small>/ ವರ್ಷ</small></span>
+          <span class="rplan-note">ಯೋಜನೆಯ ವಿವರ</span>
+          <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
         </div>
       </div>
+      <a class="rpay-all" id="single-link" href="../checkout/">ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ಖರೀದಿಸಿ <span aria-hidden="true">→</span></a>
+      <p class="rpay-login">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <a href="../signin/">ಪ್ರವೇಶಿಸಿ</a></p>
+    </section>
 
-      <div class="sc-faq">
-        <span class="sc-label">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು</span>
-        <details class="sc-q" open>
-          <summary>ಸ್ವಯಂ ನವೀಕರಣ ಇದೆಯೇ?</summary>
-          <p>ಇಲ್ಲ. ಇದು ಒಂದೇ ಬಾರಿಯ ಪಾವತಿ. ಅವಧಿ ಮುಗಿದ ಮೇಲೆ ನೀವೇ ಮತ್ತೆ ನವೀಕರಿಸಬೇಕು — ಯಾವುದೇ ಸ್ವಯಂ ಶುಲ್ಕ ಇಲ್ಲ.</p>
-        </details>
-        <details class="sc-q">
-          <summary>ಬಂಡಲ್ ಅಥವಾ ಪ್ರೀಮಿಯಂ ಎರಡೂ ಪತ್ರಿಕೆಗಳನ್ನು ಕೊಡುತ್ತದೆಯೇ?</summary>
-          <p>ಹೌದು. ಸುಧಾ + ಮಯೂರ ಬಂಡಲ್ ಹಾಗೂ ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಎರಡೂ ನಿಯತಕಾಲಿಕೆಗಳನ್ನೂ ಒಂದೇ ಖಾತೆಯಲ್ಲಿ ತೆರೆಯುತ್ತವೆ.</p>
-        </details>
-        <details class="sc-q">
-          <summary>ಹಳೆಯ ಸಂಚಿಕೆಗಳನ್ನು ಓದಬಹುದೇ?</summary>
-          <p>ಹೌದು. ಚಂದಾ ಅವಧಿಯಲ್ಲಿ ಹಿಂದಿನ ಸಂಚಿಕೆಗಳೂ ಲಭ್ಯ.</p>
-        </details>
-        <p class="sc-signin">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <a href="#">ಪ್ರವೇಶಿಸಿ →</a></p>
+    <section class="ssample" aria-labelledby="ssample-h">
+      <h2 class="rlist-h" id="ssample-h">ಖರೀದಿಗೆ ಮುನ್ನ ನೋಡಿ</h2>
+      <div class="ssample-grid">
+        <a class="rrow ssamp" href="../flipbook-reader/">
+          <span class="rrow-copy"><strong>ಸುಧಾ ಮಾದರಿ ಪುಟಗಳು</strong><small>ಇತ್ತೀಚಿನ ಸಂಚಿಕೆಯ ಮೊದಲ ಪುಟಗಳು ಉಚಿತವಾಗಿ ನೋಡಿ — ಚಂದಾ ಬೇಡ</small></span>
+          <span class="rrow-meta" aria-hidden="true">→</span>
+        </a>
+        <a class="rrow ssamp" href="../flipbook-reader/">
+          <span class="rrow-copy"><strong>ಮಯೂರ ಮಾದರಿ ಪುಟಗಳು</strong><small>ಇತ್ತೀಚಿನ ಸಂಚಿಕೆಯ ಮೊದಲ ಪುಟಗಳು ಉಚಿತವಾಗಿ ನೋಡಿ — ಚಂದಾ ಬೇಡ</small></span>
+          <span class="rrow-meta" aria-hidden="true">→</span>
+        </a>
       </div>
+    </section>
 
-      <a class="sc-home" href="#">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</a>
-    </div>
+    <section class="sfaq" aria-labelledby="sfaq-h">
+      <h2 class="rlist-h" id="sfaq-h">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು</h2>
+      <details class="sc-q" open>
+        <summary>ಸ್ವಯಂ ನವೀಕರಣ ಇದೆಯೇ?</summary>
+        <p>ಇಲ್ಲ. ಇದು ಒಂದೇ ಬಾರಿಯ ಪಾವತಿ. ಅವಧಿ ಮುಗಿದ ಮೇಲೆ ನೀವೇ ಮತ್ತೆ ನವೀಕರಿಸಬೇಕು — ಯಾವುದೇ ಸ್ವಯಂ ಶುಲ್ಕ ಇಲ್ಲ.</p>
+      </details>
+      <details class="sc-q">
+        <summary>ಬಂಡಲ್ ಅಥವಾ ಪ್ರೀಮಿಯಂ ಎರಡೂ ಪತ್ರಿಕೆಗಳನ್ನು ಕೊಡುತ್ತದೆಯೇ?</summary>
+        <p>ಹೌದು. ಸುಧಾ + ಮಯೂರ ಬಂಡಲ್ ಹಾಗೂ ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಎರಡೂ ನಿಯತಕಾಲಿಕೆಗಳನ್ನೂ ಒಂದೇ ಖಾತೆಯಲ್ಲಿ ತೆರೆಯುತ್ತವೆ.</p>
+      </details>
+      <details class="sc-q">
+        <summary>ಹಳೆಯ ಸಂಚಿಕೆಗಳನ್ನು ಓದಬಹುದೇ?</summary>
+        <p>ಹೌದು. ಚಂದಾ ಅವಧಿಯಲ್ಲಿ ಹಿಂದಿನ ಸಂಚಿಕೆಗಳೂ ಲಭ್ಯ.</p>
+      </details>
+    </section>
+
+    <a class="sc-home" href="../home/">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</a>
   </main>
 
   <!-- House footer (slim) — production .hfoot. The "← All mocks" link in the
@@ -170,5 +116,6 @@
   </footer>
 
   <script src="mock.js"></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
