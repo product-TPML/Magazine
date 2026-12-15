@@ -6,7 +6,8 @@
    Configure per screen with attributes on <body>:
      data-header="page"   (default) logo · edition picker · Subscribe · account · menu
      data-header="story"  back to page · logo · save · Subscribe · account · menu
-     data-edition="…"     edition picker label (default ಡಿಸೆಂಬರ್ 17)
+     data-edition="…"     edition picker label. Leave it off on pages with no edition
+                          (home, account, search …) and the picker is not shown.
      data-back-page="N"   story header: "back to page N" (default 18)
    Brand comes from data-pub on <html> (su | my | sumy). Subscribe hides for an
    active subscriber via reader-chrome.css (body[data-reader="sub"] or
@@ -47,16 +48,16 @@
     var brand = BRAND[pub] || BRAND.su;
     var body = document.body;
     var story = body.getAttribute('data-header') === 'story';
-    var edition = body.getAttribute('data-edition') || 'ಡಿಸೆಂಬರ್ 17';
+    var edition = body.getAttribute('data-edition');
     var backPage = body.getAttribute('data-back-page') || '18';
 
     var logo =
       '<a class="rhead-logo" href="' + ROOT + 'screens/home/" aria-label="' + brand + ' ಮುಖಪುಟ">' +
-        '<img class="pub-su" src="' + ROOT + 'shared/img/masthead-su-dark.png" alt="ಸುಧಾ" />' +
-        '<img class="pub-my" src="' + ROOT + 'shared/img/masthead-my-dark.png" alt="ಮಯೂರ" />' +
+        '<img class="pub-su" src="' + ROOT + 'shared/img/sudha-mast-gold.svg" alt="ಸುಧಾ" />' +
+        '<img class="pub-my" src="' + ROOT + 'shared/img/mayura-mast-white.svg" alt="ಮಯೂರ" />' +
         '<span class="pub-sumy">ವಾರ್ತಾಸೇತು</span>' +
       '</a>';
-    var subscribe = '<a class="rhead-sub" href="' + ROOT + 'screens/subscribe-sumy/"><span>ಚಂದಾದಾರರಾಗಿ</span></a>';
+    var subscribe = '<a class="rhead-sub" href="' + ROOT + 'screens/subscribe-sumy/"><span><i class="nandi" aria-hidden="true"></i><b class="rhead-sub-txt">ಚಂದಾದಾರರಾಗಿ</b></span></a>';
     var account = '<a class="ricon" href="' + ROOT + 'screens/account/" aria-label="ಸೈನ್ ಇನ್ / ನನ್ನ ಪ್ರೊಫೈಲ್">' + I.user + '</a>';
     var menuBtn = '<button class="ricon rhead-menu" type="button" aria-label="ಮೆನು ತೆರೆಯಿರಿ" aria-expanded="false" aria-controls="rmenu">' + I.menu + '</button>';
 
@@ -66,7 +67,7 @@
         '<button class="ricon rhead-save" type="button" aria-pressed="false" aria-label="ಲೇಖನ ಉಳಿಸಿ">' + I.save + '</button>' +
         subscribe + account + menuBtn
       : logo +
-        '<a class="rhead-edition" href="' + ROOT + 'screens/library/" aria-label="ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ"><span>' + edition + '</span>' + I.down + '</a>' +
+        (edition ? '<a class="rhead-edition" href="' + ROOT + 'screens/library/" aria-label="ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ: ' + edition + '"><span>' + edition + '</span>' + I.down + '</a>' : '') +
         '<span class="rhead-gap"></span>' + subscribe + account + menuBtn;
 
     var head = el('<header class="rhead' + (story ? ' rhead--story' : '') + '"><div class="rhead-row">' + row + '</div></header>');
