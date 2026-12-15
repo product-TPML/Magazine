@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
     <link rel="stylesheet" href="../../chrome.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="receipts.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-state="has">
 
@@ -41,28 +41,6 @@
     <a href="../../README.md">README →</a>
   </div>
 
-  <div class="util"><div class="util-in">
-    <span class="util-brand"><span class="pv pv-su">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
-    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a href="../account/">ನನ್ನ ಖಾತೆ</a>
-    </nav>
-  </div></div>
-
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="../home/" aria-label="ಮುಖಪುಟ">
-        <img class="brand-logo brand-logo-light mh-su" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark mh-su" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <img class="brand-logo brand-logo-light mh-my" src="img/masthead-my-light.png" alt="ಮಯೂರ" />
-        <img class="brand-logo brand-logo-dark mh-my" src="img/masthead-my-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag"><span class="pv pv-su">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
-      </a>
-    </div>
-  </header>
 
   <main class="rc">
     <div class="rc-back"><a href="../account/">← ನನ್ನ ಖಾತೆ</a></div>
@@ -72,35 +50,17 @@
          both titles, so every receipt shows regardless of the Title toggle). -->
     <div class="rc-full">
       <div class="rc-list">
-        <a class="rc-row" href="../receipt/">
-          <span class="rc-row-main">
-            <span class="rc-row-title">ಸುಧಾ · ವಾರ್ಷಿಕ ಚಂದಾ</span>
-            <span class="rc-row-meta">ಸೆಪ್ಟೆಂಬರ್ 1, 2026 · UPI</span>
-          </span>
-          <span class="rc-row-side">
-            <span class="rc-row-amt">₹599</span>
-            <span class="rc-row-go">ರಸೀದಿ →</span>
-          </span>
+        <a class="rrow" href="../receipt/">
+          <span class="rrow-copy"><strong>ಸುಧಾ · ವಾರ್ಷಿಕ ಚಂದಾ</strong><small>ಸೆಪ್ಟೆಂಬರ್ 1, 2026 · UPI</small></span>
+          <span class="rrow-meta"><b class="rc-amt">₹599</b><span class="rc-go">ರಸೀದಿ →</span></span>
         </a>
-        <a class="rc-row" href="../receipt/">
-          <span class="rc-row-main">
-            <span class="rc-row-title">ಮಯೂರ · ಒಂದು ಸಂಚಿಕೆ</span>
-            <span class="rc-row-meta">ಜುಲೈ 14, 2026 · UPI</span>
-          </span>
-          <span class="rc-row-side">
-            <span class="rc-row-amt">₹45</span>
-            <span class="rc-row-go">ರಸೀದಿ →</span>
-          </span>
+        <a class="rrow" href="../receipt/">
+          <span class="rrow-copy"><strong>ಮಯೂರ · ಒಂದು ಸಂಚಿಕೆ</strong><small>ಜುಲೈ 14, 2026 · UPI</small></span>
+          <span class="rrow-meta"><b class="rc-amt">₹45</b><span class="rc-go">ರಸೀದಿ →</span></span>
         </a>
-        <a class="rc-row" href="../receipt/">
-          <span class="rc-row-main">
-            <span class="rc-row-title">ಸುಧಾ · ಒಂದು ಸಂಚಿಕೆ</span>
-            <span class="rc-row-meta">ಜೂನ್ 12, 2026 · ಕಾರ್ಡ್</span>
-          </span>
-          <span class="rc-row-side">
-            <span class="rc-row-amt">₹25</span>
-            <span class="rc-row-go">ರಸೀದಿ →</span>
-          </span>
+        <a class="rrow" href="../receipt/">
+          <span class="rrow-copy"><strong>ಸುಧಾ · ಒಂದು ಸಂಚಿಕೆ</strong><small>ಜೂನ್ 12, 2026 · ಕಾರ್ಡ್</small></span>
+          <span class="rrow-meta"><b class="rc-amt">₹25</b><span class="rc-go">ರಸೀದಿ →</span></span>
         </a>
       </div>
       <p class="rc-note">ರಸೀದಿ SMS ಮೂಲಕವೂ ಕಳುಹಿಸಲಾಗಿದೆ. ಇಮೇಲ್ ಇಲ್ಲದಿರಬಹುದು.</p>
@@ -171,6 +131,6 @@
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
     }
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
