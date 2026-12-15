@@ -18,42 +18,28 @@
    Google One Tap (once per session) and the 1.4.4 version tag.
    ============================================================================ */
 
-body { margin: 0; min-height: 100vh; font-family: var(--sans); background: var(--surround); }
+body { margin: 0; min-height: 100vh; font-family: var(--sans); background: var(--surface); }
 
 /* brand name toggle (mockbar sets data-pub on <html>) */
 .pv { display: none; }
 [data-pub="su"] .pv-su, [data-pub="my"] .pv-my, [data-pub="sumy"] .pv-sumy { display: inline; }
 
-/* ── faint page behind the drawer (themed) ─────────────────────────────────── */
-.behind { position: fixed; inset: 0; background:
-  linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface));
-  display: flex; flex-direction: column; }
-.behind-bar { height: 56px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 22px; gap: 14px; background: var(--surface-2); }
-.behind-mast { font-family: var(--headline); font-weight: 800; font-size: 20px; color: var(--ink); }
-.behind-ph { max-width: 760px; margin: 40px auto; width: 100%; padding: 0 22px; display: flex; flex-direction: column; gap: 14px; opacity: .5; }
-.behind-ph span { height: 14px; border-radius: 6px; background: var(--line); }
-.behind-ph span:nth-child(1) { width: 60%; height: 30px; }
-.behind-ph span:nth-child(3) { width: 90%; }
-.behind-ph span:nth-child(4) { width: 80%; }
-.behind-ph span:nth-child(5) { width: 86%; }
+/* ── Page around the widget: shared reader header (reader-chrome) · centred
+   column · heading. Only this wrapper and the drawer card are page styling;
+   <tpml-auth> (.ta …) below is untouched. ───────────────────────────────────── */
+.si { max-width: 480px; margin: 0 auto; padding: 20px 12px 56px; }
+@media (min-width: 768px) { .si { padding: 40px 20px 72px; } }
+.si-h1 { font-family: var(--headline); font-weight: 600; font-size: clamp(22px, 5vw, 28px); line-height: 1.3; color: var(--ink); margin: 0 0 14px; }
 
-/* ── site-wide embedded-auth drawer (EmbeddedAuth / .authdrawer-backdrop) ──────
-   Centred modal ≥560px; a bottom sheet (grip + top radius) on phones. */
-.scrim { position: fixed; inset: 0; z-index: 10; background: rgba(23,18,15,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 20px; }
-.drawer { width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: 14px; box-shadow: 0 30px 80px rgba(16,20,34,.34); padding: 12px 18px 22px; font-family: var(--sans); }
-.drawer-grip { display: none; width: 38px; height: 4px; border-radius: 999px; background: var(--line); margin: 2px auto 10px; }
+/* The in-page auth drawer (EmbeddedAuth / .authdrawer), shown as a card in the column. */
+.drawer { width: 100%; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px 18px; font-family: var(--sans); }
+.drawer-grip { display: none; }
 
 /* ComponentAuth's own chrome: back + secure cue (ia-top) */
 .drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 .drawer-back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--accent); min-height: 44px; }
 .drawer-secure { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--sans); font-size: 12px; color: var(--muted); }
 .drawer-secure svg { flex: none; }
-
-@media (max-width: 559px) {
-  .scrim { align-items: flex-end; padding: 0; }
-  .drawer { max-width: none; border-radius: 16px 16px 0 0; max-height: 92vh; }
-  .drawer-grip { display: block; }
-}
 
 /* ── <tpml-auth> component (reproduced stand-in, host-themed via --_ta-* ) ──────
    Mirrors embedded-auth.css's Shell-token → component-prop mapping, so the card
@@ -118,8 +104,9 @@ body[data-google="new"]       .g-ret { display: none; }
 
 /* ── Google One Tap (simulated — NOT live GSI; once per session) ──────────────
    Google's own ambient prompt, additive to the drawer. */
-.onetap { display: none; position: fixed; top: 16px; right: 16px; z-index: 20; width: 320px; max-width: calc(100vw - 32px); background: #fff; color: #1f1f1f; border: 1px solid #dadce0; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.22); font-family: var(--sans); overflow: hidden; }
+.onetap { display: none; position: fixed; top: calc(var(--rhead-h) + 12px); right: 16px; z-index: 20; width: 320px; max-width: calc(100vw - 32px); background: #fff; color: #1f1f1f; border: 1px solid #dadce0; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.22); font-family: var(--sans); overflow: hidden; }
 body[data-onetap="on"] .onetap { display: block; }
+@media (max-width: 559px) { .onetap { top: auto; right: 16px; bottom: 16px; left: 16px; width: auto; max-width: none; } }
 .onetap-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 6px; }
 .onetap-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #5f6368; }
 .onetap-x { border: 0; background: none; color: #5f6368; font-size: 16px; cursor: pointer; line-height: 1; }

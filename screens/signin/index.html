@@ -9,9 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="signin.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-step="identify" data-methods="full" data-onetap="on" data-google="returning">
 
@@ -56,12 +56,6 @@
     <a href="../../index.html">← All mocks</a>
   </div>
 
-  <!-- Faint page the drawer dims (themed) -->
-  <div class="behind" aria-hidden="true">
-    <div class="behind-bar"><span class="behind-mast">ವಾರ್ತಾಸೇತು</span></div>
-    <div class="behind-ph"><span></span><span></span><span></span><span></span><span></span></div>
-  </div>
-
   <!-- Simulated Google One Tap — ambient prompt, additive to the drawer, once per
        session. NOT live GSI; a faithful visual stand-in only. -->
   <div class="onetap" role="dialog" aria-label="Google One Tap">
@@ -84,8 +78,10 @@
     <p class="onetap-note">ಪ್ರತಿ ಸೆಷನ್‌ಗೆ ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ.</p>
   </div>
 
-  <!-- Dimmed scrim + the in-page sign-in drawer (EmbeddedAuth / .authdrawer) -->
-  <div class="scrim">
+  <!-- Sign-in page: reader header (shared) · heading · the in-page sign-in drawer
+       (EmbeddedAuth / .authdrawer) as a card in a centred column. -->
+  <main class="si">
+    <h1 class="si-h1">ಪ್ರವೇಶ</h1>
     <div class="drawer" role="dialog" aria-modal="true" aria-label="ಪ್ರವೇಶ">
       <div class="drawer-grip" aria-hidden="true"></div>
 
@@ -170,9 +166,9 @@
       </div>
 
     </div>
-  </div>
+  </main>
 
   <script src="mock.js"></script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
