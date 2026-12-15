@@ -1,43 +1,21 @@
 /* ============================================================================
    checkout.css — C2 Checkout (Direct Checkout 11c/11d). Ported from production:
-     • chrome (util · masthead · footer) — web-edition Shell.astro
+     • footer — web-edition Shell.astro; header + menu — shared reader-chrome
      • the checkout card + every step (review · add-on · promo · sign-in ·
        success) — web-edition src/pages/subscribe/checkout.astro <style is:global>
        and src/components/Checkout.tsx
-   Tokens from tokens.css (data-pub drives su/my brand); base.css carries reset.
+   Restyled in the Product Team reader's look (cards radius 10px, gold primary
+   button from the --cta-gold-* tokens, 44px inputs). Tokens from tokens.css
+   (data-pub drives su/my brand); base.css carries reset.
    Mock toggles: Plan (su / my / bundle) rebrands + reprices; Account
    (guest ⇄ signed-in) swaps the sign-in step for the direct pay review.
    ============================================================================ */
 
-/* ── Chrome (Shell parity) ──────────────────────────────────────────────── */
-.util { background: #2B1014; color: #EBD9AE; font-family: var(--sans); }
-.util-in { max-width: var(--wrap); margin: 0 auto; padding: 7px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; }
-.util-brand { opacity: .8; letter-spacing: .04em; }
-.util-links { display: flex; gap: 20px; align-items: center; }
-.util-links a { color: inherit; font-weight: 600; opacity: .9; }
-.util-links a:hover { color: var(--gold); opacity: 1; }
-[data-pub="my"] .util { background: #052E40; color: #CFE6EF; }
-.bar { background: var(--surface-2); color: var(--ink); }
-.bar-top { max-width: var(--wrap); margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
-.brand { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-.brand-logo { height: 40px; width: auto; display: block; }
-.brand-logo-dark { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .brand-logo-light { display: none; }
-  :root:not([data-theme="light"]) .brand-logo-dark { display: block; }
-}
-:root[data-theme="dark"] .brand-logo-light { display: none; }
-:root[data-theme="dark"] .brand-logo-dark { display: block; }
-:root[data-theme="light"] .brand-logo-light { display: block; }
-:root[data-theme="light"] .brand-logo-dark { display: none; }
-/* Pub layer on top of the light/dark layer — show only the active title's mark. */
-[data-pub="su"] .mh-my, [data-pub="my"] .mh-su { display: none !important; }
-.brand-tag { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
-.subscribe { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-size: 14px; font-weight: 700; white-space: nowrap; letter-spacing: .01em; text-decoration: none; }
-.subscribe:hover { filter: brightness(1.06); }
-/* Signed-in readers have no ಚಂದಾ to show. */
-body[data-account="signed"] .only-guest { display: none; }
+/* ── Header + menu — shared reader-chrome.css / reader-chrome.js ─────────── */
 
+/* ── Footer (Shell parity) ─────────────────────────────────────────────── */
+/* Show only the active title's footer mark. */
+[data-pub="su"] .mh-my, [data-pub="my"] .mh-su { display: none !important; }
 .foot { margin-top: 48px; background: var(--fill); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); }
 .foot-main { max-width: var(--wrap); margin: 0 auto; padding: 40px 22px 34px; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 30px 40px; }
 .foot-brand { display: flex; flex-direction: column; gap: 14px; }
@@ -62,84 +40,90 @@ body[data-account="signed"] .only-guest { display: none; }
 }
 
 /* ── Checkout (web-edition subscribe/checkout.astro + Checkout.tsx) ─────────── */
-.ckmain { padding: 40px 22px 56px; }
-.ck-wrap { max-width: 460px; margin: 0 auto; }
+.ckmain { padding: 12px 12px 40px; }
+.ck-wrap { max-width: 480px; margin: 0 auto; }
+@media (min-width: 768px) { .ckmain { padding: 24px 20px 48px; } }
 
 /* App-bar */
-.ck-appbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; }
-.ck-appbar-back { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 18px; }
+.ck-appbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0 0 8px; }
+.ck-appbar-back { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; min-height: 44px; font-family: var(--headline); font-weight: 600; font-size: 16.5px; }
 .ck-appbar-back svg { color: var(--accent); }
 .ck-appbar-back:hover { color: var(--accent); }
-.ck-appbar-secure { display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.ck-appbar-secure { display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); }
 .ck-appbar-secure svg { color: var(--accent); }
 
-.ck-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.ck-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+@media (min-width: 768px) { .ck-card { padding: 24px; } }
 
 /* Review */
 .ck-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .ck-line-l { display: flex; flex-direction: column; gap: 3px; }
-.ck-line-name { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink); }
-.ck-line-sub { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+.ck-line-name { font-family: var(--headline); font-size: 16.5px; font-weight: 600; color: var(--ink); }
+.ck-line-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }
 .ck-line-price { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1; color: var(--ink); }
 
 /* Add-on — the OTHER title's colour, from --o-* vars set per add-on variant */
-.addon-my { --o-fill: #0E6FA0; --o-accent: #00699E; }
-.addon-su { --o-fill: #7A1320; --o-accent: #7A1320; }
-.ck-addon { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 16px 0 0; padding: 14px; border: 1.5px solid color-mix(in srgb, var(--o-accent) 45%, var(--line)); border-radius: 9px; background: color-mix(in srgb, var(--o-fill) 6%, transparent); cursor: pointer; }
+.addon-my, .addon-su { --o-fill: var(--fill); --o-accent: var(--accent); }
+.ck-addon { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 16px 0 0; padding: 14px; border: 1.5px solid color-mix(in srgb, var(--o-accent) 45%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--o-fill) 6%, transparent); cursor: pointer; min-height: 44px; }
 .ck-addon-box { width: 22px; height: 22px; border: 2px solid color-mix(in srgb, var(--o-accent) 60%, var(--line)); border-radius: 5px; margin-top: 1px; position: relative; transition: background .12s, border-color .12s; }
 .ck-addon-body { display: flex; flex-direction: column; gap: 3px; }
 .ck-addon-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.ck-addon-name { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink); }
+.ck-addon-name { font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--ink); }
 .ck-addon-price { font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--o-accent); white-space: nowrap; }
-.ck-addon-sub { font-family: var(--sans); font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-.ck-addon-ref { font-family: var(--sans); font-size: 11.5px; color: var(--muted); text-decoration: line-through; opacity: .8; }
+.ck-addon-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.5; }
+.ck-addon-ref { font-family: var(--sans); font-size: 13px; color: var(--muted); text-decoration: line-through; opacity: .8; }
 /* Bundle = the add-on pre-checked (the one honest pre-tick, 11c). */
 body[data-plan="bundle"] .addon-my { border-color: var(--o-accent); background: color-mix(in srgb, var(--o-fill) 11%, transparent); }
 body[data-plan="bundle"] .addon-my .ck-addon-box { background: var(--o-fill); border-color: var(--o-fill); }
-body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid var(--on-fill); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 
 .ck-total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .ck-total span { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); }
 .ck-total b { font-family: var(--display); font-weight: 700; font-size: 27px; color: var(--accent); }
 
 /* Promo box */
-.ck-promo { display: flex; align-items: center; gap: 9px; margin-top: 16px; min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.ck-promo { display: flex; align-items: center; gap: 9px; margin-top: 16px; min-height: 44px; padding: 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .ck-promo > svg { flex: none; color: var(--accent); }
-.ck-promo-in { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: transparent; font-family: var(--sans); font-size: 13.5px; color: var(--ink); }
-.ck-promo-apply { flex: none; min-height: 44px; padding: 0 6px; border: 0; background: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; white-space: nowrap; }
+.ck-promo-in { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: transparent; font-family: var(--sans); font-size: 14.5px; color: var(--ink); }
+.ck-promo-in:focus-visible { outline: none; }
+.ck-promo:focus-within { border-color: var(--accent); }
+.ck-promo-apply { flex: none; min-height: 44px; padding: 0 6px; border: 0; background: none; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; white-space: nowrap; }
 
 /* Breakdown */
 .ck-breakdown { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
-.ck-bd-row { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.ck-bd-row { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--sans); font-size: 14.5px; color: var(--muted); }
 .ck-bd-rule { height: 1px; background: var(--line); margin: 4px 0; }
 .ck-bd-total { display: flex; align-items: baseline; justify-content: space-between; }
-.ck-bd-total span { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); }
-.ck-bd-total b { font-family: var(--display); font-weight: 700; font-size: 27px; color: var(--accent); }
+.ck-bd-total span { font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.ck-bd-total b { font-family: var(--sans); font-weight: 600; font-size: 27px; color: var(--accent); }
 
-.ck-pay-cta { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 50px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 15.5px; font-weight: 700; cursor: pointer; }
-.ck-pay-cta:hover { filter: brightness(1.06); }
-.ck-terms { font-family: var(--sans); font-size: 11.5px; color: var(--muted); text-align: center; margin: 12px 0 0; line-height: 1.5; }
+/* Primary actions: the reader's gold call-to-action (same as .rpay-cta). */
+.ck-pay-cta, .ck-obtn--primary, .ck-upsell-btn { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); }
+.ck-pay-cta { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
+.ck-pay-cta:hover, .ck-obtn--primary:hover { filter: brightness(1.04); }
+.ck-pay-cta:focus-visible, .ck-obtn:focus-visible, .ck-upsell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck-terms { font-family: var(--sans); font-size: 13px; color: var(--muted); text-align: center; margin: 12px 0 0; line-height: 1.5; }
 .ck-terms-lead { margin: 8px 0 14px; }
 
 /* Sign in (11c) — plan chosen; prove identity before pay. */
 .ck-signin { display: flex; flex-direction: column; }
-.ck-signin-step { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 14px; }
-.ck-plansum { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); margin-bottom: 20px; }
+.ck-signin-step { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; margin-bottom: 14px; }
+.ck-plansum { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-bottom: 20px; }
 .ck-plansum-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ck-plansum-name { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink); }
-.ck-plansum-sub { font-family: var(--sans); font-size: 12px; color: var(--muted); }
-.ck-plansum-change { flex: none; border: 0; background: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; padding: 4px; }
-.ck-signin-h { font-family: var(--display); font-weight: 700; font-size: 20px; margin: 0; color: var(--ink); text-align: center; }
-.ck-signin-sub { font-family: var(--sans); font-size: 13px; line-height: 1.6; color: var(--muted); margin: 8px auto 0; max-width: 34ch; text-align: center; }
+.ck-plansum-name { font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.ck-plansum-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.ck-plansum-change { flex: none; min-height: 44px; border: 0; background: none; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; padding: 4px 8px; }
+.ck-signin-h { font-family: var(--headline); font-weight: 600; font-size: 20px; margin: 0; color: var(--ink); text-align: center; }
+.ck-signin-sub { font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 8px auto 0; max-width: 34ch; text-align: center; }
 /* Google's own button — mocked as a static outline button to its 11d spec. */
 .ck-gsi { display: flex; justify-content: center; align-items: center; min-height: 44px; width: 300px; max-width: 100%; margin: 18px auto 0; }
-.ck-gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 44px; width: 300px; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer; }
+.ck-gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 44px; width: 300px; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer; }
 .ck-gbtn:hover { border-color: var(--accent); }
-.ck-email-btn { display: flex; align-items: center; justify-content: center; height: 48px; width: 300px; max-width: 100%; margin: 10px auto 0; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 600; text-decoration: none; box-sizing: border-box; }
+.ck-email-btn { display: flex; align-items: center; justify-content: center; height: 44px; width: 300px; max-width: 100%; margin: 10px auto 0; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none; box-sizing: border-box; }
 .ck-email-btn:hover { border-color: var(--accent); }
-.ck-signin-hint { font-family: var(--sans); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: 16px auto 0; max-width: 36ch; text-align: center; }
+.ck-signin-hint { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); margin: 16px auto 0; max-width: 36ch; text-align: center; }
 
-.ck-plans { display: block; text-align: center; margin-top: 16px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.ck-plans { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 8px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
 
 /* ── Mock state machine ─────────────────────────────────────────────────────
    Account toggle swaps the step; Plan toggle shows the matching price/text. */
@@ -167,13 +151,13 @@ body[data-plan="my"]     .addon-su { display: grid; }
 /* ── Single-issue plan (₹25 buy-this-issue) — no add-on, no promo, + upsell ── */
 body[data-plan="issue"] .pv-issue { display: inline; }
 body[data-plan="issue"] .ck-promo { display: none; }
-.ck-upsell { display: none; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; margin-top: 16px; padding: 13px 14px; border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 9px; background: var(--accent-soft); text-decoration: none; }
+.ck-upsell { display: none; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; margin-top: 16px; padding: 13px 14px; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 10px; background: var(--accent-soft); text-decoration: none; }
 body[data-plan="issue"] .ck-upsell { display: grid; }
 .ck-upsell-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ck-upsell-k { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.ck-upsell-h { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
-.ck-upsell-sub { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
-.ck-upsell-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ck-upsell-k { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--accent); }
+.ck-upsell-h { font-family: var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.ck-upsell-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.ck-upsell-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 6px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
 .ck-upsell:hover .ck-upsell-btn { filter: brightness(1.08); }
 
 /* ── Outcome states (paying · success · failed · owned) ───────────────────── */
@@ -191,20 +175,17 @@ body[data-ck="paying"] .ck-plans, body[data-ck="success"] .ck-plans, body[data-c
 .ck-outcome-ico { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 999px; margin-bottom: 10px; }
 .ck-outcome-ico--ok { background: color-mix(in srgb, #1A7F4B 14%, transparent); color: #1A7F4B; }
 .ck-outcome-ico--err { background: color-mix(in srgb, #B3261E 13%, transparent); color: #B3261E; }
-.ck-outcome-h { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 0; color: var(--ink); }
-.ck-outcome-sub { font-family: var(--sans); font-size: 13.5px; line-height: 1.6; color: var(--body); margin: 6px auto 0; max-width: 36ch; }
+.ck-outcome-h { font-family: var(--headline); font-weight: 600; font-size: 21px; margin: 0; color: var(--ink); }
+.ck-outcome-sub { font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--body); margin: 6px auto 0; max-width: 36ch; }
 .ck-outcome-sub b { color: var(--ink); font-weight: 700; }
-.ck-outcome-meta { font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 12px; }
+.ck-outcome-meta { font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 12px; }
 .ck-outcome-meta b { color: var(--ink); font-weight: 700; }
 .ck-outcome-acts { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 20px; }
-.ck-obtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 8px; font-family: var(--sans); font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; box-sizing: border-box; }
-.ck-obtn--primary { background: var(--fill); color: var(--on-fill); }
-.ck-obtn--primary:hover { filter: brightness(1.06); }
+.ck-obtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; box-sizing: border-box; }
 .ck-obtn--ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
 .ck-obtn--ghost:hover { background: var(--accent-soft); }
-.ck-outcome-note { font-family: var(--sans); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin-top: 14px; }
-.ck-outcome-note a { color: var(--accent); font-weight: 700; text-decoration: none; }
-.ck-outcome-note a:hover { text-decoration: underline; }
+.ck-outcome-note { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 14px; }
+.ck-outcome-note a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Paying spinner */
 .ck-spinner { width: 34px; height: 34px; border-radius: 999px; border: 3px solid var(--line); border-top-color: var(--accent); animation: ck-spin .8s linear infinite; margin-bottom: 14px; }
@@ -212,15 +193,15 @@ body[data-ck="paying"] .ck-plans, body[data-ck="success"] .ck-plans, body[data-c
 @media (prefers-reduced-motion: reduce) { .ck-spinner { animation-duration: 2.4s; } }
 
 /* Owned → add-the-other-title (prorated). Mirrors live /su/subscribe for a sub. */
-.ck-addother { display: none; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 4px; width: 100%; margin-top: 18px; padding: 14px; border: 1.5px solid color-mix(in srgb, #0E6FA0 40%, var(--line)); border-radius: 9px; background: color-mix(in srgb, #0E6FA0 7%, transparent); text-align: left; box-sizing: border-box; }
+.ck-addother { display: none; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 4px; width: 100%; margin-top: 18px; padding: 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--fill) 7%, transparent); text-align: left; box-sizing: border-box; }
 body[data-plan="su"] .step--owned .ck-addother--my { display: grid; }
 body[data-plan="my"] .step--owned .ck-addother--su { display: grid; }
-.ck-addother-k { grid-column: 1 / -1; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0E6FA0; }
-.ck-addother-name { grid-column: 1; align-self: baseline; font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink); }
-.ck-addother-price { grid-column: 2; grid-row: 2; justify-self: end; align-self: baseline; font-family: var(--display); font-weight: 700; font-size: 18px; color: #0E6FA0; }
-.ck-addother-sub { grid-column: 1 / -1; font-family: var(--sans); font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-.ck-addother-btn { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 6px; border-radius: 999px; background: #0E6FA0; color: #fff; font-family: var(--sans); font-size: 13px; font-weight: 700; text-decoration: none; }
-.ck-addother-btn:hover { filter: brightness(1.06); }
-.ck-owned-both { display: none; font-family: var(--sans); font-size: 13px; color: var(--body); margin: 16px 0 0; padding: 12px 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); }
+.ck-addother-k { grid-column: 1 / -1; font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--accent); }
+.ck-addother-name { grid-column: 1; align-self: baseline; font-family: var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); }
+.ck-addother-price { grid-column: 2; grid-row: 2; justify-self: end; align-self: baseline; font-family: var(--sans); font-weight: 600; font-size: 18px; color: var(--accent); }
+.ck-addother-sub { grid-column: 1 / -1; font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.45; }
+.ck-addother-btn { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; border-radius: 6px; background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; }
+.ck-addother-btn:hover { filter: brightness(1.04); }
+.ck-owned-both { display: none; font-family: var(--sans); font-size: 14.5px; color: var(--body); margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
 body[data-plan="bundle"] .step--owned .ck-owned-both,
 body[data-plan="pv"]     .step--owned .ck-owned-both { display: block; }

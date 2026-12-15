@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="checkout.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body data-account="signed" data-plan="su" data-ck="review">
+<body data-account="signed" data-plan="su" data-ck="review" data-edition="ಡಿಸೆಂಬರ್ 17">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -50,30 +50,6 @@
     <a href="../../index.html">← All mocks</a>
     <a href="../../README.md">README →</a>
   </div>
-
-  <div class="util"><div class="util-in">
-    <span class="util-brand"><span class="pv pv-su pv-bundle pv-prem">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
-    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a href="#">ಪ್ರವೇಶ</a>
-    </nav>
-  </div></div>
-
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="../home/" aria-label="ಮುಖಪುಟ">
-        <img class="brand-logo brand-logo-light mh-su" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark mh-su" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <img class="brand-logo brand-logo-light mh-my" src="img/masthead-my-light.png" alt="ಮಯೂರ" />
-        <img class="brand-logo brand-logo-dark mh-my" src="img/masthead-my-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag"><span class="pv pv-su pv-bundle pv-prem">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
-      </a>
-      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-    </div>
-  </header>
 
   <main class="ckmain">
     <div class="ck-wrap">
@@ -301,6 +277,9 @@
     function setCk(state) {
       document.querySelectorAll('.mockbar [data-ck]').forEach((b) => b.classList.toggle('on', b.dataset.ck === state));
       document.body.setAttribute('data-ck', state);
+      // Header: an active subscriber (paid just now, or already subscribed) has no Subscribe button.
+      if (state === 'success' || state === 'owned') document.body.setAttribute('data-auth', 'sub');
+      else document.body.removeAttribute('data-auth');
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
@@ -308,6 +287,6 @@
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
     }
   </script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
