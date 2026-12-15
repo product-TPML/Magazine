@@ -2,537 +2,217 @@
 <html lang="kn" data-pub="su">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flipbook reader + unified header + paywall — mock</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Magazine view (page reader) — mock</title>
 
-  <!-- Kannada typefaces. Production names these families exactly ("Anek Kannada",
-       "Noto Sans Kannada", "Noto Serif Kannada"); Google Fonts fills in the glyphs
-       the self-hosted /fonts/*.woff2 serve in the real app. "Prajavani Text" has
-       no web equivalent and falls back to Noto Serif Kannada, as production does. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Load order: TOKENS → BASE → SCREEN → MOCK. The screen CSS is a fresh port of
-       the shared unified-header stylesheet + emagazine/src/styles.css (tokens +
-       @font-face stripped; flipbook-only token names bridged to the canonical set). -->
+  <!-- Load order: TOKENS → BASE → READER CHROME → SCREEN → MOCK. -->
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="flipbook-reader.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body>
+<!-- data-page: "free" = pages up to and including the index page (free for all);
+     "after" = pages after the index page. Access then depends on the reader:
+     guest → registration wall · registered/expired → low-resolution page + prompt
+     · subscriber → high-resolution page. -->
+<body class="has-rbar" data-reader="guest" data-page="after" data-plans="1" data-layout="swipe" data-lowres="open" data-edition="ಡಿಸೆಂಬರ್ 17">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
   <!-- ===================================================================== -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
-    <strong>Flipbook reader · F1</strong>
+    <strong>Magazine view · F1</strong>
     <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader:</span>
+      <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
+      <button data-reader="reg" onclick="setReader('reg')">Registered</button>
+      <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
+      <button data-reader="lapsed" onclick="setReader('lapsed')">Expired</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Pages:</span>
+      <button data-page="free" onclick="setPage('free')">2–3 (to index)</button>
+      <button data-page="after" class="on" onclick="setPage('after')">18–19 (after index)</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Plans:</span>
+      <button data-plans="1" class="on" onclick="setPlans('1')">1</button>
+      <button data-plans="2" onclick="setPlans('2')">2</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
       <button data-theme="light" onclick="setTheme('light')">Light</button>
       <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
     </span>
-    <span class="mockbar-group">
-      <span class="lbl">Viewport:</span>
-      <button data-vp="desktop" class="on" onclick="setVp('desktop')">Desktop</button>
-      <button data-vp="mobile" onclick="setVp('mobile')">Mobile</button>
-    </span>
-    <span class="mockbar-group">
-      <span class="lbl">Page state:</span>
-      <button data-state="free" class="on">Free spread</button>
-      <button data-state="subscriber">Subscriber wall</button>
-      <button data-state="register">Register (metered)</button>
-      <button data-state="metering">Metering…</button>
-    </span>
-    <span class="mockbar-group">
-      <span class="lbl">Reading mode:</span>
-      <button data-setmode="single">Single</button>
-      <button data-setmode="double" class="on">Double</button>
-      <button data-setmode="scroll">Scroll</button>
-    </span>
-    <span class="mockbar-group">
-      <span class="lbl">Overlays:</span>
-      <button data-issues="toggle">ಸಂಚಿಕೆ (issues)</button>
-      <button data-film="toggle">Page drawer</button>
-      <button data-toc="toggle">ಪರಿವಿಡಿ (contents)</button>
-      <button data-sheet="toggle">⋯ drawer (mobile)</button>
-    </span>
     <span class="spacer"></span>
-    <a href="../flipbook-grid/">All-pages grid →</a>
+    <a href="../flipbook-grid/">All pages →</a>
     <a href="../flipbook-zoom/">HD zoom →</a>
     <a href="../../index.html">← All mocks</a>
   </div>
 
-  <!-- #root carries the mock viewport switch (production uses isTouch in JS). -->
-  <div id="root" data-vp="desktop">
-    <!-- .app mirrors the production reader root (class toggles live on it). -->
-    <div class="app" id="app">
+  <!-- Header + menu are injected by reader-chrome.js. -->
 
-      <!-- Global dark utility strip — the SAME top bar the web edition carries so
-           the magazine + web read as one product. Desktop only. -->
-      <div class="util">
-        <span class="util-brand">ಸುಧಾ · ಇ-ಮ್ಯಾಗಜಿನ್</span>
-        <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-          <a href="#">ವೆಬ್ ಆವೃತ್ತಿ</a>
-          <a href="#">ಗ್ರಂಥಾಲಯ</a>
-          <a href="#">ಪ್ರವೇಶ</a>
-        </nav>
-      </div>
+  <main class="mv" aria-label="ಪುಟ ನೋಟ">
+    <div class="mv-canvas" tabindex="0" aria-label="ಸಂಚಿಕೆಯ ಪುಟಗಳು">
 
-      <!-- ░░ DESKTOP toolbar (three zones) ░░ -->
-      <header class="topbar">
-        <div class="bar-left">
-          <a class="back-link" href="#" title="ವೆಬ್ ಆವೃತ್ತಿ">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            <span class="back-label">ವೆಬ್ ಆವೃತ್ತಿ</span>
-          </a>
-          <button class="icon-btn" id="issuesBtn" title="ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ" aria-haspopup="dialog">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            <span class="ic-label">ಸಂಚಿಕೆ</span>
-          </button>
-          <button class="icon-btn" id="tocBtn" title="ಪರಿವಿಡಿ" aria-pressed="false">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-            <span class="ic-label">ಪರಿವಿಡಿ</span>
-          </button>
-        </div>
-
-        <a class="masthead" href="#" title="ಸುಧಾ ವೆಬ್ ಆವೃತ್ತಿ">
-          <img class="mast-logo" src="assets/masthead-su-dark.png" alt="ಸುಧಾ" />
-          <span class="mast-date">ಡಿಸೆಂಬರ್ 17, 2026</span>
-        </a>
-
-        <div class="bar-right">
-          <div class="seg" role="group" aria-label="ಓದುವ ಕ್ರಮ">
-            <button class="mode-btn" data-mode="single" title="ಒಂದು ಪುಟ" aria-pressed="false">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>
-              <span class="ic-label">ಒಂದು</span>
-            </button>
-            <button class="mode-btn mode-spread on" data-mode="double" title="ಜೋಡಿ ಪುಟ" aria-pressed="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg>
-              <span class="ic-label">ಜೋಡಿ</span>
-            </button>
-            <button class="mode-btn" data-mode="scroll" title="ಸ್ಕ್ರಾಲ್" aria-pressed="false">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
-              <span class="ic-label">ಸ್ಕ್ರಾಲ್</span>
-            </button>
-          </div>
-          <div class="seg seg-zoom" role="group" aria-label="ಝೂಮ್">
-            <button title="ಚಿಕ್ಕದು">−</button>
-            <button class="z-level" title="ಝೂಮ್ ಮರುಹೊಂದಿಸಿ">100%</button>
-            <button title="ದೊಡ್ಡದು">+</button>
-          </div>
-          <button class="icon-btn" title="ಎಲ್ಲಾ ಪುಟ" onclick="location.href='../flipbook-grid/'">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            <span class="ic-label">ಎಲ್ಲಾ ಪುಟ</span>
-          </button>
-          <button class="icon-btn btn-fullscreen" title="ಪೂರ್ಣ ಪರದೆ" aria-label="ಪೂರ್ಣ ಪರದೆ">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-          </button>
-          <button class="icon-btn btn-more-d" title="ಇನ್ನಷ್ಟು" aria-label="ಇನ್ನಷ್ಟು" data-sheet="toggle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-          </button>
-        </div>
-      </header>
-
-      <!-- ░░ MOBILE unified header (.mtop) — the SHARED /shared/magazine-header.css
-           header both the web edition and the flipbook now render: ← back · centred
-           logo · ಚಂದಾ pill (guest) + ⋯ overflow. Desktop-hidden by the mock viewport
-           harness; in production shown by isTouch. ░░ -->
-      <header class="mtop">
-        <a class="mtop-back" href="#" aria-label="ವೆಬ್ ಆವೃತ್ತಿ">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        </a>
-        <a class="mtop-brand" href="#" aria-label="ಸುಧಾ ವೆಬ್ ಆವೃತ್ತಿ">
-          <img src="assets/masthead-su-dark.png" alt="ಸುಧಾ" />
-        </a>
-        <div class="mtop-right">
-          <a class="mtop-cta" href="#">ಚಂದಾ</a>
-          <button class="mtop-more" aria-label="ಇನ್ನಷ್ಟು" data-sheet="toggle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-          </button>
-        </div>
-      </header>
-
-      <div class="workspace">
-        <!-- Desktop ಪರಿವಿಡಿ (Contents) side panel — real titles + jump pages, open by
-             default, collapsible. Rows carry the ಉಚಿತ (free) pill or the lock glyph. -->
-        <aside class="emag-toc-panel" id="tocPanel" aria-label="ಪರಿವಿಡಿ" hidden>
-          <div class="emag-toc-head">
-            <span>ಪರಿವಿಡಿ</span>
-            <button id="tocClose" title="ಮುಚ್ಚಿ" aria-label="ಮುಚ್ಚಿ">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-            </button>
-          </div>
-          <div class="emag-toc-list">
-            <button class="emag-contents-row emag-toc-row on">
-              <span class="ecr-section">ಮುಖಪುಟ</span>
-              <span class="ecr-title">ನಲವತ್ತರ ಮನ್ವಂತರ</span>
-              <span class="ecr-free">ಉಚಿತ</span>
-              <span class="ecr-page" translate="no">18</span>
-            </button>
-            <button class="emag-contents-row emag-toc-row">
-              <span class="ecr-section">ಪ್ರವಾಸ</span>
-              <span class="ecr-title">ಕಲಾಡಿಯ ಪುನರುತ್ಥಾನದ ಮಿಡಿಯುವ ಕಥನ</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">6</span>
-            </button>
-            <button class="emag-contents-row emag-toc-row">
-              <span class="ecr-section">ಧಾರಾವಾಹಿ</span>
-              <span class="ecr-title">ಚುಕ್ತಾ ಆಗದ ಬಾಕಿಗಳು</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">42</span>
-            </button>
-            <button class="emag-contents-row emag-toc-row">
-              <span class="ecr-section">ಲೇಖನಗಳು</span>
-              <span class="ecr-title">ಶುದ್ಧ ಆಹಾರ ಅರಿವಿನ 'ಲೆಮನ್ ಫಾರ್ಮ್'</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">32</span>
-            </button>
-          </div>
-        </aside>
-
-        <main class="stage mock-stage-pad">
-          <div class="deck deck-paged" id="deck" data-mode="double">
-            <button class="nav nav-prev" title="Previous page" aria-label="Previous page">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-
-            <div class="zoomwrap">
-              <!-- FREE: the two-page spread (jodi / double mode). The real page SCANS
-                   are the paywalled asset (403 for guests), so each leaf shows a
-                   REPRESENTATIVE page composed from already-public content, tagged. -->
-              <div class="spread" id="spreadFree">
-                <div class="leaf">
-                  <div class="rep-page" role="img" aria-label="ಪುಟ 18 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
-                    <div class="rp-folio"><span class="rp-sec">ಮುಖಪುಟ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">18</span></div>
-                    <h2 class="rp-hl">ನಲವತ್ತರ ಮನ್ವಂತರ</h2>
-                    <div class="rp-byline">ಸುಮಲತಾ ಎನ್.</div>
-                    <p class="rp-dek">Women Health: ಮಹಿಳೆಯರ ನಲವತ್ತನೇ ವಯಸ್ಸಿನ ದೈಹಿಕ ಮತ್ತು ಮಾನಸಿಕ ಬದಲಾವಣೆಗಳು ಹಾಗೂ ಅವುಗಳ ನಿರ್ವಹಣೆ.</p>
-                    <figure class="rp-fig"><img src="assets/rel1.jpg" alt="" loading="eager" /></figure>
-                    <div class="rp-cols">
-                      <p>ಕಾಡಂಚಿನ ಹಳ್ಳಿಗಳಲ್ಲಿ ಆನೆಗಳ ದಾಳಿ ಈಗ ಮಾಮೂಲಿ ಸುದ್ದಿ. ಬೆಳೆ ನಾಶ, ಪ್ರಾಣಹಾನಿ, ರಾತ್ರಿ ನಿದ್ದೆ ಇಲ್ಲದ ಕಾವಲು — ಇವೆಲ್ಲ ಕಾಡಂಚಿನ ಜನರ ನಿತ್ಯದ ಕಥೆ.</p>
-                      <p>ಆನೆ ಕಾರಿಡಾರ್‌ಗಳು ಮುಚ್ಚಿಹೋಗಿರುವುದೇ ಈ ಸಂಘರ್ಷದ ಮೂಲ ಎನ್ನುತ್ತಾರೆ ತಜ್ಞರು. ಹಿಂದೆ ಆನೆಗಳು ಸಾಗುತ್ತಿದ್ದ ದಾರಿಗಳಲ್ಲಿ ಈಗ ತೋಟ, ರಸ್ತೆ, ಊರು.</p>
-                      <p>ಸಮಸ್ಯೆಗೆ ಪರಿಹಾರ ಸುಲಭವಲ್ಲ. ಆದರೆ ಕಾರಿಡಾರ್‌ ಪುನಃ ತೆರೆಯುವುದು, ಸೌರ ಬೇಲಿ, ಮುಂಜಾಗ್ರತಾ ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ — ಇವು ನೆರವಾಗಬಹುದು.</p>
-                    </div>
-                    <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
-                  </div>
-                </div>
-                <div class="leaf">
-                  <div class="rep-page" role="img" aria-label="ಪುಟ 24 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
-                    <div class="rp-folio"><span class="rp-sec">ಲೇಖನಗಳು</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">24</span></div>
-                    <h2 class="rp-hl">ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!</h2>
-                    <div class="rp-byline">ಚನಬಸನಗೌಡ ಎಸ್. ಪಾಟೀಲ</div>
-                    <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="eager" /></figure>
-                    <div class="rp-cols">
-                      <p>ಬೆಳಗಿನ ಜಾವ ಆನೆಗಳ ಘೀಂಕಾರ ಕೇಳಿದರೆ ಊರಿಗೆ ಊರೇ ಎಚ್ಚರ. ದೀಪ, ಪಟಾಕಿ, ಡೋಲು — ಆನೆ ಓಡಿಸಲು ಏನೆಲ್ಲ ಮಾಡಬೇಕು.</p>
-                      <p>ಕೃಷಿಕರಿಗೆ ಬೆಳೆ ವಿಮೆ ಇದ್ದರೂ ಪರಿಹಾರ ತಡವಾಗಿ ಬರುತ್ತದೆ ಎಂಬ ದೂರು. ಆನೆ ದಾಳಿಯಿಂದ ಮಡಿದವರ ಕುಟುಂಬಗಳಿಗೆ ಸಿಗುವ ನೆರವೂ ಕಡಿಮೆ.</p>
-                      <p>ಅರಣ್ಯ ಇಲಾಖೆ ಮತ್ತು ಗ್ರಾಮಸ್ಥರ ನಡುವೆ ವಿಶ್ವಾಸ ಬೆಳೆದರೆ ಮಾತ್ರ ಸಹಬಾಳ್ವೆ ಸಾಧ್ಯ ಎಂಬುದು ಈ ವರದಿಯ ತಿರುಳು.</p>
-                    </div>
-                    <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
-                  </div>
-                </div>
-                <!-- Scroll-mode only: a "continues" rail so the vertical reel reads as
-                     the whole 64-page issue, not just the opening spread. -->
-                <div class="scroll-only scroll-more" aria-hidden="true">
-                  <span class="scroll-more-rule"></span>
-                  <span class="scroll-more-txt">ಉಳಿದ 62 ಪುಟಗಳು ಇಲ್ಲಿ ಕೆಳಗೆ ಮುಂದುವರಿಯುತ್ತವೆ</span>
-                  <span class="scroll-more-rule"></span>
-                </div>
-              </div>
-
-              <!-- LOCKED: the page gate (design §4.6/§4.7). All three tiers live here;
-                   the mock shows one at a time. A single centred card rides over the
-                   blurred page (.spread-gate), the real "one card per spread" rule. -->
-              <div class="spread spread-gate" id="spreadGate" hidden>
-                <div class="pagegate" id="gate">
-                  <div class="pg-behind" aria-hidden="true">
-                    <div class="rep-page rep-page--behind">
-                      <div class="rp-folio"><span class="rp-sec">ಲೇಖನಗಳು</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">32</span></div>
-                      <h2 class="rp-hl">ಶುದ್ಧ ಆಹಾರ ಅರಿವಿನ 'ಲೆಮನ್ ಫಾರ್ಮ್'</h2>
-                      <div class="rp-byline">ಆನಂದತೀರ್ಥ ಪ್ಯಾಟಿ</div>
-                      <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="lazy" /></figure>
-                      <div class="rp-cols"><p>ರಾಸಾಯನಿಕ ಮುಕ್ತ, ಶುದ್ಧ ಆಹಾರದ ಅರಿವು ಮೂಡಿಸುವ 'ಲೆಮನ್ ಫಾರ್ಮ್' ಪ್ರಯೋಗ ಗಮನ ಸೆಳೆಯುತ್ತಿದೆ.</p></div>
-                    </div>
-                  </div>
-                  <div class="pg-scrim" aria-hidden="true"></div>
-
-                  <!-- ===== TIER: subscriber (the §4.6 priced wall; web-parity pw-*) ===== -->
-                  <div class="gate-variant" data-tier="subscriber">
-                    <div class="pw-stack">
-                      <div class="pw-wall">
-                        <div class="pw-lockrule" aria-hidden="true">
-                          <span class="pw-lockrule-line"></span>
-                          <span class="pw-lockrule-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-                          <span class="pw-lockrule-line"></span>
-                        </div>
-                        <div class="pw-head">
-                          <span class="pw-h">ಉಳಿದ 58 ಪುಟಗಳು ಚಂದಾದಾರರಿಗೆ</span>
-                          <p class="pw-sub-line">ಉಚಿತ ಲೇಖನ ಮತ್ತು ಮುಖಪುಟಗಳು ವೆಬ್‌ನಂತೆಯೇ ತೆರೆದಿವೆ. ಉಳಿದ ಪುಟಗಳನ್ನೂ ತಿರುವಿ ನೋಡಬಹುದು.</p>
-                        </div>
-                        <div class="pw-offer">
-                          <div class="pw-offer-top">
-                            <span class="pw-offer-name">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span>
-                            <span class="pw-offer-priceblock">
-                              <span class="pw-offer-price">₹599</span>
-                              <span class="pw-offer-per">ವಾರಕ್ಕೆ ಕೇವಲ ₹11.5</span>
-                            </span>
-                          </div>
-                          <span class="pw-offer-note">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
-                          <div class="pw-bullets">
-                            <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>1965ರಿಂದ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು</span>
-                            <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ ಎರಡರಲ್ಲೂ</span>
-                            <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>ಗ್ರಂಥಾಲಯದ ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ</span>
-                          </div>
-                          <a class="pw-cta" href="#">ಚಂದಾದಾರರಾಗಿ</a>
-                          <a class="pw-single-link" href="#">ಅಥವಾ ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25</a>
-                        </div>
-                        <a class="pw-pv" href="#">
-                          <span class="pw-pv-mark"><span class="pw-pv-nandi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/></svg></span></span>
-                          <span class="pw-pv-body">
-                            <span class="pw-pv-t1">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರೇ?</span>
-                            <span class="pw-pv-t2">ಸುಧಾ ನಿಮ್ಮ ಚಂದಾದಲ್ಲಿ ಸೇರಿದೆ. ಮತ್ತೆ ಪಾವತಿಸಬೇಕಿಲ್ಲ.</span>
-                          </span>
-                          <span class="pw-pv-cta">ಪ್ರವೇಶಿಸಿ</span>
-                        </a>
-                        <a class="pw-signin" href="#">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <b>ಪ್ರವೇಶಿಸಿ</b></a>
-                      </div>
-                      <a class="pw-exitrow" href="#">
-                        <span class="pw-freestrip-l">
-                          <span class="pw-freestrip-k">ಈ ವಾರದ ಉಚಿತ ಲೇಖನ</span>
-                          <span class="pw-freestrip-t">ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!</span>
-                        </span>
-                        <span class="pw-freestrip-go">ಓದಿ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                      </a>
-                    </div>
-                  </div>
-
-                  <!-- ===== TIER: register (guest on a metered article) ===== -->
-                  <div class="gate-variant" data-tier="register" hidden>
-                    <div class="pg-card pg-card--signup">
-                      <span class="pg-su-badge">ನೋಂದಣಿಯೊಂದಿಗೆ ಉಚಿತ</span>
-                      <h2 class="pg-su-h">‘ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!’ ಉಚಿತವಾಗಿ ಓದಿ</h2>
-                      <p class="pg-su-p">ನೋಂದಣಿ ಮಾಡಿ ಈ ಸಂಚಿಕೆಯ ಯಾವುದೇ 3 ಲೇಖನ ಉಚಿತವಾಗಿ ಓದಿ. ಉಚಿತ ಖಾತೆ ತೆರೆದು ಈಗಲೇ ಆರಂಭಿಸಿ.</p>
-                      <!-- In production this slot mounts the real <tpml-auth> sign-in
-                           component. The mock shows the fallback button so the layout
-                           reads; the component's internals are off-limits to restyle. -->
-                      <a class="pg-cta" href="#">ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ</a>
-                      <p class="pg-su-note">ನೋಂದಣಿಯಾದ ತಕ್ಷಣ ಇದೇ ಪುಟ ತೆರೆಯುತ್ತದೆ. ಪಾವತಿ ಇಲ್ಲ.</p>
-                      <a class="pg-su-plans" href="#">
-                        <span>ಪೂರ್ಣ ಸಂಚಿಕೆ ಬೇಕೇ? ಯೋಜನೆಗಳು</span>
-                        <span class="pg-exit-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                      </a>
-                    </div>
-                  </div>
-
-                  <!-- ===== TIER: metering (free read being spent) ===== -->
-                  <div class="gate-variant" data-tier="metering" hidden>
-                    <div class="pg-card pg-card--signup">
-                      <span class="flipauth-spin" aria-hidden="true"></span>
-                      <h2 class="pg-su-h">ಉಚಿತ ಓದು ತೆರೆಯುತ್ತಿದೆ…</h2>
-                      <p class="pg-su-p">‘ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!’ ನಿಮ್ಮ ಉಚಿತ ಓದಿಗೆ ಸೇರಿಸಲಾಗುತ್ತಿದೆ. ಈ ಸಂಚಿಕೆಯಲ್ಲಿ 3 ಲೇಖನ ಉಚಿತ.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <!-- ░░ Pages 2–3: up to and including the index page — free for everyone ░░ -->
+      <div class="mv-spread mv-spread--free">
+        <div class="mv-leaf">
+          <div class="rep-page" role="img" aria-label="ಪುಟ 2 — ಸಂಪಾದಕೀಯ, ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
+            <div class="rp-folio"><span class="rp-sec">ಸಂಪಾದಕೀಯ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">2</span></div>
+            <h2 class="rp-hl">ಓದುಗರೊಂದಿಗೆ</h2>
+            <p class="rp-dek">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಮಹಿಳೆಯರ ಆರೋಗ್ಯ, ಚಳಿಗಾಲದ ಪ್ರವಾಸ ಮತ್ತು ಹೊಸ ಧಾರಾವಾಹಿಯ ಮೊದಲ ಕಂತು.</p>
+            <div class="rp-cols">
+              <p>ಚಳಿಗಾಲ ಮತ್ತೆ ಬಂದಿದೆ. ಬೆಳಗಿನ ಮಂಜು, ಸಂಜೆಯ ಚಳಿ — ಓದಿಗೆ ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಕಾಲ ಬೇರೆ ಇಲ್ಲ.</p>
+              <p>ಈ ವಾರದ ಮುಖ್ಯ ಲೇಖನ ನಲವತ್ತರ ವಯಸ್ಸಿನ ಬದಲಾವಣೆಗಳ ಬಗ್ಗೆ. ಓದಿ, ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ತಿಳಿಸಿ.</p>
             </div>
-
-            <button class="nav nav-next" title="Next page" aria-label="Next page">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
+            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
           </div>
-        </main>
-      </div>
-
-      <!-- ░░ DESKTOP bottom page drawer (D4) — a collapsible thumbnail filmstrip of
-           every page, the live reader's "Show thumbnails" strip. Collapsed to a tab;
-           the tab opens the horizontal reel. Real page SCANS are the paywalled asset
-           (403 for guests), so each cell is a composed representative leaf, tagged. ░░ -->
-      <div class="filmstrip" id="filmstrip">
-        <button class="filmstrip-tab" id="filmstripTab" aria-expanded="false" aria-controls="filmstripList" title="Show thumbnails">
-          <span class="filmstrip-caret">▴</span>
-          <span class="filmstrip-count" translate="no">18–19/64</span>
-          <span class="filmstrip-word">ಪುಟ</span>
-        </button>
-        <div class="filmstrip-list" id="filmstripList" hidden>
-          <button class="filmstrip-cell" title="ಮುಖಪುಟ"><span class="fc-mini fc-cover"></span><span translate="no">1</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 2"><span class="fc-mini"></span><span translate="no">2</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 6"><span class="fc-mini fc-photo"></span><span translate="no">6</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 10"><span class="fc-mini"></span><span translate="no">10</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 12"><span class="fc-mini fc-photo"></span><span translate="no">12</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 14"><span class="fc-mini"></span><span translate="no">14</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 16"><span class="fc-mini"></span><span translate="no">16</span></button>
-          <button class="filmstrip-cell is-current" title="ಪುಟ 18 — ಈಗಿನ ಪುಟ" aria-current="true"><span class="fc-mini fc-photo"></span><span translate="no">18</span></button>
-          <button class="filmstrip-cell is-current" title="ಪುಟ 19 — ಈಗಿನ ಪುಟ" aria-current="true"><span class="fc-mini"></span><span translate="no">19</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 22"><span class="fc-mini fc-photo"></span><span translate="no">22</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 24"><span class="fc-mini"></span><span translate="no">24</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 26"><span class="fc-mini"></span><span translate="no">26</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 32"><span class="fc-mini fc-photo"></span><span translate="no">32</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 42"><span class="fc-mini"></span><span translate="no">42</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 48"><span class="fc-mini fc-photo"></span><span translate="no">48</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 55"><span class="fc-mini"></span><span translate="no">55</span></button>
-          <button class="filmstrip-cell" title="ಪುಟ 63"><span class="fc-mini fc-photo"></span><span translate="no">63</span></button>
-          <button class="filmstrip-cell fc-back" title="ಹಿಂಬದಿ"><span class="fc-mini fc-cover"></span><span translate="no">64</span></button>
         </div>
-      </div>
-
-      <!-- ░░ MOBILE bottom bar (Phase 3) — four labelled destinations: ಪುಟಗಳು ·
-           ಪರಿವಿಡಿ · ಪಠ್ಯ · {p}/{n} page chip. Desktop-hidden by the harness. ░░ -->
-      <nav class="mobile-bar" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್ ಪರಿಕರ">
-        <button class="mbar-item" aria-label="ಎಲ್ಲಾ ಪುಟ" onclick="location.href='../flipbook-grid/'">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>ಪುಟಗಳು</span>
-        </button>
-        <button class="mbar-item" aria-label="ಪರಿವಿಡಿ" data-contents="toggle">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>ಪರಿವಿಡಿ</span>
-        </button>
-        <button class="mbar-item" aria-label="ಪಠ್ಯ ನೋಟ">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg>
-          <span>ಪಠ್ಯ</span>
-        </button>
-        <button class="mbar-chip" aria-label="ಪುಟ 8 / 64 — ಪುಟ ಆಯ್ಕೆ" data-mthumbs="toggle" aria-haspopup="dialog">
-          <span class="mbar-chip-n" translate="no">8 / 64</span>
-          <span class="mbar-chip-l">ಪುಟ</span>
-        </button>
-      </nav>
-
-      <!-- ░░ MOBILE thumbnail drawer — the phone counterpart to the desktop filmstrip.
-           Rises from the page chip; a horizontal reel of page thumbnails, cloned from
-           the desktop strip so there is one source of truth. Column-confined. The
-           ಪುಟಗಳು bottom-bar button still opens the full all-pages grid. ░░ -->
-      <div class="mthumbs-backdrop" id="mthumbsBackdrop" hidden>
-        <div class="mthumbs" role="dialog" aria-label="ಪುಟಗಳು" aria-modal="true">
-          <div class="mthumbs__grab" aria-hidden="true"></div>
-          <div class="mthumbs__head">
-            <span class="mthumbs__ttl">ಪುಟ <b translate="no">18 / 64</b></span>
-            <button class="mthumbs__x" id="mthumbsClose" type="button" aria-label="ಮುಚ್ಚಿ">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
-          </div>
-          <div class="mthumbs__reel" id="mthumbsReel"><!-- cloned filmstrip cells on first open --></div>
-        </div>
-      </div>
-
-      <!-- ░░ MOBILE overflow drawer (Sudha bottom sheet, Sheet.tsx / .su-sheet).
-           Rises from ⋯. A deduped list (never a grid), 48px rows, 18px icon +
-           Kannada label; the download row is locked for guests. ░░ -->
-      <div class="su-sheet-backdrop" id="sheetBackdrop" hidden>
-        <div class="su-sheet" role="dialog" aria-modal="true" aria-label="ಇನ್ನಷ್ಟು">
-          <div class="su-sheet__grab" aria-hidden="true"><span></span></div>
-          <!-- Reading mode (mobile) — ಒಂದು ಪುಟ / ಸ್ಕ್ರಾಲ್, the phone-appropriate modes
-               (two-up spread is a desktop affordance). Wired to setMode; the active
-               mode carries the ✓. -->
-          <button class="su-sheet__row su-sheet__mode is-active" type="button" data-sheetmode="single">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg></span>
-            <span class="su-sheet__label">ಒಂದು ಪುಟ</span>
-            <span class="su-sheet__check" aria-hidden="true">✓</span>
-          </button>
-          <button class="su-sheet__row su-sheet__mode" type="button" data-sheetmode="scroll">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg></span>
-            <span class="su-sheet__label">ಸ್ಕ್ರಾಲ್</span>
-            <span class="su-sheet__check" aria-hidden="true">✓</span>
-          </button>
-          <div class="su-sheet__sep" aria-hidden="true"></div>
-          <button class="su-sheet__row" type="button" data-issues="toggle">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-            <span class="su-sheet__label">ಸಂಚಿಕೆ ಬದಲಿಸಿ</span>
-          </button>
-          <button class="su-sheet__row" type="button">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
-            <span class="su-sheet__label">ಹಂಚಿಕೊಳ್ಳಿ</span>
-          </button>
-          <button class="su-sheet__row is-locked" type="button">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M4 21h16"/></svg></span>
-            <span class="su-sheet__label">ಡೌನ್‌ಲೋಡ್<span class="su-sheet__sublabel">ಚಂದಾದಾರರಿಗೆ</span></span>
-            <span class="su-sheet__lock" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-          </button>
-          <button class="su-sheet__row" type="button">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-            <span class="su-sheet__label">ಹತ್ತಿರದಿಂದ ನೋಡಿ</span>
-          </button>
-          <button class="su-sheet__row" type="button">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
-            <span class="su-sheet__label">ಪೂರ್ಣ ಪರದೆ</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ░░ MOBILE ಪರಿವಿಡಿ contents bottom sheet (emag-contents). Each row jumps to
-           its article page; rows carry the ಉಚಿತ pill or the lock glyph. ░░ -->
-      <div class="emag-contents-backdrop" id="contentsBackdrop" hidden>
-        <div class="emag-contents" role="dialog" aria-label="ಪರಿವಿಡಿ">
-          <div class="emag-contents-head">
-            <span>ಪರಿವಿಡಿ</span>
-            <button id="contentsClose" aria-label="ಮುಚ್ಚಿ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-          </div>
-          <div class="emag-contents-list">
-            <button class="emag-contents-row">
-              <span class="ecr-section">ಮುಖಪುಟ</span>
-              <span class="ecr-title">ನಲವತ್ತರ ಮನ್ವಂತರ</span>
-              <span class="ecr-free">ಉಚಿತ</span>
-              <span class="ecr-page" translate="no">18</span>
-            </button>
-            <button class="emag-contents-row">
-              <span class="ecr-section">ಪ್ರವಾಸ</span>
-              <span class="ecr-title">ಕಲಾಡಿಯ ಪುನರುತ್ಥಾನದ ಮಿಡಿಯುವ ಕಥನ</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">6</span>
-            </button>
-            <button class="emag-contents-row">
-              <span class="ecr-section">ಧಾರಾವಾಹಿ</span>
-              <span class="ecr-title">ಚುಕ್ತಾ ಆಗದ ಬಾಕಿಗಳು</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">42</span>
-            </button>
-            <button class="emag-contents-row">
-              <span class="ecr-section">ಲೇಖನಗಳು</span>
-              <span class="ecr-title">ಶುದ್ಧ ಆಹಾರ ಅರಿವಿನ 'ಲೆಮನ್ ಫಾರ್ಮ್'</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">32</span>
-            </button>
+        <div class="mv-leaf">
+          <div class="rep-page" role="img" aria-label="ಪುಟ 3 — ಪರಿವಿಡಿ, ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
+            <div class="rp-folio"><span class="rp-sec">ಪರಿವಿಡಿ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">3</span></div>
+            <h2 class="rp-hl">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ</h2>
+            <ol class="rp-index">
+              <li><span>ನಲವತ್ತರ ಮನ್ವಂತರ</span><b>18</b></li>
+              <li><span>ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!</span><b>24</b></li>
+              <li><span>ಕಥೆ: ಮಳೆಯ ಹಾಡು</span><b>30</b></li>
+              <li><span>ಧಾರಾವಾಹಿ</span><b>40</b></li>
+              <li><span>ಸಿನಿಮಾ</span><b>52</b></li>
+              <li><span>ಪದಬಂಧ</span><b>62</b></li>
+            </ol>
+            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
           </div>
         </div>
       </div>
 
-      <!-- ░░ ಸಂಚಿಕೆಗಳು — issue picker (centred modal, desktop + mobile). The live
-           reader opens this as a centred dialog over a scrim: a cover grid of recent
-           issues + a "jump to date" field. Covers are composed representative cards
-           (the real covers are public but the full page scans behind them are not). ░░ -->
-      <div class="emag-issues-backdrop" id="issuesBackdrop" hidden>
-        <div class="emag-issues" role="dialog" aria-modal="true" aria-label="ಸಂಚಿಕೆಗಳು">
-          <div class="emag-issues-head">
-            <span>ಸಂಚಿಕೆಗಳು</span>
-            <button id="issuesClose" title="ಮುಚ್ಚಿ" aria-label="ಮುಚ್ಚಿ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <!-- ░░ Pages 18–19: after the index page — access depends on the reader ░░ -->
+      <div class="mv-spread mv-spread--after">
+        <div class="mv-leaf">
+          <div class="rep-page" role="img" aria-label="ಪುಟ 18 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
+            <div class="rp-folio"><span class="rp-sec">ಆರೋಗ್ಯ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">18</span></div>
+            <h2 class="rp-hl">ನಲವತ್ತರ ಮನ್ವಂತರ</h2>
+            <div class="rp-byline">ಸುಮಲತಾ ಎನ್.</div>
+            <p class="rp-dek">ಮಹಿಳೆಯರ ನಲವತ್ತನೇ ವಯಸ್ಸಿನ ದೈಹಿಕ ಮತ್ತು ಮಾನಸಿಕ ಬದಲಾವಣೆಗಳು ಹಾಗೂ ಅವುಗಳ ನಿರ್ವಹಣೆ.</p>
+            <figure class="rp-fig"><img src="assets/rel1.jpg" alt="" /></figure>
+            <div class="rp-cols">
+              <p>ನಲವತ್ತರ ಹೊಸ್ತಿಲು ಬದುಕಿನ ಮಹತ್ವದ ತಿರುವು. ದೇಹದಲ್ಲಿ ಬದಲಾವಣೆಗಳು ಮೆಲ್ಲಗೆ ಆರಂಭವಾಗುತ್ತವೆ.</p>
+              <p>ಸರಿಯಾದ ಆಹಾರ, ನಿಯಮಿತ ವ್ಯಾಯಾಮ ಮತ್ತು ಸಮಯಕ್ಕೆ ತಕ್ಕ ತಪಾಸಣೆ — ಇವು ಈ ಹಂತವನ್ನು ಸುಲಭಗೊಳಿಸುತ್ತವೆ.</p>
+            </div>
+            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
           </div>
-          <div class="emag-issues-grid">
-            <button class="issue-cell is-current" aria-current="true">
-              <span class="issue-cover"><span class="ic-mast">ಸುಧಾ</span><span class="ic-badge">ಈಗಿನ ಸಂಚಿಕೆ</span></span>
-              <span class="issue-date">ಡಿಸೆಂಬರ್ 17</span>
-            </button>
-            <button class="issue-cell"><span class="issue-cover issue-cover--b"><span class="ic-mast">ಸುಧಾ</span></span><span class="issue-date">ಡಿಸೆಂಬರ್ 10</span></button>
-            <button class="issue-cell"><span class="issue-cover issue-cover--c"><span class="ic-mast">ಸುಧಾ</span></span><span class="issue-date">ಡಿಸೆಂಬರ್ 3</span></button>
-            <button class="issue-cell"><span class="issue-cover issue-cover--d"><span class="ic-mast">ಸುಧಾ</span></span><span class="issue-date">ನವೆಂಬರ್ 26</span></button>
-            <button class="issue-cell"><span class="issue-cover issue-cover--b"><span class="ic-mast">ಸುಧಾ</span></span><span class="issue-date">ನವೆಂಬರ್ 19</span></button>
-            <button class="issue-cell"><span class="issue-cover issue-cover--c"><span class="ic-mast">ಸುಧಾ</span></span><span class="issue-date">ನವೆಂಬರ್ 12</span></button>
-            <button class="issue-cell"><span class="issue-cover"><span class="ic-mast">ಸುಧಾ</span></span><span class="issue-date">ನವೆಂಬರ್ 5</span></button>
-            <button class="issue-cell"><span class="issue-cover issue-cover--d"><span class="ic-mast">ಸುಧಾ</span></span><span class="issue-date">ಅಕ್ಟೋಬರ್ 29</span></button>
+        </div>
+        <div class="mv-leaf">
+          <div class="rep-page" role="img" aria-label="ಪುಟ 19 — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
+            <div class="rp-folio"><span class="rp-sec">ಆರೋಗ್ಯ</span><span class="rp-mast"><span class="pub-su">ಸುಧಾ</span><span class="pub-my">ಮಯೂರ</span></span><span class="rp-pno">19</span></div>
+            <figure class="rp-fig"><img src="assets/hero.jpg" alt="" /></figure>
+            <div class="rp-cols">
+              <p>ಮಾನಸಿಕ ಆರೋಗ್ಯವೂ ದೈಹಿಕ ಆರೋಗ್ಯದಷ್ಟೇ ಮುಖ್ಯ. ಮನಸ್ಸಿನ ಏರಿಳಿತಗಳನ್ನು ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.</p>
+              <p>ವೈದ್ಯರ ಸಲಹೆಯೊಂದಿಗೆ ಜೀವನಶೈಲಿಯಲ್ಲಿ ಸಣ್ಣ ಬದಲಾವಣೆಗಳನ್ನು ಮಾಡಿಕೊಂಡರೆ ನಲವತ್ತರ ನಂತರದ ಬದುಕು ಹಗುರ.</p>
+              <p>ನಿದ್ದೆ, ನೀರು ಮತ್ತು ನಡಿಗೆ — ಈ ಮೂರನ್ನು ಮರೆಯಬೇಡಿ ಎನ್ನುತ್ತಾರೆ ತಜ್ಞರು.</p>
+            </div>
+            <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
           </div>
-          <div class="emag-issues-foot">
-            <label for="issuesDate">ದಿನಾಂಕಕ್ಕೆ ಹೋಗಿ</label>
-            <input type="date" id="issuesDate" value="2026-12-17" />
-          </div>
+        </div>
+
+        <!-- GUEST: registration wall over the blurred page. -->
+        <div class="mv-gate r-anon">
+          <section class="rpay rwall" aria-labelledby="rwall-title">
+            <h2 class="rpay-title" id="rwall-title">ಮುಂದೆ ಓದಲು ಉಚಿತವಾಗಿ ನೋಂದಾಯಿಸಿ</h2>
+            <p class="rpay-lede"><span class="pub-su">ನೋಂದಾಯಿತ ಓದುಗರಿಗೆ ಸುಧಾದ X ಲೇಖನಗಳು ಉಚಿತ.</span><span class="pub-my">ನೋಂದಾಯಿತ ಓದುಗರಿಗೆ ಮಯೂರದ X ಲೇಖನಗಳು ಉಚಿತ.</span></p>
+            <ul class="rpay-benefits">
+              <li>ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು, ಉಚಿತವಾಗಿ</li>
+              <li>ಓದಿದ ಪುಟದಿಂದಲೇ ಮುಂದುವರಿಸಿ</li>
+              <li>ಲೇಖನಗಳನ್ನು ಉಳಿಸಿ, ನಂತರ ಓದಿ</li>
+            </ul>
+            <a class="rpay-cta" href="../signin/">ಉಚಿತವಾಗಿ ನೋಂದಾಯಿಸಿ</a>
+            <p class="rpay-login">ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? <a href="../signin/">ಲಾಗಿನ್ ಮಾಡಿ</a></p>
+          </section>
         </div>
       </div>
 
+      <button class="mv-nav mv-prev" type="button" aria-label="ಹಿಂದಿನ ಪುಟ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="mv-nav mv-next" type="button" aria-label="ಮುಂದಿನ ಪುಟ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="mv-zoom" aria-label="ಪುಟ ಝೂಮ್">
+        <button class="mv-zoom-btn" type="button" aria-label="ಝೂಮ್ ಕಡಿಮೆ ಮಾಡಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <a class="mv-zoom-btn" href="../flipbook-zoom/" aria-label="ಝೂಮ್ ಹೆಚ್ಚಿಸಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </div>
+    </div>
+
+    <!-- REGISTERED / EXPIRED, after the index page: low-resolution page with a
+         prompt that docks above the bottom bar. Collapses to a slim strip. -->
+    <section class="mv-low r-meter" aria-labelledby="rlow-title">
+      <div class="rpay rlow">
+        <button class="mv-low-x" type="button" onclick="setLowres('closed')" aria-label="ಚಿಕ್ಕದಾಗಿಸಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span class="rpay-chip">ಮುನ್ನೋಟ</span>
+        <h2 class="rpay-title" id="rlow-title">ಸ್ಪಷ್ಟ ಪುಟಗಳಿಗಾಗಿ ಚಂದಾದಾರರಾಗಿ</h2>
+        <p class="rpay-lede">ನೀವು ಈ ಪುಟವನ್ನು ಕಡಿಮೆ ಗುಣಮಟ್ಟದಲ್ಲಿ ನೋಡುತ್ತಿದ್ದೀರಿ. ಚಂದಾದಾರರಿಗೆ ಎಲ್ಲಾ ಪುಟಗಳು ಉನ್ನತ ಗುಣಮಟ್ಟದಲ್ಲಿ ಲಭ್ಯ.</p>
+        <div class="rpay-plans">
+          <article class="rplan">
+            <span class="rplan-name">ಯೋಜನೆ 1</span>
+            <span class="rplan-price">₹— <small>/ ವರ್ಷ</small></span>
+            <span class="rplan-note">ಯೋಜನೆಯ ವಿವರ</span>
+            <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
+          </article>
+          <article class="rplan rplan--second">
+            <span class="rplan-name">ಯೋಜನೆ 2</span>
+            <span class="rplan-price">₹— <small>/ ತಿಂಗಳು</small></span>
+            <span class="rplan-note">ಯೋಜನೆಯ ವಿವರ</span>
+            <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
+          </article>
+        </div>
+        <div class="mv-low-links">
+          <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ</a>
+          <a class="rpay-all" href="../article-paywall/">ಲೇಖನ ಓದಿ</a>
+        </div>
+      </div>
+      <button class="mv-low-strip" type="button" onclick="setLowres('open')">
+        <span class="rpay-chip">ಮುನ್ನೋಟ</span>
+        <span>ಸ್ಪಷ್ಟ ಪುಟಗಳಿಗಾಗಿ ಚಂದಾದಾರರಾಗಿ</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+      </button>
+    </section>
+  </main>
+
+  <!-- Contents panel (ವಿಷಯಸೂಚಿ) — right-hand sheet, same shell as the menu. -->
+  <div class="rmenu-host" id="contents" hidden>
+    <div class="rmenu-scrim" data-close-panel></div>
+    <div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="contents-title">
+      <div class="rmenu-head"><h2 id="contents-title">ವಿಷಯಸೂಚಿ</h2>
+        <button class="ricon" type="button" data-close-panel aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="rmenu-body">
+        <h3 class="rlist-h">ಲೇಖನಗಳು</h3>
+        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ನಲವತ್ತರ ಮನ್ವಂತರ</strong><small>ಸುಮಲತಾ ಎನ್.</small></span><span class="rrow-meta">ಪುಟ 18</span></a>
+        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!</strong><small>ಚನಬಸನಗೌಡ ಎಸ್. ಪಾಟೀಲ</small></span><span class="rrow-meta">ಪುಟ 24</span></a>
+        <h3 class="rlist-h">ಕಥೆ</h3>
+        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ಮಳೆಯ ಹಾಡು</strong><small>ಕಥೆ</small></span><span class="rrow-meta">ಪುಟ 30</span></a>
+        <h3 class="rlist-h">ಧಾರಾವಾಹಿ</h3>
+        <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ಧಾರಾವಾಹಿ · ಕಂತು 12</strong><small>ಧಾರಾವಾಹಿ</small></span><span class="rrow-meta">ಪುಟ 40</span></a>
+      </div>
     </div>
   </div>
 
-  <!-- No site footer: the flipbook reader is a full-viewport immersive app (matches
-       the real product). Navigation back lives in the mock dock. -->
+  <!-- Bottom bar — the reader's page controls. -->
+  <nav class="rbar" aria-label="ಪುಟ ಕ್ರಿಯೆಗಳು">
+    <button class="rbar-btn" type="button" data-open-panel="contents"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>ವಿಷಯಸೂಚಿ</span></button>
+    <a class="rbar-btn" href="../flipbook-grid/"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="7" rx="1.2"/><rect x="4" y="13" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="13" width="6.5" height="7" rx="1.2"/></svg><span class="mv-pno">ಪುಟ 18 / 64</span></a>
+    <button class="rbar-btn mv-layout" type="button" onclick="toggleLayout()" aria-label="ಪುಟ ವಿನ್ಯಾಸ: ಸ್ವೈಪ್. ಲಂಬಕ್ಕೆ ಬದಲಿಸಿ">
+      <svg class="ri lay-swipe" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4.5" width="8" height="15" rx="1.5"/><path d="M4.5 9.5 2 12l2.5 2.5M19.5 9.5 22 12l-2.5 2.5"/></svg>
+      <svg class="ri lay-vert" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="6.5" width="8" height="11" rx="1.5"/><path d="M9.5 4 12 1.8 14.5 4M9.5 20 12 22.2 14.5 20"/></svg>
+      <span class="lay-swipe">ಸ್ವೈಪ್</span><span class="lay-vert">ಲಂಬ</span>
+    </button>
+    <a class="rbar-btn" href="../article-paywall/"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span>ಲೇಖನ ಓದಿ</span></a>
+  </nav>
 
   <script src="mock.js"></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
