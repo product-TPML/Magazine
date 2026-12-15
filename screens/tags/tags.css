@@ -1,27 +1,33 @@
 /* ============================================================================
-   tags.css — Topics hub index (/su/tags). Ported from the production
-   page's is:global block (pages/[pub]/tags.astro) — the three hub indexes
-   (tags / sections / authors) share this identical .authcol / .hub-* CSS.
-   Chrome (util / masthead / secnav / footer) comes from chrome.css.
+   tags.css — Topics hub index (/su/tags), reader style.
+     • header + menu — shared reader-chrome.css / reader-chrome.js
+     • body — topics as chips (name + article count)
+     • footer — from chrome.css
    ============================================================================ */
-.authcol { max-width: 760px; margin: 0 auto; }
-.authcol .crumbs { display: flex; gap: 8px; align-items: center; font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 0 18px; }
-.authcol .crumbs a { color: var(--accent); font-weight: 600; text-decoration: none; }
-.authcol .crumbs a::after { content: '/'; margin-left: 8px; color: var(--muted); font-weight: 400; }
-.authcol .crumbs span[aria-current] { color: var(--muted); }
 
-.auth-hd { text-align: left; margin: 4px 0 26px; max-width: 62ch; }
-.auth-eyebrow { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.auth-title { font-family: var(--headline); font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1.16; margin: 6px 0 8px; color: var(--ink); text-wrap: balance; }
-.auth-sub { font-family: var(--sans); font-size: 13.5px; color: var(--muted); margin: 0; letter-spacing: .02em; }
-.hub-switch { display: inline-block; margin-top: 12px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
-.hub-switch:hover { text-decoration: underline; }
+/* ── Layout (reader style: centred column, 12px sides on phones, 20px from 768px) ── */
+.wrap { max-width: 960px; margin: 0 auto; padding: 8px 12px 40px; }
+@media (min-width: 768px) { .wrap { padding: 12px 20px 56px; } }
 
-.hub-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.hub-row { display: flex; align-items: center; gap: 14px; padding: 15px 2px; border-bottom: 1px solid var(--line); text-decoration: none; }
-.hub-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.hub-name { font-family: var(--headline); font-weight: 600; font-size: 16.5px; line-height: 1.3; color: var(--ink); }
-.hub-row:hover .hub-name { color: var(--accent); }
-.hub-kicker { font-family: var(--sans); font-size: 12px; color: var(--muted); }
-.hub-count { flex: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); min-width: 2.2ch; text-align: right; font-variant-numeric: tabular-nums; }
-.hub-empty { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 8px 0 4px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.crumbs a::after { content: '/'; margin-left: 8px; color: var(--muted); font-weight: 400; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumbs span[aria-current] { color: var(--muted); }
+
+.authcol { margin: 0 auto; }
+.auth-hd { margin: 4px 0 8px; padding: 0 12px; }
+.auth-eyebrow { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--accent); }
+.auth-title { margin: 2px 0 4px; font-family: var(--headline); font-size: 26px; font-weight: 600; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+.auth-sub { margin: 0; font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+@media (min-width: 768px) { .auth-title { font-size: 30px; } }
+.rlist-h { padding: 0 12px; }
+.rrow-fb { display: flex; align-items: center; justify-content: center; background: var(--accent); }
+.rrow-fb img { width: 30px; height: 30px; object-fit: contain; opacity: .92; }
+
+.hub-switch { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 12px 8px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.hub-switch:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tchips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px; margin-top: 8px; }
+.tchip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); font-family: var(--sans); font-size: 14px; color: var(--ink); text-decoration: none; }
+.tchip:hover { background: var(--tint); color: var(--accent); }
+.tchip small { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
