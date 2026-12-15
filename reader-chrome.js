@@ -122,6 +122,16 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
-  else build();
+  // MOCK-ONLY: ?plans=2 opens a screen with two plan cards (same as the Mockbar's
+  // Plans switch), so a review link can point straight at that state.
+  function applyQuery() {
+    var plans = new URLSearchParams(location.search).get('plans');
+    if (!plans) return;
+    document.body.setAttribute('data-plans', plans);
+    document.querySelectorAll('.mockbar [data-plans]').forEach(function (b) { b.classList.toggle('on', b.dataset.plans === plans); });
+  }
+  function init() { build(); applyQuery(); }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
