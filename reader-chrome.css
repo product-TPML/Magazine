@@ -249,3 +249,12 @@ body[data-reader="guest"]  .r-in      { display: none !important; }
 body[data-reader="sub"]    .r-convert { display: none !important; }
 body[data-reader="guest"]  .r-meter   { display: none !important; }
 body[data-reader="sub"]    .r-meter   { display: none !important; }
+
+/* Offline banner (reader behaviour): pill under the header. */
+.roffline {
+  position: fixed; top: calc(var(--rhead-h) + 8px); left: 50%; z-index: 45; transform: translateX(-50%);
+  max-width: calc(100vw - 32px); padding: 6px 16px; border-radius: var(--r-pill, 999px);
+  background: rgba(20,16,12,.92); color: #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  font-family: var(--sans); font-size: 13px; font-weight: 600; text-align: center;
+}
+.roffline[hidden] { display: none; }

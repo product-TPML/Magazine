@@ -171,7 +171,27 @@
     });
   }
 
-  function init() { build(); applyQuery(); dragMockbar(); }
+  // Offline banner (as in the reader): shown while the browser reports no
+  // connection. MOCK-ONLY: the Mockbar "Offline" switch or ?offline=1 previews it.
+  function offlineBanner() {
+    var el = document.createElement('div');
+    el.className = 'roffline'; el.setAttribute('role', 'status'); el.hidden = true;
+    el.textContent = 'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ';
+    document.body.appendChild(el);
+    var forced = new URLSearchParams(location.search).get('offline') === '1';
+    function sync() { el.hidden = !(forced || !navigator.onLine); }
+    addEventListener('online', sync); addEventListener('offline', sync); sync();
+    var bar = document.querySelector('.mockbar');
+    if (!bar || !document.querySelector('.rhead')) return;
+    var g = document.createElement('span'); g.className = 'mockbar-group';
+    g.innerHTML = '<span class="lbl">Offline</span><button type="button" data-off="0">Off</button><button type="button" data-off="1">On</button>';
+    var before = bar.querySelector(':scope > a'); bar.insertBefore(g, before || null);
+    function mark() { g.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', (b.dataset.off === '1') === forced); }); }
+    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; forced = b.dataset.off === '1'; sync(); mark(); });
+    mark();
+  }
+
+  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
