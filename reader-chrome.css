@@ -11,7 +11,7 @@
    Values follow the reader's styles.css, expressed in tokens.
    ============================================================================ */
 
-:root { --rhead-h: 52px; --rbar-h: 56px; }
+:root { --rhead-h: 53px; --rbar-h: 56px; } /* header: 44px row + 2×4px padding + 1px border */
 
 /* ── Brand-gated content (data-pub on <html>) ───────────────────────────── */
 .pub-su, .pub-my, .pub-sumy { display: none; }
