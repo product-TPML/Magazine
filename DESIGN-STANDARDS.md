@@ -34,10 +34,14 @@ a token, add a token (and tell engineering) rather than pasting a hex.
 
 | Role | Token | Family | Used for |
 |---|---|---|---|
-| Headline | `--headline` | Noto Serif Kannada | editorial headlines |
-| Display | `--display` | Anek Kannada (Mayura: Baloo Tamma 2) | labels, kickers, prices, UI chrome |
-| Serif | `--serif` | Prajavani Text → Noto Serif Kannada | running prose |
-| Sans | `--sans` | Noto Sans Kannada | UI / body default |
+| Headline | `--headline` | Prajavani Headline | editorial headlines |
+| Display | `--display` | Prajavani Text | labels, kickers, prices, UI chrome |
+| Serif | `--serif` | Prajavani Text | running prose |
+| Sans | `--sans` | Prajavani Text | UI / body default |
+
+Both brands use the same families. The Prajavani fonts load from the Prajavani CDN
+(`https://fea.assettype.com/tpml/assets/…woff2`, `@font-face` in `tokens.css`);
+Noto Sans Kannada is the fallback.
 
 **Hard rules (engineering + CI enforce these):**
 - **11.5px Kannada floor** (`--fs-min`). No Kannada text smaller than 11.5px. The
@@ -45,8 +49,8 @@ a token, add a token (and tell engineering) rather than pasting a hex.
   design that goes smaller will not ship. Latin-only runs (numerals, %, mono) are
   exempt.
 - **Prose line-height stays open** — `--lh-prose` (1.75). Kannada needs the air.
-- **Headline = serif, labels = display.** Keep the serif-headline vs display-label
-  contrast; don't set headlines in Anek or labels in the serif.
+- **Headline = Prajavani Headline, labels = Prajavani Text.** Keep that contrast;
+  don't set labels in the headline face.
 
 Type scale: `--fs-xs 12 · --fs-sm 13 · --fs-base 14.5 · --fs-md 16.5 · --fs-lg 20
 · --fs-xl 27` (px). Line-heights: `--lh-tight 1.2 · --lh-ui 1.4 · --lh-prose 1.75`.
@@ -72,11 +76,16 @@ Semantic, not literal. Design against the *role*, not the hex.
 ### Brand palettes (light)
 | | Sudha | Mayura | House (sumy) |
 |---|---|---|---|
-| accent | `#7A1320` maroon | `#00699E` cyan | `#8A6410` deep gold |
-| fill | `#7A1320` | `#00699E` | `#3A2E22` warm charcoal |
+| accent | `#A5232A` maroon | `#176B69` teal | `#8A6410` deep gold |
+| fill | `#A5232A` | `#176B69` | `#3A2E22` warm charcoal |
 | gold | `#C8922F` | `#C08A2E` | `#C8922F` |
-| surface | `#FAF5EC` | `#F5F9FA` | `#FAF6EE` |
-| bar | `#5E0F18` | `#004E70` | `#241C17` |
+| surface | `#FAF7F0` | `#F5F3EE` | `#FAF6EE` |
+| bar | `#6E1318` | `#0F3D3B` | `#241C17` |
+
+Sudha and Mayura values come from the Product Team reader. In dark mode the
+header `bar` and `fill` keep the brand hue, and `accent` switches to a lighter
+tint for text (Sudha `#E78282`, Mayura `#86C9BF`). The gold
+Subscribe call-to-action uses the shared `--cta-gold-*` tokens.
 
 Dark variants and the exact values live in `tokens.css`. (House colours are a
 **placeholder** warm-neutral + gold set — swap if an official house identity exists.)

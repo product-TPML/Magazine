@@ -30,14 +30,20 @@
    • `accent` = the VOICE (links, kickers, section names): brand hue in light,
      a warm/light variant in dark (brand hue can't carry text on near-black).
    • `fill` = BUTTON/TAG ground (brand hue, both modes). `gold` = decorative rule.
+     `bar` = header (brand hue, both modes).
    ============================================================================ */
 
+/* ---- Prajavani typefaces, loaded straight from the Prajavani CDN ----------- */
+@font-face { font-family: 'Prajavani Headline'; src: url('https://fea.assettype.com/tpml/assets/PvHeadlineSemibold3.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Prajavani Text'; src: url('https://fea.assettype.com/tpml/assets/PrajavaniTextRegular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Prajavani Text'; src: url('https://fea.assettype.com/tpml/assets/PrajavaniTextSemibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
 :root {
-  /* ---- Type families (shared; Mayura overrides --display to Baloo) --------- */
-  --headline: 'Noto Serif Kannada', 'Anek Kannada', Georgia, serif;
-  --display:  'Anek Kannada', 'Noto Sans Kannada', system-ui, sans-serif;
-  --serif:    'Prajavani Text', 'Noto Serif Kannada', Georgia, serif;
-  --sans:     'Noto Sans Kannada', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* ---- Type families (shared by both brands) ------------------------------- */
+  --headline: 'Prajavani Headline', 'Prajavani Text', 'Noto Sans Kannada', system-ui, sans-serif;
+  --display:  'Prajavani Text', 'Noto Sans Kannada', system-ui, sans-serif;
+  --serif:    'Prajavani Text', 'Noto Sans Kannada', system-ui, sans-serif;
+  --sans:     'Prajavani Text', 'Noto Sans Kannada', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font:     var(--sans);
 
   /* ---- Type scale (px). Kannada FLOOR is 11.5px (CI-enforced). ------------- */
@@ -49,6 +55,11 @@
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 22px; --sp-6: 28px; --sp-7: 40px; --sp-8: 60px;
   --r-sm: 4px; --r-md: 8px; --r-lg: 14px; --r-pill: 999px;
   --wrap: 1080px;
+
+  /* ---- Subscribe call-to-action (gold, same for both brands) -------------- */
+  --cta-gold-from: #FFD761;  --cta-gold-to: #F9C840;
+  --cta-gold-ink: #4A1F00;   --cta-gold-line: #D29A10;  --cta-gold-shadow: #B77D08;
+  --cta-gold-text: #FFD34D;  /* gold headline text on the dark paywall ground */
 
   /* ---- Elevation ---------------------------------------------------------- */
   --shadow-card:  0 10px 26px rgba(var(--accent-rgb), .16);
@@ -62,84 +73,87 @@
    each brand's light/dark pair in sync.)
    =========================================================================== */
 
+/* Brand palettes come from the Product Team reader (Sudha_Mayura styles.css):
+   the header bar and `fill` stay the brand colour in both themes; `accent` is the
+   reader's action colour (dark mode uses its lighter action colour for text);
+   `bar-deep` → `bar` is the paywall / home-hero gradient. */
+
 /* ---- SUDHA • LIGHT -------------------------------------------------------- */
 [data-pub="su"] {
-  --bar: #5E0F18;            --bar-ink: #F6E9DC;
-  --accent: #7A1320;         --accent-rgb: 122,19,32;
+  --bar: #6E1318;            --bar-ink: #FFFFFF;
+  --accent: #A5232A;         --accent-rgb: 165,35,42;
   --gold: #C8922F;
-  --fill: #7A1320;           --on-fill: #FFF7F0;
-  --accent-soft: #F4E6E3;
-  --ink: #24160F;            --body: #24160F;        --muted: #5E4E44;
-  --surface: #FAF5EC;        --surface-2: #FFFFFF;   --line: #E8DCCB;
-  --panel: #F6E3B4;          --panel-ink: #2A2320;   --panel-accent: #7A1320; --panel-accent-ink: #F0E1BC;
-  --surround: #ECE5DB;       --surround-2: #FFFFFF;  --on-ink: #FFFFFF;
-  --hover: rgba(122,19,32,.10);
-  --bar-deep: #40090F;       --bar-ink-rgb: 246,233,220;
-  --tint: #FAF0F1;           --tint-line: #EAD9DC;   --tint-hover: #F4E4E6;
+  --fill: #A5232A;           --on-fill: #FFFFFF;
+  --accent-soft: #F3EBDD;
+  --ink: #29211F;            --body: #29211F;        --muted: #6B5A55;
+  --surface: #FAF7F0;        --surface-2: #FFFDF8;   --line: #DCD5CB;
+  --panel: #F6E3B4;          --panel-ink: #2A2320;   --panel-accent: #6E1318; --panel-accent-ink: #F0E1BC;
+  --surround: #F2ECE1;       --surround-2: #FFFDF8;  --on-ink: #FFFFFF;
+  --hover: rgba(165,35,42,.10);
+  --bar-deep: #3A080C;       --bar-ink-rgb: 255,255,255;
+  --tint: #F3EBDD;           --tint-line: #DCD5CB;   --tint-hover: #EDE2CF;
 }
 /* ---- SUDHA • DARK (OS + forced) ------------------------------------------ */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-pub="su"],
   :root:not([data-theme="light"]) [data-pub="su"] {
-    --bar: #5A0C17; --accent: #E3B463; --accent-rgb: 227,180,99; --gold: #C08A2E;
-    --fill: #8E1826; --on-fill: #FFF7F0; --accent-soft: #6E1420;
-    --ink: #F5EFE6; --body: #E2D9CD; --muted: #A89B8D;
-    --surface: #14100E; --surface-2: #1E1815; --line: #362D27;
-    --panel: #F2E3B8; --panel-ink: #2A2320; --panel-accent: #7B1220; --panel-accent-ink: #F0E1BC;
-    --surround: #14100E; --surround-2: #1E1815; --hover: rgba(227,180,99,.12);
-    --tint: #231A16; --tint-line: #362D27; --tint-hover: #2A201B;
+    --bar: #6E1318; --accent: #E78282; --accent-rgb: 231,130,130; --gold: #C8922F;
+    --fill: #A5232A; --on-fill: #FFFFFF; --accent-soft: #372C2B;
+    --ink: #F7EFE6; --body: #F7EFE6; --muted: #CDBDB2;
+    --surface: #21191A; --surface-2: #2B2222; --line: #463C3B;
+    --panel: #F2E3B8; --panel-ink: #2A2320; --panel-accent: #6E1318; --panel-accent-ink: #F0E1BC;
+    --surround: #1A1415; --surround-2: #2B2222; --hover: rgba(231,130,130,.12);
+    --tint: #372C2B; --tint-line: #463C3B; --tint-hover: #3F3332;
   }
 }
 :root[data-theme="dark"][data-pub="su"],
 :root[data-theme="dark"] [data-pub="su"] {
-  --bar: #5A0C17; --accent: #E3B463; --accent-rgb: 227,180,99; --gold: #C08A2E;
-  --fill: #8E1826; --on-fill: #FFF7F0; --accent-soft: #6E1420;
-  --ink: #F5EFE6; --body: #E2D9CD; --muted: #A89B8D;
-  --surface: #14100E; --surface-2: #1E1815; --line: #362D27;
-  --panel: #F2E3B8; --panel-ink: #2A2320; --panel-accent: #7B1220; --panel-accent-ink: #F0E1BC;
-  --surround: #14100E; --surround-2: #1E1815; --hover: rgba(227,180,99,.12);
-  --tint: #231A16; --tint-line: #362D27; --tint-hover: #2A201B;
+  --bar: #6E1318; --accent: #E78282; --accent-rgb: 231,130,130; --gold: #C8922F;
+  --fill: #A5232A; --on-fill: #FFFFFF; --accent-soft: #372C2B;
+  --ink: #F7EFE6; --body: #F7EFE6; --muted: #CDBDB2;
+  --surface: #21191A; --surface-2: #2B2222; --line: #463C3B;
+  --panel: #F2E3B8; --panel-ink: #2A2320; --panel-accent: #6E1318; --panel-accent-ink: #F0E1BC;
+  --surround: #1A1415; --surround-2: #2B2222; --hover: rgba(231,130,130,.12);
+  --tint: #372C2B; --tint-line: #463C3B; --tint-hover: #3F3332;
 }
 
 /* ---- MAYURA • LIGHT ------------------------------------------------------- */
 [data-pub="my"] {
-  --display: 'Baloo Tamma 2', 'Noto Sans Kannada', system-ui, sans-serif;
-  --bar: #004E70;            --bar-ink: #E7F2F6;
-  --accent: #00699E;         --accent-rgb: 0,105,158;
+  --bar: #0F3D3B;            --bar-ink: #FFFFFF;
+  --accent: #176B69;         --accent-rgb: 23,107,105;
   --gold: #C08A2E;
-  --fill: #00699E;           --on-fill: #F3FAFC;
-  --accent-soft: #E1EFF4;
-  --ink: #12242B;            --body: #21343B;        --muted: #5C7078;
-  --surface: #F5F9FA;        --surface-2: #FFFFFF;   --line: #D3E3E8;
-  --panel: #D6E9F1;          --panel-ink: #12242B;   --panel-accent: #004E70; --panel-accent-ink: #E7F2F6;
-  --surround: #EEF2F6;       --surround-2: #FFFFFF;  --on-ink: #FFFFFF;
-  --hover: rgba(0,105,158,.10);
-  --bar-deep: #004E70;       --bar-ink-rgb: 225,245,254;
-  --tint: #E1F5FE;           --tint-line: #C3E7F8;   --tint-hover: #D3EEFB;
+  --fill: #176B69;           --on-fill: #FFFFFF;
+  --accent-soft: #EDEAE3;
+  --ink: #263032;            --body: #263032;        --muted: #5C6668;
+  --surface: #F5F3EE;        --surface-2: #FFFEFB;   --line: #D5D4D0;
+  --panel: #D7E8E4;          --panel-ink: #263032;   --panel-accent: #0F3D3B; --panel-accent-ink: #E7F2F0;
+  --surround: #ECE9E2;       --surround-2: #FFFEFB;  --on-ink: #FFFFFF;
+  --hover: rgba(23,107,105,.10);
+  --bar-deep: #06201E;       --bar-ink-rgb: 255,255,255;
+  --tint: #EDEAE3;           --tint-line: #D5D4D0;   --tint-hover: #E4E0D7;
 }
 /* ---- MAYURA • DARK (OS + forced) ----------------------------------------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-pub="my"],
   :root:not([data-theme="light"]) [data-pub="my"] {
-    --accent: #74C4E4; --accent-rgb: 116,196,228; --gold: #C08A2E;
-    --fill: #0E6FA0; --on-fill: #F3FAFC; --accent-soft: #123642;
-    --ink: #EAF2F5; --body: #D6E1E6; --muted: #9DB0B8;
-    --surface: #0F1519; --surface-2: #172026; --line: #263038;
-    --panel: #D6E9F1; --panel-ink: #12242B; --panel-accent: #004E70; --panel-accent-ink: #E7F2F6;
-    --surround: #0F1519; --surround-2: #172026; --hover: rgba(116,196,228,.14);
-    --tint: #142029; --tint-line: #263038; --tint-hover: #19262F;
+    --bar: #0F3D3B; --accent: #86C9BF; --accent-rgb: 134,201,191; --gold: #C08A2E;
+    --fill: #176B69; --on-fill: #FFFFFF; --accent-soft: #2E3636;
+    --ink: #F2F3EE; --body: #F2F3EE; --muted: #B3BCBA;
+    --surface: #171C1D; --surface-2: #232A2A; --line: #3A4040;
+    --panel: #D7E8E4; --panel-ink: #263032; --panel-accent: #0F3D3B; --panel-accent-ink: #E7F2F0;
+    --surround: #121617; --surround-2: #232A2A; --hover: rgba(134,201,191,.14);
+    --tint: #2E3636; --tint-line: #3A4040; --tint-hover: #353E3E;
   }
 }
 :root[data-theme="dark"][data-pub="my"],
 :root[data-theme="dark"] [data-pub="my"] {
-  --display: 'Baloo Tamma 2', 'Noto Sans Kannada', system-ui, sans-serif;
-  --accent: #74C4E4; --accent-rgb: 116,196,228; --gold: #C08A2E;
-  --fill: #0E6FA0; --on-fill: #F3FAFC; --accent-soft: #123642;
-  --ink: #EAF2F5; --body: #D6E1E6; --muted: #9DB0B8;
-  --surface: #0F1519; --surface-2: #172026; --line: #263038;
-  --panel: #D6E9F1; --panel-ink: #12242B; --panel-accent: #004E70; --panel-accent-ink: #E7F2F6;
-  --surround: #0F1519; --surround-2: #172026; --hover: rgba(116,196,228,.14);
-  --tint: #142029; --tint-line: #263038; --tint-hover: #19262F;
+  --bar: #0F3D3B; --accent: #86C9BF; --accent-rgb: 134,201,191; --gold: #C08A2E;
+  --fill: #176B69; --on-fill: #FFFFFF; --accent-soft: #2E3636;
+  --ink: #F2F3EE; --body: #F2F3EE; --muted: #B3BCBA;
+  --surface: #171C1D; --surface-2: #232A2A; --line: #3A4040;
+  --panel: #D7E8E4; --panel-ink: #263032; --panel-accent: #0F3D3B; --panel-accent-ink: #E7F2F0;
+  --surround: #121617; --surround-2: #232A2A; --hover: rgba(134,201,191,.14);
+  --tint: #2E3636; --tint-line: #3A4040; --tint-hover: #353E3E;
 }
 
 /* ===========================================================================
