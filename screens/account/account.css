@@ -1,211 +1,138 @@
 /* ============================================================================
-   account.css — D1 Account dashboard. FRESH port from the current production
-   web-edition source:
-     • pages/[pub]/account.astro      (<style is:global> — the 2-col dashboard)
-     • components/SavedShelf.tsx       (SavedShelf CSS — preview list + remove)
-     • components/ReadingNow.tsx       (rn-* — reuses account.astro classes)
-     • components/Devices.tsx          (dv-* compact summary + full list/evict)
-     • components/AccountPay.tsx       (mp-* / ck-* — the renew payment panel)
-   The island DOM is flattened to static markup; their CSS is ported VERBATIM so
-   the look matches 1:1. Audio/Translate reader features were REMOVED upstream and
-   are absent here. Shell chrome (masthead · footer · utility strip) comes from the
-   shared ../../chrome.css linked ahead of this file.
+   account.css — D1 Account. Ported from web-edition [pub]/account.astro and
+     • components/Devices.tsx   (dv-* compact summary + full list/evict)
+     • components/AccountPay.tsx (mp-* / ck-* — the renew payment panel)
+   Header + menu: shared reader-chrome.css / .js. Footer: chrome.css. Body follows
+   the Product Team reader's profile panel: grouped rows (icon circle · title ·
+   small description) restyled locally from .rmenu-row, list rows (.rrow), and the
+   shared .rpay plan cards for readers without an active subscription.
+   Reader states (mockbar → body[data-reader]): sub · expiring · lapsed · reg · guest.
+   Expired subscribers are treated exactly like non-subscribers (plan cards).
    ============================================================================ */
 
-.acct { max-width: 940px; margin: 0 auto; padding: 28px 20px 48px; }
-.acct-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4.4vw, 30px); color: var(--ink); margin: 0 0 20px; }
+.acct { max-width: 720px; margin: 0 auto; padding: 16px 12px 40px; }
+@media (min-width: 768px) { .acct { padding: 28px 20px 56px; } }
+.acct-h1 { font-family: var(--headline); font-weight: 600; font-size: clamp(22px, 5vw, 28px); line-height: 1.3; color: var(--ink); margin: 0 0 14px; }
+.acct-h2 { font-family: var(--headline); font-weight: 600; font-size: 16.5px; color: var(--ink); margin: 0 0 10px; }
+.acct a:focus-visible, .acct button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.acct-signed { display: flex; flex-direction: column; gap: 14px; }
+.acct-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
 
-/* ── done banner (?done=renew|addon) ───────────────────────────────────────── */
-.acct-done { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb, #1a7f47 12%, var(--surface-2)); border: 1px solid color-mix(in srgb, #1a7f47 40%, transparent); }
-.acct-done .ad-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1a7f47; color: #fff; flex: none; }
+/* ── Reader-state gating (mockbar → body[data-reader]) ─────────────────────── */
+.only-sub, .only-lapsed, .only-reg, .only-expiring { display: none; }
+body[data-reader="sub"]      .only-sub,
+body[data-reader="lapsed"]   .only-lapsed,
+body[data-reader="reg"]      .only-reg,
+body[data-reader="expiring"] .only-expiring { display: block; }
+body[data-reader="sub"] .acct-done.only-sub { display: flex; }
+body[data-reader="reg"] .rpay.only-reg, body[data-reader="lapsed"] .rpay.only-lapsed { display: flex; }
+body[data-reader="lapsed"] .rpay-chip.only-lapsed { display: inline-flex; }
+body[data-reader="guest"] .acct-signed { display: none; }
+body:not([data-reader="guest"]) .acct-guestwrap { display: none; }
+.pv { display: none; }
+[data-pub="su"] .pv-su, [data-pub="my"] .pv-my { display: inline; }
+
+/* ── Guest card ────────────────────────────────────────────────────────────── */
+.acct-guest { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.acct-guest p { font-family: var(--sans); font-size: 15px; line-height: var(--lh-prose); color: var(--body); margin: 0; }
+.acct-solid { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 15px; font-weight: 600; }
+.acct-solid:hover { filter: brightness(1.05); }
+.acct-more { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); }
+
+/* ── Success banner after renew ────────────────────────────────────────────── */
+.acct-done { align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--tint); border: 1px solid var(--line); }
+.acct-done .ad-ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); color: var(--on-fill); flex: none; }
 .acct-done .ad-body { display: flex; flex-direction: column; gap: 1px; font-family: var(--sans); }
-.acct-done .ad-body b { font-size: 14px; font-weight: 700; color: var(--ink); }
-.acct-done .ad-body span { font-size: 12.5px; color: var(--muted); }
+.acct-done .ad-body b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.acct-done .ad-body span { font-size: 13px; color: var(--muted); }
 
-/* ── Dashboard grid ─────────────────────────────────────────────────────────── */
-.dash { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: start; }
-@media (max-width: 820px) { .dash { grid-template-columns: 1fr; gap: 14px; } }
-.dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.dash-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-.dc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
-.dc-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
-.dc-all { background: none; border: 0; cursor: pointer; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); padding: 0; }
-.dc-all:hover { text-decoration: underline; }
+/* ── Subscription status card (active / expiring) ──────────────────────────── */
+.sub-card { padding: 16px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); font-family: var(--sans); }
+.sub-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sub-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sub-k { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); }
+.sub-t { margin: 0; font-family: var(--headline); font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.sub-via { font-size: 13px; color: var(--muted); }
+.sub-expchip { align-self: flex-start; padding: 3px 12px; border-radius: 999px; background: var(--tint); color: var(--accent); font-family: var(--display); font-size: 13px; font-weight: 600; }
+.sub-days { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.sub-days b { font-family: var(--headline); font-size: 28px; font-weight: 600; line-height: 1.1; color: var(--accent); }
+.sub-days span { font-size: 13px; color: var(--muted); }
+.sub-bar { height: 6px; margin: 14px 0 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.sub-bar i { display: block; height: 100%; border-radius: 999px; background: var(--fill); }
+.sub-until { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14.5px; color: var(--body); }
+.sub-renew { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.sub-renew-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 12px; padding: 0 16px; border-radius: 6px; background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); border: 0; box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); font-size: 15px; font-weight: 600; }
+.sub-renew-btn:hover { filter: brightness(1.04); }
+.sub-remind { margin: 10px 0 0; font-size: 13px; line-height: var(--lh-ui); color: var(--muted); }
 
-/* ── Subscription panel (themed) ────────────────────────────────────────────── */
-.sub-card { background: var(--panel); color: var(--panel-ink); border-radius: 14px; padding: 18px 20px; }
-.sub-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.sub-k { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--panel-ink) 55%, transparent); }
-.sub-t { font-family: var(--display); font-weight: 700; font-size: 21px; color: var(--panel-ink); margin: 4px 0 0; }
-.sub-via { display: inline-flex; align-items: center; gap: 7px; font-family: var(--sans); font-size: 12.5px; color: color-mix(in srgb, var(--panel-ink) 72%, transparent); margin-top: 6px; }
-.sub-via .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--panel-accent, var(--gold)); flex: none; }
-.sub-days { text-align: right; flex: none; }
-.sub-days b { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1; color: var(--panel-ink); }
-.sub-days span { display: block; font-family: var(--sans); font-size: 11.5px; color: color-mix(in srgb, var(--panel-ink) 55%, transparent); margin-top: 3px; }
-.sub-bar { height: 6px; border-radius: 4px; background: color-mix(in srgb, var(--panel-ink) 14%, transparent); overflow: hidden; margin: 14px 0 10px; }
-.sub-bar i { display: block; height: 100%; background: var(--panel-accent, var(--gold)); border-radius: 4px; }
-.sub-until { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.sub-until span { font-family: var(--sans); font-size: 12.5px; color: color-mix(in srgb, var(--panel-ink) 72%, transparent); }
-.sub-renew { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--panel-ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
-.sub-remind { font-family: var(--sans); font-size: 11.5px; line-height: 1.5; color: color-mix(in srgb, var(--panel-ink) 55%, transparent); margin: 12px 0 0; }
-/* Flat (no-sub) + lapsed variants reuse the panel but drop the bar. */
-.sub-card--flat, .sub-card--lapsed { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
-.sub-card--flat .sub-k, .sub-card--lapsed .sub-k { color: var(--muted); }
-.sub-card--flat .sub-t, .sub-card--lapsed .sub-t { color: var(--ink); }
-.sub-flatnote { font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--body); margin: 8px 0 14px; }
-.sub-expired { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fill); flex: none; }
-.sub-until-flat { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--body); margin: 10px 0 14px; }
-.sub-cta { display: inline-block; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
-
-/* ── Issues bought ──────────────────────────────────────────────────────────── */
-.ib-list { display: flex; flex-direction: column; }
-.ib-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-.ib-row:last-child { border-bottom: 0; }
-.ib-label { font-family: var(--sans); font-size: 13.5px; color: var(--body); }
-.ib-mast { font-family: var(--display); font-weight: 700; }
-.ib-amt { font-family: var(--sans); font-size: 13.5px; color: var(--muted); white-space: nowrap; }
-.ib-note { font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
-
-/* ── Sign-in & devices ──────────────────────────────────────────────────────── */
-.si-methods { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); margin: 0; }
-.si-devices { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-.dv-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: none; border: 0; cursor: pointer; padding: 4px 0; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: left; }
-.dv-view { color: var(--accent); font-weight: 700; font-size: 12.5px; white-space: nowrap; }
-.dv-view:hover { text-decoration: underline; }
-
-/* ── Receipts & privacy ─────────────────────────────────────────────────────── */
-.rc-links { display: flex; flex-direction: column; gap: 2px; }
-.rc-link { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--accent); padding: 7px 0; text-decoration: none; display: block; }
-.rc-link:hover { text-decoration: underline; }
-
-/* ── Reading now (ReadingNow island) ────────────────────────────────────────── */
-.rn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.rn-li { padding: 9px 0; border-bottom: 1px solid var(--line); }
-.rn-li:last-child { border-bottom: 0; }
-.rn-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; }
-.rn-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.rn-hl { font-family: var(--serif); font-weight: 600; font-size: 14.5px; line-height: 1.3; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rn-link:hover .rn-hl { color: var(--accent); }
-.rn-meta { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
-.rn-pct { flex: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); }
-.rn-pct.is-done { color: var(--muted); font-weight: 600; }
-
-/* ── Devices full list (expanded) ───────────────────────────────────────────── */
-.dv-note { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 2px 0; }
-.dv-err { color: #b3261e; }
-.dv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.dv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-.dv-row:last-child { border-bottom: 0; }
-.dv-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.dv-dev { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
-.dv-here { font-weight: 700; color: #1E5C4A; }
-.dv-sub { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
-.dv-out { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
-.dv-out:hover:not(:disabled) { border-color: var(--accent); }
-.dv-out:disabled { opacity: .5; cursor: default; }
-.dv-others { align-self: flex-start; min-height: 38px; margin-top: 8px; padding: 0 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: transparent; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
-.dv-others:hover:not(:disabled) { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
-.dv-others:disabled { opacity: .5; cursor: default; }
-
-/* ── Saved shelf (SavedShelf.tsx — preview list form) ───────────────────────── */
-.sv-empty { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
-.sv-empty-ico { display: inline-flex; vertical-align: -1px; color: var(--accent); }
-.sv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.sv-li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.sv-li:last-child { border-bottom: 0; }
-.sv-li-link { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-decoration: none; }
-.sv-thumb { display: block; border-radius: 8px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
-.sv-thumb-sm { flex: none; width: 54px; aspect-ratio: 3 / 4; border-radius: 6px; }
-.sv-thumb-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.sv-thumb-ph { display: grid; place-items: center; width: 100%; height: 100%; color: color-mix(in srgb, var(--muted) 55%, transparent); font-size: 18px; }
-.sv-li-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.sv-li-hl { font-family: var(--serif); font-weight: 600; font-size: 14.5px; line-height: 1.34; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.sv-li-link:hover .sv-li-hl { color: var(--accent); }
-.sv-card-meta { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
-.sv-x { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); cursor: pointer; }
-.sv-x:hover { border-color: var(--fill); color: var(--fill); }
-
-/* ── Renew payment (AccountPay island) ──────────────────────────────────────── */
-.mp-cta { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-radius: 8px; font-family: var(--sans); font-size: 15px; font-weight: 700; cursor: pointer; background: var(--fill); color: var(--on-fill); }
-.mp-solid { background: var(--fill); color: var(--on-fill); }
-.mp-soft { background: var(--o-fill, var(--accent-soft)); color: #fff; }
-.mp-cta:hover { filter: brightness(1.06); }
-.mp-cta:disabled { opacity: .45; cursor: not-allowed; filter: none; }
-.mp-review { display: flex; flex-direction: column; gap: 0; }
-.mp-cancel { margin-top: 10px; background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 4px; align-self: center; }
-.mp-failed { display: flex; flex-direction: column; gap: 4px; text-align: center; }
-.mp-failed-h { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink); margin: 0; }
-.mp-failed-sub { font-family: var(--sans); font-size: 12.5px; color: #b3261e; margin: 0; }
-.mp-failed-note { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 0 0 12px; }
-.ck-promo { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+/* ── Renew payment (AccountPay review step) ────────────────────────────────── */
+.mp-review { display: flex; flex-direction: column; }
+.ck-promo { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .ck-promo > svg { flex: none; color: var(--accent); }
-.ck-promo-in { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: transparent; font-family: var(--sans); font-size: 13.5px; color: var(--ink); }
-.ck-promo-apply { flex: none; min-height: 44px; padding: 0 6px; border: 0; background: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; white-space: nowrap; }
-.ck-promo-apply:disabled { opacity: .5; cursor: default; }
-.ck-promo-ok { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 8px 0 13px; background: #EAF3EE; border: 1px solid #CBE3D5; border-radius: 8px; }
-.ck-promo-ok > span { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: #1E5C4A; }
-.ck-promo-x { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: #1E5C4A; font-size: 13px; font-weight: 700; cursor: pointer; }
-.ck-promo-err { font-family: var(--sans); font-size: 12px; font-weight: 600; color: #b3261e; margin: 8px 2px 0; }
+.ck-promo-in { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: transparent; font-family: var(--sans); font-size: 15px; color: var(--ink); }
+.ck-promo:focus-within { border-color: var(--accent); }
+.ck-promo-apply { flex: none; min-height: 44px; padding: 0 6px; border: 0; background: none; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; white-space: nowrap; }
 .ck-breakdown { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
-.ck-bd-row { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--sans); font-size: 13px; color: var(--muted); }
-.ck-bd-disc { color: #1E5C4A; font-weight: 600; }
+.ck-bd-row { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--sans); font-size: 14.5px; color: var(--muted); }
 .ck-bd-rule { height: 1px; background: var(--line); margin: 4px 0; }
 .ck-bd-total { display: flex; align-items: baseline; justify-content: space-between; }
-.ck-bd-total span { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); }
-.ck-bd-total b { font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--accent); }
-.mp-review .mp-cta { margin-top: 16px; width: 100%; align-self: stretch; border-radius: 8px; padding: 0; }
-@keyframes ck-rot { to { transform: rotate(360deg); } }
-.ck-err { font-family: var(--sans); font-size: 12.5px; color: #b3261e; background: #fdecea; border: 1px solid #f5c6c2; border-radius: 8px; padding: 8px 12px; margin: 8px 0 0; }
+.ck-bd-total span { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink); }
+.ck-bd-total b { font-family: var(--headline); font-weight: 600; font-size: 24px; color: var(--accent); }
+.mp-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
+.mp-cta:hover { filter: brightness(1.06); }
+.mp-cancel { align-self: center; min-height: 44px; margin-top: 6px; padding: 0 12px; background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer; }
 
-/* ── Greyed id-foot ─────────────────────────────────────────────────────────── */
-.idfoot { margin: 24px 2px 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
-.idf-item { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-.idf-k { font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: color-mix(in srgb, var(--muted) 75%, transparent); }
-.idf-v { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); opacity: .7; word-break: break-all; }
-.idf-out { margin-left: auto; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
-.idf-out:hover { color: var(--accent); }
+/* ── Account menu — grouped rows (restyled locally from the reader's .rmenu-row) ── */
+.amenu { display: flex; flex-direction: column; padding: 4px 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+.amenu-row { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px; border-radius: 10px; color: var(--ink); font-family: var(--sans); text-decoration: none; }
+a.amenu-row:hover { background: var(--tint); }
+.amenu-row + .amenu-row { border-top: 1px solid var(--line); border-radius: 0; }
+.amenu-ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: var(--accent); }
+.amenu-txt { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.amenu-txt strong { font-size: 16px; font-weight: 600; }
+.amenu-txt small { font-size: 13px; color: var(--muted); }
+.amenu-go { flex: none; font-size: 22px; line-height: 1; color: var(--muted); }
 
-/* ── Guest card ─────────────────────────────────────────────────────────────── */
-.acct-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 14px; }
-.acct-guest { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 460px; }
-.acct-guest p { font-family: var(--sans); font-size: 14px; color: var(--body); margin: 0; line-height: 1.55; }
-.acct-solid { display: inline-block; min-height: 48px; line-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 15px; font-weight: 700; text-decoration: none; }
-.acct-solid-sso { display: inline-flex; align-items: center; gap: 9px; line-height: normal; }
-.acct-solid-sso svg { flex: none; }
-.acct-hr { align-self: stretch; height: 1px; background: var(--line); }
-.acct-free { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+/* ── List rows (reading · saved · bought) ──────────────────────────────────── */
+.acct .rlist-h { margin: 14px 0 0; }
+.alist { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.alist-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.alist-head .rlist-h { margin: 14px 0 0; }
+.dc-all { flex: none; min-height: 44px; margin-top: 8px; padding: 0 4px; background: none; border: 0; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.alist > .rrow + .rrow { border-top: 1px solid var(--line); }
+.sv-li { display: flex; align-items: center; }
+.sv-li + .sv-li { border-top: 1px solid var(--line); }
+.sv-li .rrow { flex: 1; min-width: 0; border-top: 0; }
+.sv-ph { display: grid; place-items: center; color: var(--muted); font-size: 22px; }
+.sv-x { display: none; flex: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.sv-x:hover { background: var(--tint); color: var(--accent); }
+.sv-li.sv-extra { display: none; }
+#saved.saved-open .sv-li.sv-extra { display: flex; }
+#saved.saved-open .sv-x { display: grid; }
+.ib-note { margin: 8px 12px 0; font-family: var(--sans); font-size: 13px; line-height: var(--lh-ui); color: var(--muted); }
 
-/* ============================================================================
-   MOCK-ONLY state plumbing (not production). body[data-reader] drives which
-   subscription shape + guest/signed layout shows; small toggles stand in for the
-   Devices "ನೋಡಿ" expand and the SavedShelf "ಎಲ್ಲಾ N →" expand.
-   ============================================================================ */
-.only-sub, .only-lapsed, .only-free, .only-expiring { display: none; }
-body[data-reader="sub"]      .only-sub      { display: block; }
-body[data-reader="lapsed"]   .only-lapsed   { display: block; }
-body[data-reader="free"]     .only-free     { display: block; }
-body[data-reader="expiring"] .only-expiring { display: block; }
-
-/* Expiring soon (T-7) — the themed panel kept, recoloured to an amber warning. */
-.sub-card--expiring { --panel-accent: #F0A93A; }
-.sub-card--expiring .sub-days b { color: #F4B65A; }
-.sub-bar--warn i { background: #F0A93A; }
-.sub-expchip { display: inline-flex; align-items: center; margin-top: 8px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, #F0A93A 22%, transparent); color: #F4B65A; font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; }
-.sub-renew-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; margin: 12px 0 2px; padding: 0 18px; border-radius: 999px; background: #F0A93A; color: #3A2400; font-family: var(--sans); font-size: 14px; font-weight: 800; text-decoration: none; }
-.sub-renew-btn:hover { filter: brightness(1.06); }
-/* the signed-in dashboard hides entirely for a guest; the guest card hides otherwise */
-body[data-reader="guest"] .acct-signed   { display: none; }
-body:not([data-reader="guest"]) .acct-guestwrap { display: none; }
-/* the done banner is a flex row — keep it flex when its only-sub rule reveals it */
-body[data-reader="sub"] .acct-done.only-sub { display: flex; }
-
-/* Devices: compact summary ↔ full actionable list */
+/* ── Access & devices (Devices.tsx) ────────────────────────────────────────── */
+.si-methods { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink); margin: 0; }
+.si-devices { margin-top: 8px; }
+.dv-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; background: none; border: 0; cursor: pointer; padding: 0; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink); text-align: left; }
+.dv-view { color: var(--accent); font-weight: 600; font-size: 14.5px; white-space: nowrap; }
 .si-devices .dv-expanded { display: none; }
 .si-devices.open .dv-compact { display: none; }
 .si-devices.open .dv-expanded { display: block; }
+.dv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.dv-row:last-child { border-bottom: 0; }
+.dv-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dv-dev { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink); }
+.dv-here { font-weight: 600; color: var(--accent); }
+.dv-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.dv-out { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.dv-out:hover { border-color: var(--accent); }
+.dv-others { align-self: flex-start; min-height: 44px; margin-top: 8px; padding: 0 16px; border: 1.5px solid var(--accent); border-radius: 10px; background: transparent; font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.dv-others:hover { background: var(--tint); }
 
-/* Saved: 3-item preview ↔ whole list (extra rows + per-item remove) */
-.sv-li.sv-extra { display: none; }
-#saved.saved-open .sv-li.sv-extra { display: flex; }
-.sv-x { display: none; }
-#saved.saved-open .sv-x { display: grid; }
+/* ── Greyed identifiers ────────────────────────────────────────────────────── */
+.idfoot { display: flex; flex-direction: column; gap: 4px; padding: 6px 12px 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.idf-item { display: flex; flex-wrap: wrap; gap: 8px; }
+.idf-k { font-weight: 600; }
+.idf-v { overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
