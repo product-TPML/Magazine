@@ -228,7 +228,20 @@
     mark();
   }
 
-  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); }
+  // Favicon follows the brand (as in the reader): Mayura icon on Mayura pages,
+  // Sudha otherwise (including the house brand). Follows the Mockbar brand switch.
+  function favicon() {
+    var link = document.getElementById('favicon');
+    if (!link) return;
+    function sync() {
+      var my = document.documentElement.getAttribute('data-pub') === 'my';
+      link.href = ROOT + 'shared/img/favicon-' + (my ? 'mayura' : 'sudha') + '.svg';
+    }
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pub'] });
+    sync();
+  }
+
+  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); favicon(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
