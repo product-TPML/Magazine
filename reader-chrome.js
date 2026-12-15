@@ -114,6 +114,43 @@
       syncTheme();
     });
 
+    // Edition picker → panel of edition covers (as in the reader). Editions
+    // already opened say where the reader left off. Mock data below.
+    var edBtn = head.querySelector('.rhead-edition');
+    if (edBtn) {
+      var IMG = ROOT + 'screens/home/img/';
+      var EDS = [
+        ['cover.jpg', 'ಡಿಸೆಂಬರ್ 17', 'ಈಗ ಓದುತ್ತಿರುವ ಸಂಚಿಕೆ', true],
+        ['back1.jpg', 'ಡಿಸೆಂಬರ್ 10', 'ಪುಟ 12ರಿಂದ ಮುಂದುವರಿಸಿ'],
+        ['back2.jpg', 'ಡಿಸೆಂಬರ್ 3', 'ತೆರೆಯಿರಿ'],
+        ['back3.jpg', 'ನವೆಂಬರ್ 26', 'ಪುಟ 40ರಿಂದ ಮುಂದುವರಿಸಿ'],
+        ['back4.jpg', 'ನವೆಂಬರ್ 19', 'ತೆರೆಯಿರಿ'],
+        ['back5.jpg', 'ನವೆಂಬರ್ 12', 'ತೆರೆಯಿರಿ']
+      ];
+      var eds = document.createElement('div');
+      eds.className = 'rmenu-host'; eds.id = 'reditions'; eds.hidden = true;
+      eds.innerHTML =
+        '<div class="rmenu-scrim" data-close></div>' +
+        '<div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="reditions-title">' +
+          '<div class="rmenu-head"><h2 id="reditions-title">ಸಂಚಿಕೆಗಳು</h2>' +
+            '<button class="ricon" type="button" data-close aria-label="ಮುಚ್ಚಿ">' + I.close + '</button></div>' +
+          '<div class="rmenu-body"><p class="red-note">ಓದಲು ಸಂಚಿಕೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</p><div class="red-grid">' +
+            EDS.map(function (e) {
+              return '<a class="red-card' + (e[3] ? ' is-current' : '') + '" href="' + ROOT + 'screens/flipbook-reader/"' + (e[3] ? ' aria-current="true"' : '') + '>' +
+                '<span class="red-cover"><img loading="lazy" src="' + IMG + e[0] + '" alt=""></span>' +
+                '<strong>' + e[1] + '</strong><small>' + e[2] + '</small></a>';
+            }).join('') +
+          '</div><a class="red-all" href="' + ROOT + 'screens/library/">ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು →</a></div>' +
+        '</div>';
+      body.insertBefore(eds, menu.nextSibling);
+      edBtn.setAttribute('aria-haspopup', 'dialog');
+      var edOpen = function (e) { e.preventDefault(); eds.hidden = false; edBtn.setAttribute('aria-expanded', 'true'); eds.querySelector('.red-card').focus(); };
+      var edClose = function () { if (eds.hidden) return; eds.hidden = true; edBtn.setAttribute('aria-expanded', 'false'); edBtn.focus(); };
+      edBtn.addEventListener('click', edOpen);
+      eds.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) edClose(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') edClose(); });
+    }
+
     var save = head.querySelector('.rhead-save');
     if (save) save.addEventListener('click', function () {
       var on = save.getAttribute('aria-pressed') !== 'true';
