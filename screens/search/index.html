@@ -32,6 +32,11 @@
       <button data-auth="sub" onclick="setAuth('sub')">Subscriber</button>
     </span>
     <span class="mockbar-group">
+      <span class="lbl">Brand</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">State</span>
       <button data-state="landing" onclick="setState('landing')">Landing</button>
       <button data-state="results" class="on" onclick="setState('results')">Results</button>
@@ -60,8 +65,8 @@
 
       <!-- ░ STATE: results (query "ಸಿನಿಮಾ") ░ -->
       <div class="sb" data-state="results">
-        <form class="sb-form" role="search" onsubmit="return false">
-          <input class="sb-input is-focus" type="search" value="ಸಿನಿಮಾ" placeholder="ಲೇಖನ, ಲೇಖಕ ಅಥವಾ ಸಂಚಿಕೆ…" aria-label="ಹುಡುಕಿ" autocomplete="off" />
+        <form class="sb-form" role="search" id="sb-form" onsubmit="return false">
+          <input class="sb-input is-focus" id="sb-q" type="search" value="ಸಿನಿಮಾ" placeholder="ಲೇಖನ, ಲೇಖಕ ಅಥವಾ ಸಂಚಿಕೆ…" aria-label="ಹುಡುಕಿ" autocomplete="off" />
           <button class="sb-go" type="submit">ಹುಡುಕಿ</button>
         </form>
 
@@ -89,7 +94,7 @@
         </div>
 
         <div id="sb-panel">
-          <p class="sb-count">60 ಫಲಿತಾಂಶ</p>
+          <p class="sb-count" id="sb-count" role="status">ಹುಡುಕಲಾಗುತ್ತಿದೆ…</p>
 
           <section class="sb-sec" aria-label="ಸಂಚಿಕೆಗಳು">
             <h2 class="rlist-h">ಸಂಚಿಕೆಗಳು</h2>
@@ -100,14 +105,10 @@
 
           <section class="sb-sec" aria-label="ಲೇಖನಗಳು">
             <h2 class="rlist-h">ಲೇಖನಗಳು</h2>
-            <div class="rlist">
-              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</small><strong>ಸಿನಿಮಾಗಾಗಿ ಜೆಸಿಬಿ ಚಾಲನೆ ಕಲಿತ ಸನ್ನಿಧಿ!</strong><small>ಡಿಸೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
-              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</small><strong>‘ಸಾಹಿತ್ಯವೇ ನನ್ನ ಸಿನಿಮಾಸಕ್ತಿಯ ಮೂಲ ಬೇರು’</strong><small>ಡಿಸೆಂಬರ್ 10, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
-              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small><strong>‘ಸಿನಿಮಾ ಕನಸಿಗೆ ಸಮಯದ ಪೆಟ್ಟು</strong><small>ಡಿಸೆಂಬರ್ 10, 2026 · ರಾಘವೇಂದ್ರ ಕೆ.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
-              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</small><strong>ಡಾನ್ಸ್‌ನಿಂದ ಸಿನಿಮಾತನಕ ಶ್ರೀಧರ ಪಯಣ</strong><small>ಡಿಸೆಂಬರ್ 3, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
-              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಮುಖ್ಯಪುಟ</small><strong>ಸದ್ದಿಲ್ಲದೆ ಹಿಟ್‌ ಆದ ಸಿನಿಮಾಗಳು</strong><small>ನವೆಂಬರ್ 12, 2026 · ಸಿದ್ದಯ್ಯ ಹಿರೇಮಠ</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
-              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><small class="sb-sec-k">ಗಾಂಧಿನಗರ ಗ್ಲೋಸ್ / ಬಾಲಿವುಡ್</small><strong>ನೋಲನ್ ಇಷ್ಟದ ಭಾರತದ ಸಿನಿಮಾ</strong><small>ಆಗಸ್ಟ್ 13, 2026 · ವಿಶಾಖ ಎನ್‌.</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
-              <a class="rrow" href="../article-paywall/"><span class="rrow-copy"><strong>ರಕ್ತದಲ್ಲೇ ಸಿನಿಮಾ ಇದೆ ಎನ್ನುವ ಭರತ್‌ ಕುಮಾರ್‌</strong><small>ಆಗಸ್ಟ್ 6, 2026 · ಕೆ.ಎಸ್‌.ವಿ</small></span><span class="rrow-meta" aria-hidden="true">›</span></a>
+            <div class="rlist" id="sb-arts">
+              <!-- Filled by mock.js from the real edition: title, byline, and the text around the search word.
+                   Readers who are not subscribers see text only from the free preview (first 100 words); a match
+                   further in shows a note instead, so paid text never appears in results. -->
             </div>
           </section>
           <div class="sb-more-wrap"><button class="btn btn--ghost sb-more" type="button">ಇನ್ನಷ್ಟು ಫಲಿತಾಂಶ</button></div>
@@ -202,12 +203,15 @@
     function setAuth(mode) {
       document.querySelectorAll('.mockbar [data-auth]').forEach((b) => b.classList.toggle('on', b.dataset.auth === mode));
       document.body.setAttribute('data-auth', mode);
+      if (window.runSearch) window.runSearch();
     }
     function setState(s) {
       document.querySelectorAll('.mockbar [data-state]').forEach((b) => b.classList.toggle('on', b.dataset.state === s));
       document.querySelectorAll('.sr .sb[data-state]').forEach((p) => { p.hidden = p.dataset.state !== s; });
     }
   </script>
+  <script src="../../shared/edition-data.js"></script>
+  <script src="mock.js"></script>
   <script src="../../reader-chrome.js"></script>
 </body>
 </html>

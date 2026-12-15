@@ -1,7 +1,7 @@
 /* ============================================================================
    search.css — Search (/{pub}/search), restyled in the Product Team reader's
    search panel: field at top, results as .rrow rows (title · byline · edition
-   date). Searches all content. Shared header from reader-chrome; footer from
+   date) with a snippet of the text around the search word. Searches all content. Shared header from reader-chrome; footer from
    chrome.css. Tokens only.
    ============================================================================ */
 .sr { max-width: 720px; margin: 0 auto; }
@@ -33,6 +33,10 @@
 .sb-chip-n { font-size: 12px; font-weight: 400; opacity: .8; font-variant-numeric: tabular-nums; }
 
 .sb-sec-k { color: var(--accent); font-weight: 600; }
+/* Snippet: the text around the search word, word marked; locked note when the word is only in the paid part. */
+.sb-snip { font-family: var(--serif); font-size: 14.5px; line-height: 1.6; color: var(--body); overflow-wrap: anywhere; }
+.sb-snip mark, .rrow-copy strong mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+.sb-snip--locked { font-family: var(--sans); font-size: 13px; color: var(--muted); }
 .sb-more-wrap { display: flex; justify-content: center; padding: 16px 0 2px; }
 .sb-more { min-height: 44px; font-size: var(--fs-base); }
 
