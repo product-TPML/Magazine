@@ -1,0 +1,182 @@
+/* ============================================================================
+   reader-chrome.css — shared pieces from the Product Team reader, used by every
+   screen. Load after base.css and before the screen's own CSS.
+     • .rhead       header (built by reader-chrome.js) + .rmenu side panel
+     • .rpay        paywall card, .rplan plan cards (one or two: body[data-plans])
+     • .rwall       registration wall card (guests)
+     • .rlow        low-resolution prompt (signed-in readers, magazine pages)
+     • .rrow        list row: title · byline · page (contents, search, saved…)
+     • .rbar        fixed bottom action bar (magazine view, article)
+     • reader-state helpers (.r-anon, .r-in, .r-convert …)
+   Values follow the reader's styles.css, expressed in tokens.
+   ============================================================================ */
+
+:root { --rhead-h: 52px; --rbar-h: 56px; }
+
+/* ── Brand-gated content (data-pub on <html>) ───────────────────────────── */
+.pub-su, .pub-my, .pub-sumy { display: none; }
+[data-pub="su"] .pub-su, [data-pub="my"] .pub-my, [data-pub="sumy"] .pub-sumy { display: revert; }
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.rhead {
+  position: sticky; top: 0; z-index: 40;
+  padding: 4px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+  background: var(--bar); color: var(--bar-ink);
+  border-bottom: 1px solid rgba(240,201,37,.28);
+}
+.rhead-row { display: flex; align-items: center; gap: 6px; max-width: 1344px; min-height: 44px; margin: 0 auto; }
+.rhead-logo { display: flex; align-items: center; flex: 0 1 auto; min-height: 44px; }
+.rhead-logo img { width: clamp(56px, 15vw, 80px); height: auto; max-height: 34px; object-fit: contain; }
+.rhead-logo .pub-sumy { font-family: var(--headline); font-size: 18px; font-weight: 600; color: var(--bar-ink); }
+.rhead-edition {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; padding: 0 10px;
+  border-radius: 10px; color: var(--bar-ink); font-family: var(--sans); font-size: 14.5px; text-decoration: none;
+}
+.rhead-edition span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rhead-edition:hover { background: rgba(255,255,255,.1); }
+.rhead-gap { flex: 1 1 auto; }
+.rhead-sub { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.rhead-sub span {
+  display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 4px;
+  background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
+  border: 1px solid var(--cta-gold-line); box-shadow: 0 2px 0 var(--cta-gold-shadow);
+  font-family: var(--sans); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: none; }
+.ricon {
+  display: inline-grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; padding: 0;
+  color: inherit; background: transparent; border: 0; border-radius: 10px; cursor: pointer;
+}
+.ricon:hover { background: rgba(255,255,255,.1); }
+.ri { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rhead-save[aria-pressed="true"] .ri { fill: currentColor; }
+.rhead a:focus-visible, .rhead button:focus-visible { outline: 2px solid var(--bar-ink); outline-offset: 2px; }
+@media (min-width: 768px) {
+  .rhead-logo img { width: 92px; }
+  .rhead-sub span { font-size: 14.5px; padding: 8px 14px; }
+}
+
+/* ── Menu panel (right-hand sheet) ──────────────────────────────────────── */
+.rmenu-host { position: fixed; inset: 0; z-index: 60; }
+.rmenu-host[hidden] { display: none; }
+.rmenu-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.62); }
+.rmenu {
+  position: absolute; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column;
+  width: min(100%, 480px); background: var(--surface); color: var(--ink);
+  border-left: 1px solid var(--line); box-shadow: -16px 0 48px rgba(0,0,0,.3);
+}
+.rmenu-head { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--line); }
+.rmenu-head h2 { margin: 0; font-family: var(--headline); font-size: 20px; font-weight: 600; }
+.rmenu-head .ricon:hover { background: var(--tint); }
+.rmenu-body { overflow-y: auto; padding: 8px 12px 24px; }
+.rmenu-row {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px;
+  border: 0; border-radius: 10px; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer;
+  font-family: var(--sans);
+}
+.rmenu-row:hover { background: var(--tint); }
+.rmenu-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rmenu-row strong { display: block; font-size: 16px; font-weight: 600; }
+.rmenu-row small { display: block; font-size: 13px; color: var(--muted); }
+.rmenu-ico { display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: var(--accent); }
+.rmenu-sep { height: 1px; margin: 8px; background: var(--line); }
+.rmenu-switch { position: relative; flex: 0 0 auto; width: 44px; height: 26px; margin-left: auto; border-radius: 999px; background: var(--line); transition: background .2s; }
+.rmenu-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.rmenu-theme[aria-checked="true"] .rmenu-switch { background: var(--fill); }
+.rmenu-theme[aria-checked="true"] .rmenu-switch::after { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { .rmenu-switch, .rmenu-switch::after { transition: none; } }
+
+/* ── Paywall card + plan cards ──────────────────────────────────────────── */
+.rpay {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 20px;
+  border-radius: 9px; color: #FFFFFF; overflow: hidden; text-align: left;
+  background: linear-gradient(132deg, var(--bar-deep) 37.64%, var(--bar) 91.6%);
+  box-shadow: 0 0 8px rgba(0,0,0,.25);
+}
+.rpay-chip {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.14); color: #FFFFFF; font-family: var(--display); font-size: 12px; font-weight: 600;
+}
+.rpay-title { margin: 0; color: var(--cta-gold-text); font-family: var(--sans); font-size: 19px; font-weight: 600; line-height: 1.45; }
+.rpay-lede { margin: 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: #FFFFFF; }
+.rpay-benefits { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 14.5px; line-height: 1.4; }
+.rpay-benefits li { display: flex; gap: 10px; align-items: flex-start; }
+.rpay-benefits li::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--cta-gold-text); }
+.rpay-plans { display: grid; gap: 10px; }
+body[data-plans="1"] .rplan--second { display: none; }
+.rplan { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md); background: rgba(255,255,255,.08); border: 1px solid rgba(255,211,77,.45); }
+.rplan-name { font-family: var(--display); font-size: 14.5px; font-weight: 600; }
+.rplan-price { font-family: var(--sans); font-size: 20px; font-weight: 600; }
+.rplan-price small { font-size: 13px; font-weight: 400; opacity: .85; }
+.rplan-note { font-family: var(--sans); font-size: 13px; opacity: .85; }
+.rpay-cta, .rplan-cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 6px; padding: 0 16px;
+  border: 0; border-radius: 6px; background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to));
+  color: var(--cta-gold-ink); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+  box-shadow: inset 0 -2px 0 var(--cta-gold-shadow);
+}
+.rpay-cta:hover, .rplan-cta:hover { filter: brightness(1.04); }
+.rpay-all { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #FFFFFF; font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rpay-login { margin: 0; text-align: center; font-family: var(--sans); font-size: 14.5px; color: #FFFFFF; }
+.rpay-login a { display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rpay a:focus-visible, .rpay button:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
+@media (min-width: 768px) {
+  .rpay { padding: 24px 28px 28px; }
+  .rpay-plans { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .rpay-cta { align-self: center; min-width: 320px; }
+}
+/* Registration wall + low-res prompt reuse the paywall card; only copy differs. */
+.rwall, .rlow { /* marker classes on a .rpay */ }
+
+/* ── List row: title · byline · page ────────────────────────────────────── */
+.rrow {
+  display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px;
+  border-radius: 10px; color: var(--ink); text-decoration: none; font-family: var(--sans);
+}
+.rrow + .rrow { border-top: 1px solid var(--line); border-radius: 0; }
+.rrow:hover { background: var(--tint); }
+.rrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rrow-copy { display: grid; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.rrow-copy strong { font-family: var(--headline); font-size: 16px; font-weight: 600; line-height: 1.35; }
+.rrow-copy small { font-size: 13px; color: var(--muted); }
+.rrow-meta { flex: 0 0 auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.rrow-thumb { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 6px; object-fit: contain; background: var(--surround); }
+.rlist-h { margin: 20px 0 6px; font-family: var(--headline); font-size: 16.5px; font-weight: 600; color: var(--ink); }
+
+/* ── Edition card (cover + date) ────────────────────────────────────────── */
+.rcard { display: grid; gap: 6px; padding: 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-family: var(--sans); }
+.rcard:hover { background: var(--surface-2); }
+.rcard img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--surround); border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.16); }
+.rcard strong { font-size: 14.5px; font-weight: 600; }
+.rcard small { font-size: 13px; color: var(--muted); }
+
+/* ── Bottom action bar ──────────────────────────────────────────────────── */
+.rbar {
+  position: fixed; right: 0; bottom: 0; left: 0; z-index: 30;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; min-height: var(--rbar-h);
+  padding: 2px max(8px, env(safe-area-inset-right)) max(2px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--surface) 96%, transparent); border-top: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+.rbar-btn {
+  display: grid; place-items: center; gap: 2px; min-width: 44px; min-height: 44px; padding: 2px 4px;
+  border: 0; border-radius: 9px; background: transparent; color: var(--ink); font-family: var(--sans); font-size: 12px; text-decoration: none; cursor: pointer;
+}
+.rbar-btn:hover { background: var(--tint); }
+.rbar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rbar-btn .ri { width: 21px; height: 21px; }
+.rbar-glyph { font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 21px; }
+body.has-rbar { padding-bottom: calc(var(--rbar-h) + env(safe-area-inset-bottom)); }
+
+/* ── Reader-state helpers (mock-only) ───────────────────────────────────────
+   body[data-reader] = guest | reg | sub | lapsed. lapsed = expired subscriber,
+   treated as a non-subscriber. r-in = any signed-in reader; r-convert = not an
+   active subscriber; r-meter = registered or expired (signed-in, on the meter). */
+body:not([data-reader="guest"])  .r-anon   { display: none !important; }
+body:not([data-reader="reg"])    .r-reg    { display: none !important; }
+body:not([data-reader="sub"])    .r-sub    { display: none !important; }
+body:not([data-reader="lapsed"]) .r-lapsed { display: none !important; }
+body[data-reader="guest"]  .r-in      { display: none !important; }
+body[data-reader="sub"]    .r-convert { display: none !important; }
+body[data-reader="guest"]  .r-meter   { display: none !important; }
+body[data-reader="sub"]    .r-meter   { display: none !important; }

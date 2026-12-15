@@ -1,0 +1,126 @@
+/* ============================================================================
+   reader-chrome.js — the Product Team reader's header + menu, injected on every
+   screen (replaces the util strip, masthead, section nav and mobile-chrome.js).
+   Mock-only plumbing, like mock.js: production renders this header itself.
+
+   Configure per screen with attributes on <body>:
+     data-header="page"   (default) logo · edition picker · Subscribe · account · menu
+     data-header="story"  back to page · logo · save · Subscribe · account · menu
+     data-edition="…"     edition picker label (default ಡಿಸೆಂಬರ್ 17)
+     data-back-page="N"   story header: "back to page N" (default 18)
+   Brand comes from data-pub on <html> (su | my | sumy). Subscribe hides for an
+   active subscriber via reader-chrome.css (body[data-reader="sub"] or
+   body[data-auth="sub"]).
+   ============================================================================ */
+(function () {
+  'use strict';
+
+  var BRAND = { su: 'ಸುಧಾ', my: 'ಮಯೂರ', sumy: 'ವಾರ್ತಾಸೇತು' };
+  var ROOT = (function () {
+    var s = document.currentScript && document.currentScript.getAttribute('src');
+    return s ? s.replace(/reader-chrome\.js.*$/, '') : '../../';
+  })();
+
+  var I = {
+    down:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>',
+    back:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7M8 12h12"/></svg>',
+    save:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1Z"/></svg>',
+    user:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>',
+    menu:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>',
+    close: '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+    home:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg>',
+    find:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+    faq:   '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8h.01"/></svg>',
+    moon:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.6 6.6 0 0 0 10 10Z"/></svg>'
+  };
+
+  function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
+
+  function isDark() {
+    var forced = document.documentElement.getAttribute('data-theme');
+    return forced ? forced === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function build() {
+    if (document.querySelector('.rhead')) return;
+    var pub = document.documentElement.getAttribute('data-pub') || 'su';
+    var brand = BRAND[pub] || BRAND.su;
+    var body = document.body;
+    var story = body.getAttribute('data-header') === 'story';
+    var edition = body.getAttribute('data-edition') || 'ಡಿಸೆಂಬರ್ 17';
+    var backPage = body.getAttribute('data-back-page') || '18';
+
+    var logo =
+      '<a class="rhead-logo" href="' + ROOT + 'screens/home/" aria-label="' + brand + ' ಮುಖಪುಟ">' +
+        '<img class="pub-su" src="' + ROOT + 'shared/img/masthead-su-dark.png" alt="ಸುಧಾ" />' +
+        '<img class="pub-my" src="' + ROOT + 'shared/img/masthead-my-dark.png" alt="ಮಯೂರ" />' +
+        '<span class="pub-sumy">ವಾರ್ತಾಸೇತು</span>' +
+      '</a>';
+    var subscribe = '<a class="rhead-sub" href="' + ROOT + 'screens/subscribe-sumy/"><span>ಚಂದಾದಾರರಾಗಿ</span></a>';
+    var account = '<a class="ricon" href="' + ROOT + 'screens/account/" aria-label="ಸೈನ್ ಇನ್ / ನನ್ನ ಪ್ರೊಫೈಲ್">' + I.user + '</a>';
+    var menuBtn = '<button class="ricon rhead-menu" type="button" aria-label="ಮೆನು ತೆರೆಯಿರಿ" aria-expanded="false" aria-controls="rmenu">' + I.menu + '</button>';
+
+    var row = story
+      ? '<a class="ricon" href="' + ROOT + 'screens/flipbook-reader/" aria-label="ಪುಟ ' + backPage + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ" title="ಪುಟ ' + backPage + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ">' + I.back + '</a>' +
+        logo + '<span class="rhead-gap"></span>' +
+        '<button class="ricon rhead-save" type="button" aria-pressed="false" aria-label="ಲೇಖನ ಉಳಿಸಿ">' + I.save + '</button>' +
+        subscribe + account + menuBtn
+      : logo +
+        '<a class="rhead-edition" href="' + ROOT + 'screens/library/" aria-label="ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ"><span>' + edition + '</span>' + I.down + '</a>' +
+        '<span class="rhead-gap"></span>' + subscribe + account + menuBtn;
+
+    var head = el('<header class="rhead' + (story ? ' rhead--story' : '') + '"><div class="rhead-row">' + row + '</div></header>');
+
+    var row2 = function (href, icon, strong, small) {
+      return '<a class="rmenu-row" href="' + href + '"><span class="rmenu-ico">' + icon + '</span><span><strong>' + strong + '</strong><small>' + small + '</small></span></a>';
+    };
+    var menu = el(
+      '<div class="rmenu-host" id="rmenu" hidden>' +
+        '<div class="rmenu-scrim" data-close></div>' +
+        '<div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="rmenu-title">' +
+          '<div class="rmenu-head"><h2 id="rmenu-title">ಮೆನು</h2>' +
+            '<button class="ricon" type="button" data-close aria-label="ಮೆನು ಮುಚ್ಚಿ">' + I.close + '</button></div>' +
+          '<div class="rmenu-body">' +
+            row2('https://www.prajavani.net/', I.home, 'ಪ್ರಜಾವಾಣಿ ಮುಖ್ಯಪುಟಕ್ಕೆ', 'ಪ್ರಜಾವಾಣಿ ಮುಖ್ಯಪುಟ') +
+            row2(ROOT + 'screens/search/', I.find, 'ಹುಡುಕಿ', 'ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಹುಡುಕಿ') +
+            '<div class="rmenu-sep"></div>' +
+            row2(ROOT + 'screens/signin/', I.user, 'ಸೈನ್ ಇನ್', 'ನನ್ನ ಪ್ರೊಫೈಲ್') +
+            row2(ROOT + 'screens/account/', I.save, 'ಉಳಿಸಿದ ಲೇಖನಗಳು', 'ನೀವು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಲೇಖನಗಳು') +
+            row2(ROOT + 'screens/about/', I.faq, 'ಪ್ರಶ್ನೋತ್ತರಗಳು', 'ಬೆಂಬಲ ಮತ್ತು ಸಂಪರ್ಕ ಮಾಹಿತಿ') +
+            '<button class="rmenu-row rmenu-theme" type="button" role="switch" aria-checked="false">' +
+              '<span class="rmenu-ico">' + I.moon + '</span><span><strong>ಡಾರ್ಕ್ ಮೋಡ್</strong><small>ಗಾಢ ಬಣ್ಣಗಳನ್ನು ಬಳಸಿ</small></span>' +
+              '<span class="rmenu-switch" aria-hidden="true"></span></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+
+    body.insertBefore(menu, body.firstChild);
+    body.insertBefore(head, body.firstChild);
+
+    var openBtn = head.querySelector('.rhead-menu');
+    var theme = menu.querySelector('.rmenu-theme');
+    function syncTheme() { theme.setAttribute('aria-checked', String(isDark())); }
+    function open() { syncTheme(); menu.hidden = false; openBtn.setAttribute('aria-expanded', 'true'); menu.querySelector('.rmenu-row').focus(); }
+    function close() { if (menu.hidden) return; menu.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus(); }
+    openBtn.addEventListener('click', open);
+    menu.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    theme.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.querySelectorAll('.mockbar [data-theme]').forEach(function (b) { b.classList.toggle('on', b.dataset.theme === next); });
+      syncTheme();
+    });
+
+    var save = head.querySelector('.rhead-save');
+    if (save) save.addEventListener('click', function () {
+      var on = save.getAttribute('aria-pressed') !== 'true';
+      save.setAttribute('aria-pressed', String(on));
+      save.setAttribute('aria-label', on ? 'ಉಳಿಸಿದ ಲೇಖನ ತೆಗೆದುಹಾಕಿ' : 'ಲೇಖನ ಉಳಿಸಿ');
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();

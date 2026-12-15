@@ -1,63 +1,14 @@
 /* ============================================================================
    home.css — R1 Home (Sudha). Ported from production:
-     • chrome (util strip · masthead bar · secnav · footer) — web-edition
-       src/layouts/Shell.astro  <style is:global>
+     • header + menu — shared reader-chrome.css / reader-chrome.js
+     • footer — web-edition src/layouts/Shell.astro  <style is:global>
      • home body (current edition · older editions · short paywall) — the
        Product Team reader (Sudha_Mayura js/home.js, styles.css .home-*)
    Values are byte-faithful to source so edits port straight back. Tokens come
    from tokens.css (data-pub="su"); base.css carries the reset + Kannada rules.
-   The only additions are the mock state classes (.only-guest / .only-sub) the
-   static harness uses in place of the server's isSub branch.
+   Reader-state helpers (.r-anon, .r-in, .r-convert …) live in reader-chrome.css;
+   the static harness uses them in place of the server session.
    ============================================================================ */
-
-/* ── Utility strip (e-magazine · library · login) ───────────────────────── */
-.util { background: #2B1014; color: #EBD9AE; font-family: var(--sans); }
-:root[data-pub="my"] .util { background: #0A2C3C; color: #CFE6EF; }
-.util-in { max-width: var(--wrap); margin: 0 auto; padding: 7px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; }
-.util-brand { opacity: .8; letter-spacing: .04em; }
-.util-links { display: flex; gap: 20px; align-items: center; }
-.util-links a { color: inherit; font-weight: 600; opacity: .9; }
-.util-links a:hover { color: var(--gold); opacity: 1; }
-
-/* ── Masthead: brand row + global section nav ───────────────────────────── */
-.bar { background: var(--surface-2); color: var(--ink); }
-.bar-top {
-  max-width: var(--wrap); margin: 0 auto; padding: 14px 22px;
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  border-bottom: 1px solid var(--line);
-}
-.brand { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-.brand-logo { height: 40px; width: auto; display: block; }
-/* Theme swap: coloured lockup on the light bar, cream lockup on the dark bar. */
-.brand-logo-dark { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .brand-logo-light { display: none; }
-  :root:not([data-theme="light"]) .brand-logo-dark { display: block; }
-}
-:root[data-theme="dark"] .brand-logo-light { display: none; }
-:root[data-theme="dark"] .brand-logo-dark { display: block; }
-:root[data-theme="light"] .brand-logo-light { display: block; }
-:root[data-theme="light"] .brand-logo-dark { display: none; }
-.brand-tag { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
-.subscribe {
-  display: inline-flex; align-items: center; height: 36px; padding: 0 16px;
-  border-radius: 999px; background: var(--fill); color: var(--on-fill);
-  font-size: 14px; font-weight: 700; white-space: nowrap; letter-spacing: .01em;
-}
-.subscribe:hover { filter: brightness(1.06); }
-.secnav {
-  max-width: var(--wrap); margin: 0 auto; padding: 0 22px;
-  display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none;
-  background: var(--surface-2); border-bottom: 3px solid var(--gold);
-}
-.secnav::-webkit-scrollbar { display: none; }
-.secnav-link {
-  font-size: 14.5px; font-weight: 600; color: var(--ink); opacity: .82; padding: 12px 0;
-  white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -3px;
-  transition: opacity .15s, color .15s, border-color .15s;
-}
-.secnav-link:hover { opacity: 1; color: var(--accent); }
-.secnav-link.active { opacity: 1; color: var(--accent); border-bottom-color: var(--accent); }
 
 /* ── Layout ─────────────────────────────────────────────────────────────── */
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 34px 22px 60px; }
@@ -163,36 +114,7 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
 .hed-tag { position: absolute; top: 5px; left: 5px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 11.5px; font-weight: 600; }
 .hed-date { font-family: var(--sans); font-size: 13px; }
 
-/* ── Paywall (short) ─────────────────────────────────────────────────────── */
-.hpay {
-  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 20px;
-  border-radius: 9px; color: #FFFFFF; overflow: hidden;
-  background: linear-gradient(132deg, var(--bar-deep) 37.64%, var(--bar) 91.6%);
-  box-shadow: 0 0 8px rgba(0,0,0,.25);
-}
-.hpay-title { margin: 0; color: var(--cta-gold-text); font-family: var(--sans); font-size: 19px; font-weight: 600; line-height: 1.45; }
-.hpay-lede { margin: 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.45; }
-.hpay-plans { display: grid; gap: 10px; }
-body[data-plans="1"] .hplan--second { display: none; }
-.hplan {
-  display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md);
-  background: rgba(255,255,255,.08); border: 1px solid rgba(255,211,77,.45);
-}
-.hplan-name { font-family: var(--display); font-size: 14.5px; font-weight: 600; }
-.hplan-price { font-family: var(--sans); font-size: 20px; font-weight: 600; }
-.hplan-price small { font-size: 13px; font-weight: 400; opacity: .85; }
-.hplan-note { font-family: var(--sans); font-size: 13px; opacity: .85; }
-.hplan-cta {
-  display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px;
-  border-radius: 6px; background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to));
-  color: var(--cta-gold-ink); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none;
-  box-shadow: inset 0 -2px 0 var(--cta-gold-shadow);
-}
-.hplan-cta:hover { filter: brightness(1.04); }
-.hpay-all { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #FFFFFF; font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.hpay-login { margin: 0; text-align: center; font-family: var(--sans); font-size: 14.5px; }
-.hpay-login a { display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.hpay a:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
+/* ── Paywall: shared .rpay card (reader-chrome.css), short version — no benefits list. */
 
 /* ── Tablet ──────────────────────────────────────────────────────────────── */
 @media (min-width: 768px) {
@@ -203,22 +125,20 @@ body[data-plans="1"] .hplan--second { display: none; }
   .hhero-title span { font-size: 17.5px; }
   .hhero-read { justify-self: start; min-width: 224px; }
   .hcarousel { grid-auto-columns: 152px; gap: 16px; }
-  .hpay { padding: 24px 28px 28px; }
-  .hpay-plans { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 }
 
 /* ── Desktop: sticky edition panel + side column ─────────────────────────── */
 @media (min-width: 1024px) {
   .home { grid-template-columns: 1fr minmax(288px, 368px); grid-template-areas: "hero shelf" "hero pay"; align-items: start; gap: 32px; padding: 32px 24px 48px; }
   .hhero {
-    grid-area: hero; position: sticky; top: 24px;
+    grid-area: hero; position: sticky; top: calc(var(--rhead-h) + 24px);
     grid-template-columns: minmax(0, 42%) 1fr; align-items: stretch; gap: 40px; padding: 40px;
-    height: calc(100vh - 48px); min-height: 416px; max-height: 768px;
+    height: calc(100vh - var(--rhead-h) - 48px); min-height: 416px; max-height: 768px;
   }
   /* Cover art is never cropped: it scales to fit the panel at its natural ratio. */
   .hhero-cover { display: flex; align-items: center; justify-content: center; min-height: 0; }
   .hhero-art { display: inline-block; }
-  .hhero-cover img { width: auto; max-width: 100%; height: auto; max-height: min(688px, calc(100vh - 128px)); border-radius: 12px; }
+  .hhero-cover img { width: auto; max-width: 100%; height: auto; max-height: min(688px, calc(100vh - var(--rhead-h) - 128px)); border-radius: 12px; }
   .hhero-copy { gap: 14px; align-content: center; }
   .hhero-eyebrow { font-size: 16px; }
   .hhero-title { font-size: 44px; }
@@ -230,20 +150,5 @@ body[data-plans="1"] .hplan--second { display: none; }
   .hed:hover { background: var(--surface-2); }
   .hed-date { font-size: 14.5px; font-weight: 600; }
   .hpay { grid-area: pay; }
-  .hpay-plans { grid-template-columns: 1fr; }
+  .hpay .rpay-plans { grid-template-columns: 1fr; }
 }
-
-/* ── MOCK-ONLY reader-state switch (stands in for the server's session state) ──
-   guest = anonymous · reg = signed-in, on the meter · sub = active subscriber ·
-   lapsed = expired subscriber, treated as a non-subscriber. Single-state helpers
-   r-anon/r-reg/r-sub/r-lapsed; composites r-in (any signed-in) and r-convert
-   (not an active subscriber = guest + reg + lapsed). Legacy .only-guest = not an
-   active subscriber, .only-sub = active subscriber (used by the chrome). */
-body:not([data-reader="guest"])  .r-anon   { display: none !important; }
-body:not([data-reader="reg"])    .r-reg    { display: none !important; }
-body:not([data-reader="sub"])    .r-sub    { display: none !important; }
-body:not([data-reader="lapsed"]) .r-lapsed { display: none !important; }
-body[data-reader="guest"]  .r-in      { display: none !important; }
-body[data-reader="sub"]    .r-convert { display: none !important; }
-body[data-reader="sub"]       .only-guest { display: none !important; }
-body:not([data-reader="sub"]) .only-sub   { display: none !important; }

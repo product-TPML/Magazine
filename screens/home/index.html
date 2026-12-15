@@ -13,9 +13,9 @@
   <!-- TOKENS → BASE → SCREEN → MOCK -->
   <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
   <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet" href="../../mock.css" />
-  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
 <body data-reader="guest" data-newed="on" data-plans="1" data-nav="home">
 
@@ -53,40 +53,6 @@
     <a href="../../README.md">README →</a>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- UTILITY STRIP — e-magazine · library · login                          -->
-  <!-- ===================================================================== -->
-  <div class="util">
-    <div class="util-in">
-      <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
-      <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
-        <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
-        <a href="#">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
-        <a class="only-guest" href="#">ಪ್ರವೇಶ</a>
-        <a class="only-sub" href="#">ನನ್ನ ಖಾತೆ</a>
-      </nav>
-    </div>
-  </div>
-
-  <!-- MASTHEAD — brand row + section nav -->
-  <header class="bar">
-    <div class="bar-top">
-      <a class="brand" href="#" aria-label="ಸುಧಾ">
-        <img class="brand-logo brand-logo-light" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
-        <img class="brand-logo brand-logo-dark" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
-      </a>
-      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-    </div>
-    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
-      <a class="secnav-link active" href="#">ಮುಖಪುಟ</a>
-      <a class="secnav-link" href="#">ಈ ಸಂಚಿಕೆ</a>
-      <a class="secnav-link" href="#">ಗ್ರಂಥಾಲಯ</a>
-      <a class="secnav-link" href="../authors/">ಲೇಖಕರು</a>
-    </nav>
-  </header>
 
   <main class="wrap home">
 
@@ -138,25 +104,25 @@
          an active subscriber (guest, registered, expired). One plan or two plans
          (body[data-plans]); plan names and prices are placeholders until business
          decides. ── -->
-    <section class="hpay r-convert" aria-labelledby="hpay-h">
-      <h2 class="hpay-title" id="hpay-h">ಸುಧಾ ಚಂದಾದಾರರಿಗೆ ಪ್ರತಿ ವಾರ ಕಥೆ, ಧಾರಾವಾಹಿ, ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು ಈಗ ಪ್ರೀಮಿಯಂನಲ್ಲಿ!</h2>
-      <p class="hpay-lede">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</p>
-      <div class="hpay-plans">
-        <div class="hplan">
-          <span class="hplan-name">ಯೋಜನೆ 1</span>
-          <span class="hplan-price">₹— <small>/ ವರ್ಷ</small></span>
-          <span class="hplan-note">ಯೋಜನೆಯ ವಿವರ</span>
-          <a class="hplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
+    <section class="rpay hpay r-convert" aria-labelledby="hpay-h">
+      <h2 class="rpay-title" id="hpay-h">ಸುಧಾ ಚಂದಾದಾರರಿಗೆ ಪ್ರತಿ ವಾರ ಕಥೆ, ಧಾರಾವಾಹಿ, ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು ಈಗ ಪ್ರೀಮಿಯಂನಲ್ಲಿ!</h2>
+      <p class="rpay-lede">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</p>
+      <div class="rpay-plans">
+        <div class="rplan">
+          <span class="rplan-name">ಯೋಜನೆ 1</span>
+          <span class="rplan-price">₹— <small>/ ವರ್ಷ</small></span>
+          <span class="rplan-note">ಯೋಜನೆಯ ವಿವರ</span>
+          <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
         </div>
-        <div class="hplan hplan--second">
-          <span class="hplan-name">ಯೋಜನೆ 2</span>
-          <span class="hplan-price">₹— <small>/ ತಿಂಗಳು</small></span>
-          <span class="hplan-note">ಯೋಜನೆಯ ವಿವರ</span>
-          <a class="hplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
+        <div class="rplan rplan--second">
+          <span class="rplan-name">ಯೋಜನೆ 2</span>
+          <span class="rplan-price">₹— <small>/ ತಿಂಗಳು</small></span>
+          <span class="rplan-note">ಯೋಜನೆಯ ವಿವರ</span>
+          <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
         </div>
       </div>
-      <a class="hpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
-      <p class="hpay-login r-anon">ಈಗಾಗಲೇ ಸದಸ್ಯರೇ? <a href="../signin/">ಲಾಗಿನ್ ಮಾಡಿ</a></p>
+      <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
+      <p class="rpay-login r-anon">ಈಗಾಗಲೇ ಸದಸ್ಯರೇ? <a href="../signin/">ಲಾಗಿನ್ ಮಾಡಿ</a></p>
     </section>
 
   </main>
@@ -200,6 +166,6 @@
   </footer>
 
   <script src="mock.js"></script>
-  <script src="../../mobile-chrome.js" defer></script>
+  <script src="../../reader-chrome.js"></script>
 </body>
 </html>
