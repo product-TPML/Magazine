@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="sub" data-auth="sub" data-plans="1">
+<body data-reader="sub" data-auth="sub" data-plans="2">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -30,8 +30,8 @@
     </span>
     <span class="mockbar-group">
       <span class="lbl">Plans:</span>
-      <button data-plans="1" class="on" onclick="setPlans('1')">1</button>
-      <button data-plans="2" onclick="setPlans('2')">2</button>
+      <button data-plans="1" onclick="setPlans('1')">1</button>
+      <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Title:</span>
