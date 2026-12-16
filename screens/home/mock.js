@@ -57,6 +57,26 @@ function syncHero() {
   link.href = '../flipbook-reader/?ed=' + key;
   link.setAttribute('aria-label', label + ' ಸಂಚಿಕೆ ಓದಿ');
   document.querySelector('.hhero-read').href = '../flipbook-reader/?ed=' + key;
+  // Reader wording per brand (js/home.js, js/article.js paywallCopy).
+  document.getElementById('hhero-eyebrow').textContent = my ? 'ಈ ತಿಂಗಳ ಸಂಚಿಕೆ' : 'ಈ ವಾರದ ಸಂಚಿಕೆ';
+  document.getElementById('hpay-h').textContent = my
+    ? 'ಮಯೂರ ಚಂದಾದಾರರಿಗೆ ಪ್ರತಿ ತಿಂಗಳು ಕಥೆ, ಕವನ, ಪ್ರಬಂಧಗಳ ಪೂರ್ಣ ಸಂಚಿಕೆ ಈಗ ಪ್ರೀಮಿಯಂನಲ್ಲಿ!'
+    : 'ಸುಧಾ ಚಂದಾದಾರರಿಗೆ ಪ್ರತಿ ವಾರ ಕಥೆ, ಧಾರಾವಾಹಿ, ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು ಈಗ ಪ್ರೀಮಿಯಂನಲ್ಲಿ!';
+  document.getElementById('hpay-lede').textContent = my
+    ? 'ಒಂದು ಚಂದಾದಾರಿಕೆ → ಮಯೂರ ಮಾಸಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.'
+    : 'ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.';
+  syncShelf(key);
+}
+// "ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು": this brand's other editions from the shared catalogue, in catalogue order.
+// No other editions → the whole shelf is hidden. "ಪು. N" for any edition with progress (reader js/home.js).
+function syncShelf(current) {
+  const V = window.VSEdition;
+  const older = V.catalog(document.documentElement.getAttribute('data-pub') || 'su').filter((c) => c.key !== current);
+  document.getElementById('hshelf').hidden = !older.length;
+  document.getElementById('hshelf-list').innerHTML = older.map((c) =>
+    '<a class="hed" href="../flipbook-reader/?ed=' + c.open + (c.progress ? '&p=' + c.progress : '') + '" aria-label="' + c.label + '">' +
+      '<span class="hed-cover"><img loading="lazy" src="' + c.cover + '" alt="">' + (c.progress ? '<span class="hed-tag">ಪು. ' + c.progress + '</span>' : '') + '</span>' +
+      '<span class="hed-date">' + c.short + '</span></a>').join('');
 }
 (function () {
   const ed0 = new URLSearchParams(location.search).get('ed');

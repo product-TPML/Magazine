@@ -74,7 +74,7 @@
         </span>
       </a>
       <div class="hhero-copy">
-        <p class="hhero-eyebrow">ಈ ವಾರದ ಸಂಚಿಕೆ</p>
+        <p class="hhero-eyebrow" id="hhero-eyebrow">ಈ ವಾರದ ಸಂಚಿಕೆ</p>
         <h1 class="hhero-title"><b id="hhero-brand">ಸುಧಾ</b><span id="hhero-date">ಡಿಸೆಂಬರ್ 17, 2026</span></h1>
         <a class="hhero-read" href="../flipbook-reader/">ಈಗ ಓದಿ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <a class="hhero-link hhero-continue r-in" href="../article-paywall/">
@@ -90,20 +90,13 @@
     </section>
 
     <!-- ── Older editions — carousel on mobile, two-up list beside the hero on
-         desktop. "p.N" marks an edition the reader has started (signed-in). ── -->
-    <section class="hshelf" aria-labelledby="hshelf-h">
+         desktop. "ಪು. N" marks an edition the reader has started. ── -->
+    <section class="hshelf" id="hshelf" aria-labelledby="hshelf-h">
       <div class="hshelf-head">
         <h2 id="hshelf-h">ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು</h2>
         <button type="button" data-open-editions aria-haspopup="dialog" aria-expanded="false">ಎಲ್ಲಾ <span aria-hidden="true">›</span></button>
       </div>
-      <div class="hcarousel">
-        <a class="hed" href="../flipbook-reader/"><span class="hed-cover"><img loading="lazy" src="img/back1.jpg" alt="" /><span class="hed-tag r-in">ಪು. 12</span></span><span class="hed-date">ಡಿಸೆಂಬರ್ 10</span></a>
-        <a class="hed" href="../flipbook-reader/"><span class="hed-cover"><img loading="lazy" src="img/back2.jpg" alt="" /></span><span class="hed-date">ಡಿಸೆಂಬರ್ 3</span></a>
-        <a class="hed" href="../flipbook-reader/"><span class="hed-cover"><img loading="lazy" src="img/back3.jpg" alt="" /><span class="hed-tag r-in">ಪು. 40</span></span><span class="hed-date">ನವೆಂಬರ್ 26</span></a>
-        <a class="hed" href="../flipbook-reader/"><span class="hed-cover"><img loading="lazy" src="img/back4.jpg" alt="" /></span><span class="hed-date">ನವೆಂಬರ್ 19</span></a>
-        <a class="hed" href="../flipbook-reader/"><span class="hed-cover"><img loading="lazy" src="img/back5.jpg" alt="" /></span><span class="hed-date">ನವೆಂಬರ್ 12</span></a>
-        <a class="hed" href="../flipbook-reader/"><span class="hed-cover"><img loading="lazy" src="img/back6.jpg" alt="" /></span><span class="hed-date">ನವೆಂಬರ್ 5</span></a>
-      </div>
+      <div class="hcarousel" id="hshelf-list"></div>
     </section>
 
     <!-- ── Paywall — short version of the reader's paywall card. Anyone who isn't
@@ -112,7 +105,7 @@
          decides. ── -->
     <section class="rpay hpay r-convert" aria-labelledby="hpay-h">
       <h2 class="rpay-title" id="hpay-h">ಸುಧಾ ಚಂದಾದಾರರಿಗೆ ಪ್ರತಿ ವಾರ ಕಥೆ, ಧಾರಾವಾಹಿ, ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು ಈಗ ಪ್ರೀಮಿಯಂನಲ್ಲಿ!</h2>
-      <p class="rpay-lede">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</p>
+      <p class="rpay-lede" id="hpay-lede">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</p>
       <ul class="rpay-benefits rpay-benefits--icons"><li class="rb-stories">ಎಲ್ಲಾ ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು</li><li class="rb-epaper">ಹಿಂದಿನ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಇ-ಆವೃತ್ತಿ</li><li class="rb-adlite">ಜಾಹೀರಾತು - ಲೈಟ್ ಅನುಭವ</li></ul>
       <div class="rpay-plans">
         <div class="rplan rplan--best">
@@ -130,7 +123,7 @@
         </div>
       </div>
       <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
-      <p class="rpay-login r-anon">ಈಗಾಗಲೇ ಸದಸ್ಯರೇ? <a href="../signin/"><span>ಲಾಗಿನ್ ಮಾಡಿ</span></a></p>
+      <p class="rpay-login">ಈಗಾಗಲೇ ಸದಸ್ಯರೇ? <a href="../signin/"><span>ಲಾಗಿನ್ ಮಾಡಿ</span></a></p>
     </section>
 
   </main>
