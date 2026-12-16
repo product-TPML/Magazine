@@ -240,13 +240,14 @@ const GALLERY = { photos: [] };
 // Back within 32px of the top, within 160px of the bottom, on a tap in the text, or when a control gets focus.
 // Moves under 8px are ignored (toggling the bars nudges the scroll position). Also drives the progress bar.
 (function () {
-  const bar = document.querySelector('.aprog span'), feed = document.querySelector('.afeed');
+  const bar = document.querySelector('.aprog span'), feed = document.querySelector('.afeed'), body = document.getElementById('a-body');
   let last = 0;
   const setChrome = (visible) => document.body.classList.toggle('chrome-hidden', !visible);
   function onScroll() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    // Progress runs to the end of the story (the footer below it does not count).
-    const end = feed.getBoundingClientRect().bottom + y - innerHeight;
+    // Progress is full when the end of the article text reaches the bottom of the screen; tags, prev/next,
+    // more from the section and the footer below it do not count.
+    const end = body.getBoundingClientRect().bottom + y - innerHeight;
     bar.style.width = (end > 0 ? Math.min(100, Math.max(0, y / end * 100)) : 0) + '%';
     if (Math.abs(y - last) < 8) return;
     const up = y < last;
