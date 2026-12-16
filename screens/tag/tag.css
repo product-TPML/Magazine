@@ -12,7 +12,6 @@
 /* ── Tag hub ───────────────────────────────────────────────────────────── */
 
 .sec-block { margin: 0 0 20px; }
-.srows { display: flex; flex-direction: column; }
 
 .auth-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-top: 24px; padding: 14px 16px; border-radius: var(--r-sm); background: var(--tint); }
 .auth-promo-txt { font-family: var(--sans); font-size: 14px; color: var(--ink); }
