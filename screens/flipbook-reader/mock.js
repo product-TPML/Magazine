@@ -359,7 +359,7 @@ function resetZoom() { zoom.scale = 1; renderZoom(); }
 // A page image finishing its load changes the real-pixel limit (+ enables once it is known).
 spreadEl.addEventListener('load', renderZoom, true);
 
-function setChrome(visible) { body.classList.toggle('mv-chrome-hidden', !visible); }
+function setChrome(visible) { body.classList.toggle('chrome-hidden', !visible); }
 
 $('.mv-prev').addEventListener('click', () => ed && turn(-1));
 $('.mv-next').addEventListener('click', () => ed && turn(1));
@@ -469,7 +469,7 @@ document.addEventListener('keydown', (e) => {
     if (!cur.moved) {
       g = null;
       // Tap: links (articles, buttons) work as normal; elsewhere the bars toggle.
-      if (!cur.target.closest('a, button, input, .rpay, .rlow')) setChrome(body.classList.contains('mv-chrome-hidden'));
+      if (!cur.target.closest('a, button, input, .rpay, .rlow')) setChrome(body.classList.contains('chrome-hidden'));
       return;
     }
     if (isScroll() || zoom.scale > 1 || !cur.swipe) { g = null; return; }

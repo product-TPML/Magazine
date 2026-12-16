@@ -12,6 +12,7 @@ function setReader(which, meter) {
   mark('r', meter ? which + '-' + meter : which);
   document.body.dataset.reader = which;
   document.body.dataset.meter = meter || 'left';
+  if (window.syncSub) window.syncSub();
 }
 
 function setPlans(count) { mark('plans', count); document.body.dataset.plans = count; }
@@ -25,17 +26,26 @@ function setTheme(mode) {
   else root.setAttribute('data-theme', mode);
 }
 
-// Text size: the reader's ಅ− / ಅ+ buttons step the article size.
-const SIZES = [16, 18, 20, 22];
-let sizeIndex = 1;
+// Text size: the reader's ಅ− / ಅ+ buttons step the article size through four sizes (reader: 18 / 20 / 22.4 / 24.8px),
+// remembered on the device (as-text-size = the step).
+const SIZES = [18, 20, 22.4, 24.8], SIZE_KEY = 'as-text-size';
+let sizeIndex = 0;
+try { const v = Number(localStorage.getItem(SIZE_KEY)); if (Number.isInteger(v) && v >= 0 && v < SIZES.length) sizeIndex = v; } catch (_) {}
+function applyTextSize() {
+  document.documentElement.style.setProperty('--article-size', SIZES[sizeIndex] + 'px');
+  document.getElementById('a-smaller').disabled = sizeIndex === 0;
+  document.getElementById('a-larger').disabled = sizeIndex === SIZES.length - 1;
+}
 function stepText(delta) {
   sizeIndex = Math.max(0, Math.min(SIZES.length - 1, sizeIndex + delta));
-  document.documentElement.style.setProperty('--article-size', SIZES[sizeIndex] + 'px');
+  try { localStorage.setItem(SIZE_KEY, String(sizeIndex)); } catch (_) {}
+  applyTextSize();
 }
+applyTextSize();
 
-// ── Photo gallery lightbox (the reader's image-lightbox, simplified) ──────────
-// The article's real photos + captions (set by renderArticle).
-const GALLERY = { title: '', photos: [] };
+// ── Photo viewer (the reader's image lightbox: js/lightbox.js + app.js) ───────
+// All of the article's photos (hero first) with captions; set by renderArticle.
+const GALLERY = { photos: [] };
 
 (function () {
   let trigger = null;
@@ -43,8 +53,8 @@ const GALLERY = { title: '', photos: [] };
   root.className = 'alb';
   root.innerHTML =
     '<div class="alb-scrim"></div>' +
-    '<div class="alb-dialog" role="dialog" aria-modal="true" aria-label="' + GALLERY.title + '" tabindex="-1">' +
-      '<div class="alb-bar"><h2 class="alb-title"></h2><span class="alb-count" aria-live="polite"></span>' +
+    '<div class="alb-dialog" role="dialog" aria-modal="true" aria-label="ಲೇಖನದ ಚಿತ್ರ" tabindex="-1">' +
+      '<div class="alb-bar"><h2 class="alb-title">ಲೇಖನದ ಚಿತ್ರ</h2><span class="alb-count" aria-live="polite"></span>' +
       '<button class="alb-btn alb-close" type="button" aria-label="ಮುಚ್ಚಿ">×</button></div>' +
       '<button class="alb-btn alb-nav alb-prev" type="button" aria-label="ಹಿಂದಿನ ಫೋಟೋ">‹</button>' +
       '<figure class="alb-fig"><div class="alb-stage"><img class="alb-img" alt="" draggable="false"></div><figcaption class="alb-cap"></figcaption></figure>' +
@@ -52,19 +62,26 @@ const GALLERY = { title: '', photos: [] };
     '</div>';
   document.body.appendChild(root);
   const $ = (s) => root.querySelector(s);
-  const dialog = $('.alb-dialog'), img = $('.alb-img'), prev = $('.alb-prev'), next = $('.alb-next');
+  const dialog = $('.alb-dialog'), img = $('.alb-img'), fig = $('.alb-fig'), scrim = $('.alb-scrim');
   let idx = 0;
-  window.refreshGallery = () => { $('.alb-title').textContent = GALLERY.title; dialog.setAttribute('aria-label', GALLERY.title); };
+  const z = { scale: 1, x: 0, y: 0 };   // pinch / pan / double-tap zoom of the photo
 
+  function renderZoom() {
+    img.style.transform = 'translate3d(' + z.x + 'px,' + z.y + 'px,0) scale(' + z.scale + ')';
+    img.classList.toggle('is-zoomed', z.scale > 1);
+  }
+  function resetZoom() { z.scale = 1; z.x = 0; z.y = 0; renderZoom(); }
+
+  // Loops last → first and first → last; with one photo the arrows are hidden (CSS, .alb[data-one]).
   function show(i) {
     const n = GALLERY.photos.length;
-    idx = Math.max(0, Math.min(n - 1, i));
+    idx = (i + n) % n;
     const p = GALLERY.photos[idx];
-    img.classList.remove('is-zoomed');
-    img.src = p.src; img.alt = p.caption || GALLERY.title;
-    $('.alb-cap').textContent = p.caption;
+    img.src = p.src; img.alt = p.caption || '';
+    $('.alb-cap').textContent = p.caption || '';
     $('.alb-count').textContent = (idx + 1) + ' / ' + n;
-    prev.disabled = idx === 0; next.disabled = idx === n - 1;
+    root.dataset.one = n < 2 ? '1' : '0';
+    resetZoom();
   }
   function open(i, btn) {
     trigger = btn;
@@ -74,17 +91,17 @@ const GALLERY = { title: '', photos: [] };
   }
   function close() {
     root.classList.remove('is-open'); document.body.classList.remove('lb-open');
+    resetDrag();
     if (trigger) trigger.focus();
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.aphoto-open');
-    if (b) open(Number(b.dataset.i), b);
+    if (b && !(window.galleryWasDragged && window.galleryWasDragged())) open(Number(b.dataset.i), b);
   });
   $('.alb-close').addEventListener('click', close);
-  $('.alb-scrim').addEventListener('click', close);
-  prev.addEventListener('click', () => show(idx - 1));
-  next.addEventListener('click', () => show(idx + 1));
-  img.addEventListener('dblclick', () => img.classList.toggle('is-zoomed'));
+  scrim.addEventListener('click', close);
+  $('.alb-prev').addEventListener('click', () => show(idx - 1));
+  $('.alb-next').addEventListener('click', () => show(idx + 1));
 
   document.addEventListener('keydown', (e) => {
     if (!root.classList.contains('is-open')) return;
@@ -99,40 +116,158 @@ const GALLERY = { title: '', photos: [] };
     }
   });
 
-  // Swipe (pointer events) + double-tap zoom.
-  let x0 = null, lastTap = 0;
+  // Gestures. One finger: swipe sideways = next / previous; swipe down = close (the photo follows the finger, the backdrop fades);
+  // zoomed, one finger pans. Two fingers: pinch 1–4×. Double-tap: 2× at the tap point, again to go back to 1×.
+  const pointers = new Map();
+  let pinch = null, swipe = null, tap = null, lastTap = null;
+  function resetDrag() { fig.style.transition = ''; fig.style.transform = ''; scrim.style.opacity = ''; }
+
   dialog.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
-    x0 = e.clientX;
-    if (e.pointerType === 'touch') {
-      const now = Date.now();
-      if (now - lastTap < 300 && e.target === img) img.classList.toggle('is-zoomed');
-      lastTap = now;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, scale: z.scale };
+      swipe = null; tap = null; resetDrag();
+      return;
+    }
+    if (pointers.size > 1) return;
+    swipe = z.scale > 1 ? null : { x: e.clientX, y: e.clientY, vertical: false };
+    tap = { x: e.clientX, y: e.clientY, t: performance.now(), onImg: e.target === img };
+    if (z.scale > 1) { try { dialog.setPointerCapture(e.pointerId); } catch (_) {} }
+  });
+  dialog.addEventListener('pointermove', (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    const cur = { x: e.clientX, y: e.clientY };
+    pointers.set(e.pointerId, cur);
+    if (pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      z.scale = Math.max(1, Math.min(4, pinch.scale * Math.hypot(a.x - b.x, a.y - b.y) / pinch.dist));
+      if (z.scale === 1) { z.x = 0; z.y = 0; }
+      renderZoom();
+    } else if (z.scale > 1) {
+      z.x += cur.x - prev.x; z.y += cur.y - prev.y;
+      renderZoom();
+    } else if (swipe) {
+      const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+      if (!swipe.vertical && (Math.abs(dy) < 12 || Math.abs(dy) < Math.abs(dx))) return;
+      swipe.vertical = true;
+      fig.style.transition = 'none';
+      fig.style.transform = 'translateY(' + dy + 'px)';
+      scrim.style.opacity = String(Math.max(.35, 1 - Math.abs(dy) / 400));
     }
   });
-  dialog.addEventListener('pointerup', (e) => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0; x0 = null;
-    if (img.classList.contains('is-zoomed') || Math.abs(dx) < 50) return;
-    show(idx + (dx < 0 ? 1 : -1));
-  });
-  dialog.addEventListener('pointercancel', () => { x0 = null; });
+  function end(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pinch) { if (pointers.size < 2) pinch = null; tap = null; swipe = null; return; }
+    const s = swipe; swipe = null;
+    if (s) {
+      const dx = e.clientX - s.x, dy = e.clientY - s.y;
+      resetDrag();
+      if (Math.abs(dy) > 80 && Math.abs(dy) > Math.abs(dx) * 1.5) { close(); return; }
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); return; }
+    }
+    const d = tap; tap = null;
+    if (!d || !d.onImg || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || performance.now() - d.t > 300) return;
+    const prevTap = lastTap;
+    lastTap = { x: e.clientX, y: e.clientY, t: performance.now() };
+    if (!prevTap || lastTap.t - prevTap.t > 350 || Math.hypot(e.clientX - prevTap.x, e.clientY - prevTap.y) > 40) return;
+    lastTap = null;
+    if (z.scale > 1) resetZoom();
+    else {
+      const r = img.getBoundingClientRect();
+      z.scale = 2;
+      z.x = (1 - 2) * (e.clientX - (r.left + r.width / 2));
+      z.y = (1 - 2) * (e.clientY - (r.top + r.height / 2));
+      renderZoom();
+    }
+  }
+  dialog.addEventListener('pointerup', end);
+  dialog.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; swipe = null; tap = null; resetDrag(); });
 })();
 
-// ── Subscribe bar visibility ──────────────────────────────────────────────────
+// ── Gallery (reader: js/gallery.js) ───────────────────────────────────────────
+// Mouse drag scrolls the strip; a drag must not also open a photo. The heading shows "n / total" (photos after the hero).
+(function () {
+  const track = document.getElementById('a-track');
+  let drag = null, until = 0;
+  window.galleryWasDragged = () => performance.now() < until;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    if (!drag.moved) { drag.moved = true; track.classList.add('is-dragging'); }
+    track.scrollLeft = drag.left - dx;
+  });
+  function stop() {
+    if (!drag) return;
+    const moved = drag.moved; drag = null;
+    if (!moved) return;
+    until = performance.now() + 250;
+    const left = track.scrollLeft;
+    track.classList.remove('is-dragging');
+    track.scrollTo({ left, behavior: 'auto' });
+  }
+  addEventListener('pointerup', stop); addEventListener('pointercancel', stop);
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const items = [...track.children], mid = track.scrollLeft + track.clientWidth / 2;
+      let i = items.findIndex((it) => it.offsetLeft + it.offsetWidth > mid);
+      if (i < 0) i = items.length - 1;
+      document.getElementById('a-gcount').textContent = (i + 1) + ' / ' + items.length;
+    });
+  }, { passive: true });
+})();
+
+// ── Bars: hide on scroll down, back on scroll up (reader: app.js #article-scroll) ──
+// Back within 32px of the top, within 160px of the bottom, on a tap in the text, or when a control gets focus.
+// Moves under 8px are ignored (toggling the bars nudges the scroll position). Also drives the progress bar.
+(function () {
+  const bar = document.querySelector('.aprog span');
+  let last = 0;
+  const setChrome = (visible) => document.body.classList.toggle('chrome-hidden', !visible);
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, Math.max(0, y / max * 100)) : 0) + '%';
+    if (Math.abs(y - last) < 8) return;
+    const up = y < last;
+    last = y;
+    setChrome(y < 32 || max - y < 160 || up);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  document.querySelector('.afeed').addEventListener('click', () => setChrome(true));
+  document.addEventListener('focusin', (e) => { if (e.target.closest('.rhead, .rbar')) setChrome(true); });
+  window.syncProgress = onScroll;
+})();
+
+// ── Subscribe pill (reader: observePaywall) ───────────────────────────────────
+// Only when the story has a wall on the page; hidden while that wall is on screen (10% visible).
 (function () {
   const bar = document.getElementById('asub');
   if (!bar) return;
   const walls = [...document.querySelectorAll('.awall')];
   const seen = new Set();
-  let scrolled = false;
-  function update() { bar.classList.toggle('is-on', scrolled && seen.size === 0); }
+  function update() {
+    const has = walls.some((w) => getComputedStyle(w).display !== 'none');
+    bar.classList.toggle('is-on', has && seen.size === 0);
+  }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
     update();
-  });
-  walls.forEach((w) => io.observe(w)); // display:none walls never intersect
-  addEventListener('scroll', () => { scrolled = scrollY > 200; update(); }, { passive: true });
+  }, { threshold: 0.1 });
+  walls.forEach((w) => io.observe(w));
+  window.syncSub = update;
 })();
 
 // ── Real article (shared/edition-data.js) ─────────────────────────────────────
@@ -192,6 +327,8 @@ function setBack(key, page) {
 function setLoad(state) {
   document.body.dataset.load = state;
   document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
+  if (window.syncSub) window.syncSub();
+  if (window.syncProgress) window.syncProgress();
 }
 let lastId = null;
 function retryArticle() { startArticle(lastId); }
@@ -225,16 +362,19 @@ function renderArticle(key, ed, a) {
   setBack(key, a.page);
   document.title = (a.title || 'Article') + ' — mock';
 
-  // Gallery: real photos and captions; none → no photo block.
-  GALLERY.title = a.title; GALLERY.photos = a.photos;
-  const n = a.photos.length;
-  $('#a-gallery').hidden = n === 0;
-  $('#a-track').innerHTML = a.photos.map((p, i) =>
-    '<figure class="aphoto" style="--photo:url(\'' + p.src + '\')"><button class="aphoto-open" type="button" data-i="' + i + '" aria-haspopup="dialog" aria-label="ಫೋಟೋ ದೊಡ್ಡದಾಗಿ ನೋಡಿ">'
-    + '<img src="' + p.src + '" alt="' + esc(p.caption || a.title) + '"' + (i ? ' loading="lazy"' : '') + '>'
-    + (n > 1 ? '<span class="aphoto-count" aria-hidden="true">' + (i + 1) + ' / ' + n + '</span>' : '')
-    + '</button>' + (p.caption ? '<figcaption>' + esc(p.caption) + '</figcaption>' : '') + '</figure>').join('');
-  if (window.refreshGallery) window.refreshGallery();
+  // Photos: the first is the hero in the header, the rest fill the gallery (heading + "n / total"); the viewer opens on all of them.
+  GALLERY.photos = a.photos;
+  const hero = a.photos[0], rest = a.photos.slice(1);
+  const inner = (p, i) => '<button class="aphoto-open" type="button" data-i="' + i + '" aria-haspopup="dialog" aria-label="ಫೋಟೋ ದೊಡ್ಡದಾಗಿ ನೋಡಿ">'
+    + '<img src="' + p.src + '" alt="' + esc(p.caption || a.title) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></button>'
+    + (p.caption ? '<figcaption>' + esc(p.caption) + '</figcaption>' : '') + (p.credit ? '<small class="acredit">' + esc(p.credit) + '</small>' : '');
+  $('#a-hero').hidden = !hero;
+  $('#a-hero').innerHTML = hero ? inner(hero, 0) : '';
+  $('.ahead').classList.toggle('ahead--hero', !!hero);
+  $('#a-gallery').hidden = rest.length === 0;
+  $('#a-track').innerHTML = rest.map((p, i) => '<figure class="aphoto" style="--photo:url(\'' + p.src + '\')">' + inner(p, i + 1) + '</figure>').join('');
+  $('#a-track').scrollLeft = 0;
+  $('#a-gcount').textContent = '1 / ' + rest.length;
 
   const sp = splitPreview(a.paragraphs);
   $('#a-preview').innerHTML = sp.prev.join('');
@@ -246,21 +386,25 @@ function renderArticle(key, ed, a) {
   tags.innerHTML = a.section ? '<a class="atag" href="../tag/">' + esc(a.section) + '</a>' : '';
   tags.hidden = !a.section;
 
-  // Infinite feed: the next article in reading order.
-  const i = ed.order.indexOf(a.id), nid = ed.order[i + 1];
-  const nextEl = $('#a-next'), sep = $('#a-anext');
-  nextEl.hidden = sep.hidden = !nid;
-  if (!nid) return;
-  V.article(key, nid).then((nx) => {
-    $('#n-kicker').textContent = nx.section || 'ಲೇಖನಗಳು';
-    $('#n-hl').textContent = nx.title || 'ಲೇಖನ';
-    $('#n-by').textContent = nx.byline; $('#n-sep').hidden = !nx.byline;
-    $('#n-date').textContent = date;
-    $('#n-page-t').textContent = 'ಮುದ್ರಿತ ಪುಟ ' + nx.page + ' ನೋಡಿ';
-    $('#n-page').href = '../flipbook-reader/?ed=' + key + '&p=' + nx.page;
-    const text = nx.paragraphs.map((h) => h.replace(/<[^>]+>/g, ' ')).join(' ').split(/\s+/).filter(Boolean).slice(0, 30).join(' ');
-    $('#n-body').innerHTML = '<p>' + esc(text) + '…</p>';
-  }, () => { nextEl.hidden = sep.hidden = true; });
+  // End of story: previous / next article in the edition's reading order, then more from this section.
+  const i = ed.order.indexOf(a.id), pid = ed.order[i - 1], nid = ed.order[i + 1];
+  const href = (id) => '?ed=' + key + '&id=' + id;
+  const card = (id, cls, label, arrow) => {
+    const t = ed.articles[id];
+    return '<a class="anav-card anav-card--' + cls + '" href="' + href(id) + '"><span class="anav-dir">' + (cls === 'prev' ? arrow + label : label + arrow) + '</span>'
+      + '<strong>' + esc(t.title || 'ಲೇಖನ') + '</strong>' + (t.byline ? '<small>' + esc(t.byline) + '</small>' : '') + '</a>';
+  };
+  const nav = $('#a-nav');
+  nav.innerHTML = (pid ? card(pid, 'prev', 'ಹಿಂದಿನ ಲೇಖನ', '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>') : '')
+    + (nid ? card(nid, 'next', 'ಮುಂದಿನ ಲೇಖನ', '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>') : '');
+  nav.hidden = !pid && !nid;
+  const more = a.section ? ed.order.filter((id) => id !== a.id && ed.articles[id].section === a.section).slice(0, 4) : [];
+  $('#a-more').hidden = more.length === 0;
+  $('#a-more-list').innerHTML = more.map((id) => {
+    const t = ed.articles[id];
+    return '<a class="rrow" href="' + href(id) + '"><span class="rrow-copy"><strong>' + esc(t.title || 'ಲೇಖನ') + '</strong>'
+      + (t.byline ? '<small>' + esc(t.byline) + '</small>' : '') + '</span><span class="rrow-meta">ಪುಟ ' + t.page + '</span></a>';
+  }).join('');
 }
 
 function startArticle(idFromUrl) {

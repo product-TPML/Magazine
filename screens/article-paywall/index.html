@@ -61,11 +61,10 @@
   </div>
 
   <!-- Story header + menu are injected by reader-chrome.js (data-header="story"). -->
-  <div class="aprog" aria-hidden="true"><span style="width:34%"></span></div>
+  <div class="aprog" aria-hidden="true"><span style="width:0"></span></div>
 
   <main class="afeed">
 
-    <!-- ░░ Article 1 ░░ -->
     <article class="astory astory--main" lang="kn">
       <!-- Loading: a placeholder in the shape of a story (title, byline, photo, text). -->
       <div class="askel" role="status">
@@ -83,19 +82,23 @@
           <a class="btn btn--ghost aerr-back" id="a-err-back" href="../flipbook-reader/">ಪುಟಗಳಿಗೆ ಹಿಂತಿರುಗಿ</a>
         </div>
       </div>
+      <!-- Header: the first photo is the hero (phones: above the title; from 1024px: left, title on the right). Filled by mock.js; never cropped. -->
       <header class="ahead">
-        <span class="akicker" id="a-kicker"></span>
-        <h1 class="ahl" id="a-hl"></h1>
-        <p class="abyline"><a href="../author/" id="a-by"></a><span id="a-sep"> · </span><span id="a-date"></span> · <span id="a-read"></span></p>
-        <a class="apage" id="a-page" href="../flipbook-reader/">
-          <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg>
-          <span id="a-page-t"></span>
-        </a>
+        <figure class="ahero" id="a-hero" hidden></figure>
+        <div class="ahead-band">
+          <span class="akicker" id="a-kicker"></span>
+          <h1 class="ahl" id="a-hl"></h1>
+          <p class="abyline"><a href="../author/" id="a-by"></a><span id="a-sep"> · </span><span id="a-date"></span> · <span id="a-read"></span></p>
+          <a class="apage" id="a-page" href="../flipbook-reader/">
+            <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg>
+            <span id="a-page-t"></span>
+          </a>
+        </div>
       </header>
 
-      <!-- Gallery at the top (product design): the article's real photos, filled by mock.js.
-           Photos are never cropped: each sits on a blurred copy of itself. Hidden when the article has none. -->
-      <section class="agallery" id="a-gallery" aria-label="ಗ್ಯಾಲರಿ" hidden>
+      <!-- Gallery: the photos after the hero, under a heading with a position count. Hidden when there are none. -->
+      <section class="agallery" id="a-gallery" aria-labelledby="a-gallery-h" hidden>
+        <h2 class="agallery-h" id="a-gallery-h"><span>ಗ್ಯಾಲರಿ</span><span class="agallery-count" id="a-gcount" aria-hidden="true"></span></h2>
         <div class="agallery-track" id="a-track"></div>
       </section>
 
@@ -171,33 +174,21 @@
       </section>
 
       <nav class="atags" id="a-tags" aria-label="ವಿಷಯಗಳು"></nav>
+
+      <!-- End of story: previous / next article (edition reading order), then more from this section. Filled by mock.js. -->
+      <nav class="anav" id="a-nav" aria-label="ಹಿಂದಿನ ಮತ್ತು ಮುಂದಿನ ಲೇಖನ" hidden></nav>
+      <section class="amore" id="a-more" aria-labelledby="a-more-h" hidden>
+        <h2 class="amore-h" id="a-more-h">ಈ ವಿಭಾಗದಿಂದ ಇನ್ನಷ್ಟು</h2>
+        <div class="amore-list" id="a-more-list"></div>
+      </section>
     </article>
 
-    <!-- ░░ Infinite feed: the next article loads below. The divider marks the
-         hand-off; at this point the progress bar restarts and the story header's
-         "back to page" and save button switch to the next article. ░░ -->
-    <div class="anext" id="a-anext" role="separator" aria-label="ಮುಂದಿನ ಲೇಖನ" hidden>
-      <span>ಮುಂದಿನ ಲೇಖನ</span>
-    </div>
-
-    <article class="astory astory--next" lang="kn" id="a-next" hidden>
-      <header class="ahead">
-        <span class="akicker" id="n-kicker"></span>
-        <h2 class="ahl" id="n-hl"></h2>
-        <p class="abyline"><span id="n-by"></span><span id="n-sep"> · </span><span id="n-date"></span></p>
-        <a class="apage" id="n-page" href="../flipbook-reader/">
-          <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg>
-          <span id="n-page-t"></span>
-        </a>
-      </header>
-      <div class="abody abody--loading" id="n-body"></div>
-    </article>
   </main>
 
   <!-- Bottom bar — the reader's article controls. -->
   <nav class="rbar" aria-label="ಲೇಖನ ಕ್ರಿಯೆಗಳು">
-    <button class="rbar-btn" type="button" onclick="stepText(-1)"><span class="rbar-glyph" aria-hidden="true">ಅ−</span><span>ಚಿಕ್ಕದು</span></button>
-    <button class="rbar-btn" type="button" onclick="stepText(1)"><span class="rbar-glyph" aria-hidden="true">ಅ+</span><span>ದೊಡ್ಡದು</span></button>
+    <button class="rbar-btn" id="a-smaller" type="button" onclick="stepText(-1)"><span class="rbar-glyph" aria-hidden="true">ಅ−</span><span>ಚಿಕ್ಕದು</span></button>
+    <button class="rbar-btn" id="a-larger" type="button" onclick="stepText(1)"><span class="rbar-glyph" aria-hidden="true">ಅ+</span><span>ದೊಡ್ಡದು</span></button>
     <button class="rbar-btn" type="button" onclick="shareArticle()"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span>ಹಂಚಿಕೊಳ್ಳಿ</span></button>
   </nav>
 

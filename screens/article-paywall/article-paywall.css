@@ -1,8 +1,8 @@
 /* ============================================================================
    article-paywall.css — article view (R3), in the Product Team reader's layout.
    Shared story header, menu, paywall card and bottom bar come from
-   reader-chrome.css. This file holds the article column, gallery, the access
-   states and the infinite-feed hand-off.
+   reader-chrome.css. This file holds the article column, hero + gallery, the access
+   states, the end-of-story links and the photo viewer.
 
    Access (one rule for every article; no Free/Premium labels):
      guest                         → first 100 words + registration wall (.awall--reg)
@@ -14,12 +14,23 @@
 /* Reading progress — 2px rail under the sticky header. */
 .aprog { position: sticky; top: var(--rhead-h); z-index: 35; height: 2px; background: var(--line); }
 .aprog span { display: block; height: 100%; background: var(--accent); }
+/* Header hidden while reading (body.chrome-hidden): the rail goes to the top edge. */
+body.chrome-hidden .aprog { top: 0; }
 
 .afeed { padding: 0 16px 32px; }
 .astory { max-width: 672px; margin: 0 auto; padding-top: 24px; font-size: var(--article-size, 18px); }
 
-/* Story header band — kicker, headline, dek, byline, printed-page link. */
-.ahead { margin: 0 0 20px; padding: 0 0 0 16px; border-left: 4px solid var(--accent); }
+/* Story header — hero photo (never cropped), then the band: kicker, headline, dek, byline, printed-page link.
+   Phones: hero above the title. From 1024px: hero left, band right (.ahead--hero). */
+.ahead { margin: 0 0 20px; }
+.ahead-band { padding: 0 0 0 16px; border-left: 4px solid var(--accent); }
+.ahero { margin: 0 0 16px; }
+.ahero .aphoto-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.ahero img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.ahero figcaption { padding-top: 8px; color: var(--muted); font-family: var(--sans); font-size: 13.5px; line-height: 1.5; }
+.acredit { display: block; padding-top: 2px; font-family: var(--sans); font-size: 12.5px; line-height: 1.4; }
+.ahero .acredit { color: var(--muted); }
+.ahero .aphoto-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .akicker { display: block; margin-bottom: 6px; color: var(--accent); font-family: var(--sans); font-size: 14px; font-weight: 600; }
 .ahl { margin: 0 0 10px; color: var(--ink); font-family: var(--headline); font-size: clamp(28px, 7vw, 44px); font-weight: 600; line-height: 1.3; }
 .adek { margin: 0 0 12px; color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.6; }
@@ -34,23 +45,32 @@
 .apage .ri { width: 20px; height: 20px; color: var(--accent); }
 .apage:hover { background: var(--tint); }
 
-/* Gallery — never cropped: contain-fit photo on a blurred copy of itself. */
+/* Gallery — the photos after the hero: heading with "n / total", a strip that snaps on phones; never cropped (full width, natural ratio). */
 .agallery { margin: 0 0 24px; }
-.agallery-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.agallery-h { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; color: var(--ink); font-family: var(--sans); font-size: 16px; font-weight: 600; }
+.agallery-count { color: var(--muted); font-size: 13.5px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.agallery-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .agallery-track::-webkit-scrollbar { display: none; }
 .aphoto {
   position: relative; isolation: isolate; margin: 0; overflow: hidden; scroll-snap-align: start;
   display: flex; flex-direction: column; background: #1C1814; border: 1px solid var(--line); border-radius: 6px;
 }
+/* The blurred, darkened photo shows only behind the caption. */
 .aphoto::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: linear-gradient(rgba(12,10,8,.45), rgba(12,10,8,.64)), var(--photo) center / cover; filter: blur(14px) saturate(1.3); }
-.aphoto img { display: block; width: 100%; height: auto; max-height: 416px; object-fit: contain; }
+.aphoto img { display: block; width: 100%; height: auto; }
 .aphoto-open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; }
 .aphoto-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.aphoto-count {
-  position: absolute; right: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px;
-  background: rgba(0,0,0,.6); color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+.aphoto figcaption { padding: 10px 14px 0; color: #F4F1EA; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; }
+.aphoto .acredit { padding: 2px 14px 0; color: #D8D2C6; }
+.aphoto figcaption:last-child, .aphoto .acredit:last-child { padding-bottom: 12px; }
+.aphoto .acredit:not(:last-child) { padding-bottom: 0; }
+/* Tablets and desktop: fixed-width cards, a thin visible scrollbar, mouse drag (mock.js). */
+@media (min-width: 768px) {
+  .agallery-track { grid-auto-columns: minmax(18rem, 22rem); gap: 16px; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; cursor: grab; user-select: none; }
+  .agallery-track::-webkit-scrollbar { display: block; height: 8px; }
+  .agallery-track::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+  .agallery-track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
 }
-.aphoto figcaption { padding: 10px 14px 12px; color: #F4F1EA; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; }
 
 /* Body — the reader's article column. */
 /* Load states (body[data-load], set by mock.js): loading shows the placeholder, error the message; the story and its walls stay hidden. */
@@ -58,9 +78,7 @@
 body[data-load="loading"] .askel { display: grid; gap: 14px; padding-bottom: 24px; }
 body[data-load="error"] .aerr { display: block; }
 body[data-load="loading"] .astory--main > :not(.askel),
-body[data-load="error"] .astory--main > :not(.aerr),
-body[data-load="loading"] .afeed > :not(.astory--main),
-body[data-load="error"] .afeed > :not(.astory--main) { display: none; }
+body[data-load="error"] .astory--main > :not(.aerr) { display: none; }
 .askel-title { height: 28px; width: 92%; }
 .askel-meta { height: 14px; width: 45%; margin-bottom: 8px; }
 .askel-hero { width: 100%; aspect-ratio: 3 / 2; border-radius: 4px; }
@@ -73,7 +91,6 @@ body[data-load="error"] .afeed > :not(.astory--main) { display: none; }
 
 .abody { color: var(--ink); font-family: var(--serif); font-size: 1em; line-height: 2; }
 .abody p { margin: 0 0 1.5em; }
-.abody--loading { -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
 
 /* Access states. */
 .awall { margin: 8px 0 32px; }
@@ -81,9 +98,9 @@ body[data-load="error"] .afeed > :not(.astory--main) { display: none; }
 body:not([data-reader="guest"]) .awall--reg,
 body:not([data-reader="lapsed"]):not([data-reader="reg"][data-meter="spent"]) .awall--pay { display: none; }
 /* Behind a wall: hide the rest and fade the last preview paragraph. */
-body[data-reader="guest"] .astory:not(.astory--next) .arest,
-body[data-reader="reg"][data-meter="spent"] .astory:not(.astory--next) .arest,
-body[data-reader="lapsed"] .astory:not(.astory--next) .arest { display: none; }
+body[data-reader="guest"] .arest,
+body[data-reader="reg"][data-meter="spent"] .arest,
+body[data-reader="lapsed"] .arest { display: none; }
 body[data-reader="guest"] .apreview-last,
 body[data-reader="reg"][data-meter="spent"] .apreview-last,
 body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent); }
@@ -97,10 +114,23 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
 }
 .atag:hover { background: var(--tint); border-color: var(--accent); }
 
-/* Infinite feed hand-off. */
-.anext { display: flex; align-items: center; gap: 12px; max-width: 672px; margin: 40px auto 0; color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 600; }
-.anext::before, .anext::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.anext span { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
+/* End of story: previous / next cards (previous left, next right; stacked on phones), then more from this section. */
+.anav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.anav-card {
+  display: grid; align-content: start; gap: 8px; min-width: 0; min-height: 120px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--surface-2); color: var(--ink); font-family: var(--sans); text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.anav-card:hover { border-color: var(--accent); }
+.anav-card--next { justify-items: end; text-align: right; }
+.anav-dir { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.anav-dir .ri { box-sizing: content-box; width: 14px; height: 14px; padding: 6px; border-radius: 50%; background: var(--accent); color: var(--surface); }
+.anav-card strong { display: -webkit-box; overflow: hidden; font-family: var(--headline); font-size: 17px; font-weight: 600; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.anav-card small { color: var(--muted); font-size: 13px; }
+.anav-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.anav-card:only-child { grid-column: 1 / -1; }
+.amore { margin: 28px 0 0; }
+.amore-h { margin: 0 0 8px; color: var(--ink); font-family: var(--headline); font-size: 19px; font-weight: 600; }
+.amore-list { border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); }
 
 /* Subscribe bar — gold pill above the bottom bar. Hidden for subscribers, near a wall, or before scrolling. */
 .asub {
@@ -114,14 +144,16 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
 .asub.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 .asub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 body[data-reader="sub"] .asub { display: none; }
+/* Bottom bar hidden while reading: the pill drops to the screen edge. */
+body.chrome-hidden .asub { bottom: calc(12px + env(safe-area-inset-bottom)); }
 
-/* Photo gallery lightbox — full-screen, never cropped. */
+/* Photo viewer — full-screen, never cropped. Every gesture is handled in mock.js, so the browser must not claim touches. */
 body.lb-open { overflow: hidden; }
 .alb { position: fixed; inset: 0; z-index: 70; display: none; }
 .alb.is-open { display: block; }
 .alb-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.92); }
 .alb-dialog {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: 100%; height: 100%; color: #fff; touch-action: pan-y;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: 100%; height: 100%; color: #fff; touch-action: none; overscroll-behavior: none;
   padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 .alb-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 52px; }
@@ -132,18 +164,18 @@ body.lb-open { overflow: hidden; }
   background: rgba(255,255,255,.12); color: inherit; font-size: 26px; line-height: 1; cursor: pointer;
 }
 .alb-btn:hover { background: rgba(255,255,255,.24); }
-.alb-btn:disabled { opacity: .35; cursor: default; }
 .alb-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .alb-fig { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; min-width: 0; min-height: 0; margin: 0; grid-column: 1; grid-row: 2; }
 .alb-stage { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
-.alb-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transform-origin: center; transition: transform .2s; user-select: none; -webkit-user-drag: none; }
-.alb-img.is-zoomed { transform: scale(2); cursor: zoom-out; }
+.alb-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transform-origin: center; touch-action: none; user-select: none; -webkit-user-drag: none; }
+.alb-img.is-zoomed { cursor: grab; }
 .alb-cap { max-width: 42rem; padding: 10px 12px; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; text-align: center; }
 .alb-nav { display: none; }
-@media (min-width: 768px) {
+/* From 1024px: arrows either side of the photo (hidden with a single photo). */
+@media (min-width: 1024px) {
   .alb-dialog { grid-template-columns: 44px minmax(0, 1fr) 44px; column-gap: 12px; }
   .alb-fig { grid-column: 2; }
-  .alb-nav { display: inline-grid; grid-row: 2; align-self: center; }
+  .alb[data-one="0"] .alb-nav { display: inline-grid; grid-row: 2; align-self: center; }
   .alb-prev { grid-column: 1; }
   .alb-next { grid-column: 3; }
 }
@@ -153,14 +185,18 @@ body.lb-open { overflow: hidden; }
 @media (min-width: 768px) {
   .afeed { padding: 0 24px 48px; }
   .astory { padding-top: 40px; }
-  .ahead { padding-left: 24px; }
+  .ahead-band { padding-left: 24px; }
   .awall { padding: 28px 32px 32px; }
 }
-/* Desktop: the wall is wider than the text column (two columns), centred on it. */
-@media (min-width: 1024px) { .awall { width: min(880px, 100vw - 48px); margin-inline: calc(50% - min(440px, 50vw - 24px)); } }
+/* Desktop: the wall is wider than the text column (two columns), centred on it; so is a header with a hero (photo left, title right). */
+@media (min-width: 1024px) {
+  .awall { width: min(880px, 100vw - 48px); margin-inline: calc(50% - min(440px, 50vw - 24px)); }
+  .ahead--hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; width: min(1040px, 100vw - 48px); margin-inline: calc(50% - min(520px, 50vw - 24px)); }
+  .ahead--hero .ahero { margin: 0; }
+}
 
 /* Real article body: split preview, sub-heads, hidden-state helpers. */
-.anext[hidden], .astory--next[hidden], .atags[hidden], .agallery[hidden] { display: none; }
+.atags[hidden], .agallery[hidden], .anav[hidden], .amore[hidden] { display: none; }
 .abody .asubhead { margin: 1.4em 0 .5em; color: var(--ink); font-family: var(--headline); font-size: 1.05em; font-weight: 600; line-height: 1.5; }
 .abody .ahalf { margin-bottom: 0; }
 .abody .acont { margin-top: 0; }

@@ -20,13 +20,13 @@
 
    Gestures follow the product reader (js/gestures.js): drag with a preview of the
    next page, pinch zoom + pan, tap a hotspot to open its article, tap the page to
-   hide / show the header and bottom bar (body.mv-chrome-hidden).
+   hide / show the header and bottom bar (body.chrome-hidden, shared in reader-chrome.css).
    One place per selector (see AGENTS.md): state / size rules set only what differs.
    ============================================================================ */
 
 /* ── Stage ─────────────────────────────────────────────────────────────── */
 body { background: var(--surround); }
-body.has-rbar.mv-chrome-hidden { padding-bottom: 0; }
+body.has-rbar.chrome-hidden { padding-bottom: 0; }
 .mv {
   position: relative;
   height: calc(100dvh - var(--rhead-h) - var(--rbar-h) - env(safe-area-inset-bottom));
@@ -110,12 +110,9 @@ body[data-spread="on"] .mv-canvas { --page-h: min(100cqh - var(--gy), (100cqw - 
 .mv-zoom-btn:hover { background: var(--surface-2); }
 .mv-zoom-btn:disabled { opacity: .48; cursor: not-allowed; }
 
-/* Tap the page: header and bottom bar slide away and the page area fills the screen (reader: chrome-hidden). */
-.rhead, .rbar { transition: transform .2s ease, opacity .2s ease; }
-body.mv-chrome-hidden .rhead { transform: translateY(-100%); }
-body.mv-chrome-hidden .rbar { transform: translateY(100%); opacity: 0; pointer-events: none; }
-body.mv-chrome-hidden .mv { height: 100dvh; margin-top: calc(-1 * var(--rhead-h)); }
-body.mv-chrome-hidden .mv-nav { opacity: 0; pointer-events: none; }
+/* Tap the page: header and bottom bar slide away (shared body.chrome-hidden) and the page area fills the screen. */
+body.chrome-hidden .mv { height: 100dvh; margin-top: calc(-1 * var(--rhead-h)); }
+body.chrome-hidden .mv-nav { opacity: 0; pointer-events: none; }
 
 /* Bottom-bar layout toggle shows the current mode's icon + label. */
 body[data-layout="scroll"] .mv-layout .lay-swipe, body:not([data-layout="scroll"]) .mv-layout .lay-vert { display: none; }
@@ -235,7 +232,7 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
 
 @media (prefers-reduced-motion: reduce) {
   .mv.mv-turn-next .mv-leaf, .mv.mv-turn-next .mv-gate, .mv.mv-turn-prev .mv-leaf, .mv.mv-turn-prev .mv-gate { animation: none; }
-  .mv.is-settling .mv-leaf, .mv.is-settling .mv-gate, .mv.is-settling .mv-preview, .rhead, .rbar { transition: none; }
+  .mv.is-settling .mv-leaf, .mv.is-settling .mv-gate, .mv.is-settling .mv-preview { transition: none; }
 }
 
 /* ── ಲೇಖನ ಓದಿ: direct link (one story), "N ಲೇಖನಗಳು" opening the stories panel (several), or the zoom reset ───────── */

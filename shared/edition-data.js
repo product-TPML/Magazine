@@ -14,7 +14,8 @@
                                    articles:{id:{id,title,byline,section,page}},
                                    order:[id…], indexPage, indexMethod }
      VSEdition.article(key, id)  Promise → { id, title, byline, section, page,
-                                   paragraphs:[html], photos:[{src, caption}], words }
+                                   paragraphs:[html], photos:[{src, caption, credit}], words }
+                                   (caption and credit are separate; a value that is an image file name is dropped)
      VSEdition.defaultArticle(key) Promise → id (first after the index page with a
                                    photo and ≥150 words)
    ============================================================================ */
@@ -88,7 +89,7 @@
       var cap = picture && picture.querySelector('.caption'), cred = picture && picture.querySelector('.credit');
       var capText = cap && !isFileName(textOf(cap)) ? textOf(cap) : '';
       var credText = cred && !isFileName(textOf(cred)) ? textOf(cred) : '';
-      photos.push({ src: BASE + key + '/media/' + file, caption: capText || credText });
+      photos.push({ src: BASE + key + '/media/' + file, caption: capText, credit: credText });
     }
     root.querySelectorAll('.pictures > .picture').forEach(function (pic) {
       var img = pic.querySelector('img'); if (img) addPhoto(img, pic);
