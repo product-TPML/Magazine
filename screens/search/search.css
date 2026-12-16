@@ -1,8 +1,8 @@
 /* ============================================================================
    search.css — Search (/{pub}/search), restyled in the Product Team reader's
    search panel: field at top, results as .rrow rows (title · byline · edition
-   date) with a snippet of the text around the search word. Searches all content. Shared header from reader-chrome; footer from
-   chrome.css. Tokens only.
+   date) with a snippet of the text around the search word. Searches all content. Shared header from reader-chrome (no footer, as in the reader).
+   Tokens only.
    ============================================================================ */
 .sr { max-width: 720px; margin: 0 auto; }
 .sr-h1 { margin: 8px 0 12px; font-family: var(--headline); font-size: 22px; font-weight: 600; color: var(--ink); }

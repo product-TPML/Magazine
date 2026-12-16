@@ -2,7 +2,7 @@
    edition.css — Issue contents (Sudha), restyled in the Product Team reader's
    contents panel: cover + date on top, then contents grouped by section as
    .rrow rows (title, byline, page number). Shared header from reader-chrome;
-   paywall as .rpay. Footer from reader-chrome.css. Tokens only.
+   paywall as .rpay (no footer, as in the reader). Tokens only.
    ============================================================================ */
 .ed-hd { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 14px; align-items: center; margin: 8px 0 16px; }
 .ed-cover { display: block; border-radius: 6px; }

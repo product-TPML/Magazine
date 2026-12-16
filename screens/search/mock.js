@@ -36,7 +36,7 @@ function rowHtml(key, a, q, subscriber) {
   const free = all.split(' ').slice(0, FREE_WORDS).join(' ');
   const snip = excerpt(subscriber ? all : free, q);
   const lockedHit = !snip && !subscriber && all.includes(q);
-  const meta = [V.dateLabel(key), a.byline].filter(Boolean).map(escHtml).join(' · ');
+  const meta = [V.dateLabel(key), a.byline, a.page ? 'ಪುಟ ' + a.page : ''].filter(Boolean).map(escHtml).join(' · ');
   return '<a class="rrow" href="../article-paywall/?ed=' + key + '&id=' + a.id + '"><span class="rrow-copy">'
     + (a.section ? '<small class="sb-sec-k">' + escHtml(a.section) + '</small>' : '')
     + '<strong>' + marked(a.title || 'ಲೇಖನ', q) + '</strong>'
@@ -57,7 +57,7 @@ function runSearch() {
     if (token !== searchToken) return;
     const hits = arts.filter((a) => a && ((a.title || '').includes(q) || (a.section || '').includes(q) || (a.byline || '').includes(q) || plain(a.paragraphs).includes(q)));
     count.textContent = hits.length + ' ಫಲಿತಾಂಶ';
-    list.innerHTML = hits.map((a) => rowHtml(key, a, q, subscriber)).join('');
+    list.innerHTML = hits.length ? hits.map((a) => rowHtml(key, a, q, subscriber)).join('') : '<p class="sb-empty">ಯಾವುದೇ ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ.</p>';
   }).catch((e) => {
     if (token !== searchToken) return;
     console.warn('Search data failed to load (open the mocks through a local server):', e);
@@ -72,7 +72,11 @@ function setPub(pub) {
   document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
   document.documentElement.dataset.pub = pub;
   runSearch();
+// The search box has focus when the page opens (reader: autofocus on the search panel).
+document.getElementById('sb-q').focus();
 }
 
 document.getElementById('sb-form').addEventListener('submit', runSearch);
 runSearch();
+// The search box has focus when the page opens (reader: autofocus on the search panel).
+document.getElementById('sb-q').focus();
