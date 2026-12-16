@@ -54,6 +54,7 @@
   /* ---- Spacing / radius / layout ------------------------------------------ */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 22px; --sp-6: 28px; --sp-7: 40px; --sp-8: 60px;
   --r-sm: 4px; --r-md: 8px; --r-lg: 14px; --r-pill: 999px;
+  --icon-stroke: 2.2px; /* every line icon, at any size; = the account icon's outline */
   --wrap: 1080px;
 
   /* ---- Subscribe call-to-action (gold, same for both brands) -------------- */

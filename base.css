@@ -7,6 +7,9 @@
    ============================================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Line icons: one stroke thickness on screen whatever the icon's size (not the locked sign-in drawer). */
+:is(.ri, svg[stroke]):not(.drawer *) { stroke-width: var(--icon-stroke); }
+:is(.ri, svg[stroke]):not(.drawer *) * { vector-effect: non-scaling-stroke; }
 
 html { background: var(--surface); color: var(--ink); color-scheme: light dark; }
 

@@ -132,13 +132,13 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
 .amore-h { margin: 0 0 8px; color: var(--ink); font-family: var(--headline); font-size: 19px; font-weight: 600; }
 .amore-list { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
 
-/* Subscribe bar — gold pill above the bottom bar. Hidden for subscribers, near a wall, or before scrolling. */
+/* Subscribe bar — the reader's sticky Subscribe button above the bottom bar. Hidden for subscribers, near a wall, or before scrolling. */
 .asub {
   position: fixed; left: 50%; z-index: 31; bottom: calc(var(--rbar-h) + 12px + env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: calc(100vw - 32px); padding: 8px 22px;
-  border-radius: 999px; background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
-  border: 1px solid var(--cta-gold-line); border-bottom: 3px solid var(--cta-gold-shadow); box-shadow: 0 6px 16px rgba(0,0,0,.22); /* raised edge as a border: no stepped ends */
-  font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 20px; white-space: nowrap; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6.4px; min-height: 44px; max-width: calc(100vw - 32px); padding: 13px 20.8px;
+  border-radius: var(--r-sm); background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
+  border: 1px solid var(--cta-gold-line); border-bottom: 3px solid var(--cta-gold-shadow); box-shadow: 0 8px 17.6px rgba(0,0,0,.3); /* raised edge as a border, as in the header */
+  font-family: var(--sans); font-size: 15.2px; font-weight: 800; line-height: 20px; white-space: nowrap; text-decoration: none;
   transform: translate(-50%, 12px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s;
 }
 .asub.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
@@ -146,6 +146,11 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
 body[data-reader="sub"] .asub { display: none; }
 /* Bottom bar hidden while reading: the pill drops to the screen edge. */
 body.chrome-hidden .asub { bottom: calc(12px + env(safe-area-inset-bottom)); }
+.asub .nandi { width: 20px; height: 20px; }
+@media (max-width: 479px) {
+  .asub { gap: 4px; }
+  .asub .nandi { width: 16px; height: 16px; }
+}
 
 /* Photo viewer — full-screen, never cropped. Every gesture is handled in mock.js, so the browser must not claim touches. */
 body.lb-open { overflow: hidden; }

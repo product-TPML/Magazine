@@ -37,7 +37,7 @@
     down:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>',
     back:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7M8 12h12"/></svg>',
     save:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1Z"/></svg>',
-    user:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>',
+    user:  '<span class="ri-account" aria-hidden="true"></span>', /* the reader's account icon (mask in reader-chrome.css) */
     menu:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>',
     close: '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
     home:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg>',
@@ -110,7 +110,7 @@
         '<span class="pub-sumy">ವಾರ್ತಾಸೇತು</span>' +
       '</a>';
     var subscribe = '<a class="rhead-sub" href="' + ROOT + 'screens/subscribe-sumy/"><span><i class="nandi" aria-hidden="true"></i><b class="rhead-sub-txt">ಚಂದಾದಾರರಾಗಿ</b></span></a>';
-    var account = '<a class="ricon rhead-account" href="' + ROOT + 'screens/account/" aria-label="ಸೈನ್ ಇನ್ / ನನ್ನ ಪ್ರೊಫೈಲ್"><span class="rhead-account-ico" aria-hidden="true"></span></a>';
+    var account = '<a class="ricon rhead-account" href="' + ROOT + 'screens/account/" aria-label="ಸೈನ್ ಇನ್ / ನನ್ನ ಪ್ರೊಫೈಲ್">' + I.user + '</a>';
     var menuBtn = '<button class="ricon rhead-menu" type="button" aria-label="ಮೆನು ತೆರೆಯಿರಿ" aria-expanded="false" aria-controls="rmenu">' + I.menu + '</button>';
 
     var VIEWS = [
