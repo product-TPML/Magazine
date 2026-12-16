@@ -254,7 +254,8 @@ const GALLERY = { photos: [] };
 })();
 
 // ── Subscribe pill (reader: observePaywall) ───────────────────────────────────
-// Only when the story has a wall on the page; hidden while that wall is on screen (10% visible).
+// Only when the story has a wall on the page; hidden while that wall, or the footer, is on screen
+// (10% visible) so the pill never covers the footer's links.
 (function () {
   const bar = document.getElementById('asub');
   if (!bar) return;
@@ -269,6 +270,8 @@ const GALLERY = { photos: [] };
     update();
   }, { threshold: 0.1 });
   walls.forEach((w) => io.observe(w));
+  const foot = document.querySelector('.foot');
+  if (foot) io.observe(foot);
   window.syncSub = update;
 })();
 
