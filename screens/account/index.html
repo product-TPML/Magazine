@@ -15,25 +15,12 @@
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="sub" data-auth="sub" data-plans="2">
+<body data-reader="sub" data-auth="sub">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Account · /[pub]/account</strong>
     <span class="mockbar-tag">mock</span>
-    <span class="mockbar-group">
-      <span class="lbl">Reader:</span>
-      <button data-reader="sub" class="on" onclick="setReader('sub')">Subscriber</button>
-      <button data-reader="expiring" onclick="setReader('expiring')">Expiring</button>
-      <button data-reader="lapsed" onclick="setReader('lapsed')">Expired</button>
-      <button data-reader="reg" onclick="setReader('reg')">Registered</button>
-      <button data-reader="guest" onclick="setReader('guest')">Guest</button>
-    </span>
-    <span class="mockbar-group">
-      <span class="lbl">Plans:</span>
-      <button data-plans="1" onclick="setPlans('1')">1</button>
-      <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
-    </span>
     <span class="mockbar-group">
       <span class="lbl">Title:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
@@ -51,275 +38,20 @@
   </div>
 
 
+  <!-- PLACEHOLDER: the profile page will follow the Prajavani (PV) and Deccan Herald (DH)
+       profile page design for the most part. To be designed later (see the product
+       team's checklist). The previous dashboard mock is in git history. -->
   <main class="acct">
     <h1 class="acct-h1">ನನ್ನ ಖಾತೆ</h1>
-
-    <!-- ── GUEST (not signed in) ──────────────────────────────────────────── -->
-    <div class="acct-guestwrap">
-      <div class="acct-card acct-guest">
-        <p>ನಿಮ್ಮ ಚಂದಾ, ಅವಧಿ ಮತ್ತು ಖರೀದಿಗಳನ್ನು ನೋಡಲು ಪ್ರವೇಶಿಸಿ.</p>
-        <a class="acct-solid" href="../signin/">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-          ಪ್ರಜಾವಾಣಿ ಖಾತೆಯಿಂದ ಪ್ರವೇಶಿಸಿ
-        </a>
-        <a class="acct-more" href="../flipbook-reader/"><span class="pv pv-su">ಈ ವಾರದ ಸಂಚಿಕೆ ಓದಿ →</span><span class="pv pv-my">ಈ ತಿಂಗಳ ಸಂಚಿಕೆ ಓದಿ →</span></a>
-      </div>
-    </div>
-
-    <!-- ── SIGNED-IN ──────────────────────────────────────────────────────── -->
-    <div class="acct-signed">
-
-      <!-- Success banner after a renew / add-on top-up reloads the page (?done=renew|addon).
-           Shown here in the subscriber state to capture the element. -->
-      <div class="acct-done only-sub" role="status">
-        <span class="ad-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
-        </span>
-        <span class="ad-body"><b>ನವೀಕರಿಸಲಾಗಿದೆ</b><span>ಅವಧಿ 23 ಸೆಪ್ಟೆಂಬರ್ 2027ರವರೆಗೆ</span></span>
-      </div>
-
-      <!-- Subscription status — active (PV-Premium bundle → both titles + sub-via) -->
-      <section class="sub-card only-sub" id="status" aria-label="ನಿಮ್ಮ ಚಂದಾ">
-        <div class="sub-top">
-          <div class="sub-id">
-            <span class="sub-k">ನಿಮ್ಮ ಚಂದಾ</span>
-            <p class="sub-t">ಸುಧಾ + ಮಯೂರ</p>
-            <span class="sub-via">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಮೂಲಕ</span>
-          </div>
-          <div class="sub-days"><b>287</b><span>ದಿನ ಬಾಕಿ</span></div>
-        </div>
-        <div class="sub-bar" role="img" aria-label="287 ದಿನ ಬಾಕಿ"><i style="width:79%"></i></div>
-        <div class="sub-until">
-          <span>23 ಸೆಪ್ಟೆಂಬರ್ 2027ರವರೆಗೆ · ಸ್ವಯಂ-ನವೀಕರಣ ಇಲ್ಲ</span>
-          <a class="sub-renew" href="#renew">ನವೀಕರಿಸಿ</a>
-        </div>
-        <p class="sub-remind">ಅವಧಿ ಮುಗಿಯುವ 30, 7 ಮತ್ತು 0 ದಿನ ಮೊದಲು ನಾವು ಸಂದೇಶ ಮತ್ತು ಇಮೇಲ್ ಮೂಲಕ ನೆನಪಿಸುತ್ತೇವೆ.</p>
-      </section>
-
-      <!-- Subscription status — expiring soon (single title, T-7 warning) -->
-      <section class="sub-card only-expiring" id="status-exp" aria-label="ನಿಮ್ಮ ಚಂದಾ">
-        <div class="sub-top">
-          <div class="sub-id">
-            <span class="sub-k">ನಿಮ್ಮ ಚಂದಾ</span>
-            <p class="sub-t"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span></p>
-            <span class="sub-expchip">ಅವಧಿ ಮುಗಿಯುತ್ತಿದೆ</span>
-          </div>
-          <div class="sub-days"><b>7</b><span>ದಿನ ಬಾಕಿ</span></div>
-        </div>
-        <div class="sub-bar" role="img" aria-label="7 ದಿನ ಬಾಕಿ"><i style="width:9%"></i></div>
-        <div class="sub-until">
-          <span>ಜನವರಿ 4, 2027ರಂದು ಮುಗಿಯುತ್ತದೆ · ಸ್ವಯಂ-ನವೀಕರಣ ಇಲ್ಲ</span>
-        </div>
-        <a class="sub-renew-btn" href="#renew">ಈಗ ನವೀಕರಿಸಿ <span aria-hidden="true">→</span></a>
-        <p class="sub-remind">ಅವಧಿ ಮುಗಿಯಲು 7 ದಿನ — ಸಂದೇಶ ಮತ್ತು ಇಮೇಲ್ ಮೂಲಕ ನೆನಪಿಸಿದ್ದೇವೆ. ಈಗ ನವೀಕರಿಸಿದರೆ 7 ದಿನ ಸೇರುತ್ತದೆ, ನಷ್ಟವಿಲ್ಲ.</p>
-      </section>
-
-      <!-- Subscription status — registered (no subscription) and expired. Expired
-           subscribers are treated exactly like non-subscribers: the plan cards.
-           Plan names and prices are placeholders until business decides. -->
-      <section class="rpay only-reg only-lapsed" id="status-plans" aria-label="ನಿಮ್ಮ ಚಂದಾ">
-        <span class="rpay-chip only-lapsed">ಅವಧಿ ಮುಗಿದಿದೆ</span>
-        <h2 class="rpay-title only-reg">ನೀವು ಇನ್ನೂ ಚಂದಾದಾರರಲ್ಲ</h2>
-        <h2 class="rpay-title only-lapsed"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span> · ನಿಮ್ಮ ಚಂದಾ</h2>
-        <p class="rpay-lede only-lapsed">11 ನವೆಂಬರ್ 2026ರಂದು ಮುಗಿಯಿತು · ನವೀಕರಿಸಿದರೆ ಎಲ್ಲವೂ ಹಿಂತಿರುಗುತ್ತದೆ</p>
-        <p class="rpay-lede only-reg">ಹಿಂದಿನ ಸಂಚಿಕೆಗಳಿಗೆ ಚಂದಾ ಬೇಕು.</p>
-        <ul class="rpay-benefits rpay-benefits--icons"><li class="rb-stories">ಎಲ್ಲಾ ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು</li><li class="rb-epaper">ಹಿಂದಿನ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಇ-ಆವೃತ್ತಿ</li><li class="rb-adlite">ಜಾಹೀರಾತು - ಲೈಟ್ ಅನುಭವ</li></ul>
-        <div class="rpay-plans">
-          <div class="rplan rplan--best">
-            <span class="rplan-badge">ಹೆಚ್ಚು ಉಳಿತಾಯ</span>
-            <span class="rplan-name">ವಾರ್ಷಿಕ ಚಂದಾ</span>
-            <span class="rplan-price">₹999 <small>/ ವರ್ಷ</small></span>
-            <span class="rplan-note">ತಿಂಗಳಿಗೆ ಕೇವಲ ₹83 · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
-            <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
-          </div>
-          <div class="rplan rplan--second">
-            <span class="rplan-name">ಮಾಸಿಕ ಚಂದಾ</span>
-            <span class="rplan-price">₹99 <small>/ ತಿಂಗಳು</small></span>
-            <span class="rplan-note">ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಿ</span>
-            <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
-          </div>
-        </div>
-        <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
-      </section>
-
-      <!-- Renew payment (AccountPay · review step) — shown when expiring (and on
-           ?renew=1 for an active subscriber). Server re-prices. -->
-      <section class="acct-card renew only-expiring" id="renew">
-        <h2 class="acct-h2">ನವೀಕರಿಸಿ</h2>
-        <div class="mp-review">
-          <div class="ck-promo">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.82z" /><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none" /></svg>
-            <input class="ck-promo-in" placeholder="ಪ್ರೊಮೊ ಕೋಡ್" aria-label="ಪ್ರೊಮೊ ಕೋಡ್" />
-            <button class="ck-promo-apply" type="button">ಅನ್ವಯಿಸಿ</button>
-          </div>
-          <div class="ck-breakdown">
-            <div class="ck-bd-row"><span>ಉಪಮೊತ್ತ</span><span>₹599</span></div>
-            <div class="ck-bd-rule" aria-hidden="true"></div>
-            <div class="ck-bd-total"><span>ಒಟ್ಟು</span><b>₹599</b></div>
-          </div>
-          <button class="mp-cta" type="button">₹599 ಪಾವತಿಸಿ</button>
-          <button class="mp-cancel" type="button">ರದ್ದುಗೊಳಿಸಿ</button>
-        </div>
-      </section>
-
-      <!-- ── Account menu — grouped rows (icon · title · small description) ── -->
-      <nav class="amenu" aria-label="ಖಾತೆ">
-        <div class="amenu-row" role="group">
-          <span class="amenu-ico"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg></span>
-          <span class="amenu-txt"><strong>ಪ್ರೊಫೈಲ್</strong><small class="notranslate" translate="no">ಮೊಬೈಲ್ OTP · Google</small></span>
-        </div>
-        <a class="amenu-row" href="#saved">
-          <span class="amenu-ico"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1Z"/></svg></span>
-          <span class="amenu-txt"><strong>ಉಳಿಸಿದ ಲೇಖನಗಳು</strong><small>ನೀವು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಲೇಖನಗಳು</small></span>
-          <span class="amenu-go" aria-hidden="true">›</span>
-        </a>
-        <a class="amenu-row" href="../receipts/">
-          <span class="amenu-ico"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-3-2-3 2-3-2-3 2V3.5ZM9 8.5h6M9 12.5h6"/></svg></span>
-          <span class="amenu-txt"><strong>ರಸೀದಿಗಳು</strong><small>ರಸೀದಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</small></span>
-          <span class="amenu-go" aria-hidden="true">›</span>
-        </a>
-        <a class="amenu-row" href="../privacy/">
-          <span class="amenu-ico"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-          <span class="amenu-txt"><strong>ಗೌಪ್ಯತೆ</strong><small>ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂವಹನ</small></span>
-          <span class="amenu-go" aria-hidden="true">›</span>
-        </a>
-        <a class="amenu-row" href="../home/">
-          <span class="amenu-ico"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1H10M15 8l4 4-4 4M19 12H9.5"/></svg></span>
-          <span class="amenu-txt"><strong>ನಿರ್ಗಮಿಸಿ</strong><small>ಈ ಸಾಧನದಿಂದ ಸೈನ್ ಔಟ್</small></span>
-        </a>
+    <section class="acct-todo" aria-labelledby="acct-todo-h">
+      <h2 class="acct-todo-h" id="acct-todo-h">ಈ ಪುಟದ ವಿನ್ಯಾಸ ಬರಲಿದೆ</h2>
+      <p class="acct-todo-p">ಪ್ರೊಫೈಲ್ ಪುಟವು ಹೆಚ್ಚಿನ ಮಟ್ಟಿಗೆ ಪ್ರಜಾವಾಣಿ ಮತ್ತು ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಪ್ರೊಫೈಲ್ ಪುಟಗಳ ವಿನ್ಯಾಸವನ್ನೇ ಅನುಸರಿಸುತ್ತದೆ.</p>
+      <p class="acct-todo-note" lang="en">Placeholder. The profile page will match the Prajavani (PV) and Deccan Herald (DH) profile page design for the most part; it will be designed later. It will cover subscription status and renewal, saved articles, purchased editions, sign-in and devices, receipts and privacy.</p>
+      <nav class="acct-todo-links" aria-label="ಖಾತೆ">
+        <a class="btn btn--ghost" href="../receipts/">ರಸೀದಿಗಳು</a>
+        <a class="btn btn--ghost" href="../privacy/">ಗೌಪ್ಯತೆ</a>
       </nav>
-
-      <!-- Continue reading (ReadingNow) — REAL in-progress reads only -->
-      <h2 class="rlist-h">ಓದುತ್ತಿರುವುದು</h2>
-      <div class="alist">
-        <a class="rrow" href="../article-paywall/">
-          <span class="rrow-copy"><strong>ನಲವತ್ತರ ಮನ್ವಂತರ</strong><small>ಸುಧಾ · 17 ಡಿಸೆಂಬರ್ · ಇಂದು</small></span>
-          <span class="rrow-meta">62%</span>
-        </a>
-        <a class="rrow" href="../edition/">
-          <span class="rrow-copy"><strong>ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ!</strong><small>ಸುಧಾ · 17 ಡಿಸೆಂಬರ್</small></span>
-          <span class="rrow-meta">31%</span>
-        </a>
-        <a class="rrow" href="../edition/">
-          <span class="rrow-copy"><strong>ಕಲಾಡಿಯ ಪುನರುತ್ಥಾನದ ಮಿಡಿಯುವ ಕಥನ</strong><small>ಸುಧಾ · 17 ಡಿಸೆಂಬರ್</small></span>
-          <span class="rrow-meta">ಮುಗಿದಿದೆ</span>
-        </a>
-      </div>
-
-      <!-- Saved articles (SavedShelf · preview, expands to whole list w/ remove) -->
-      <section id="saved" aria-label="ಉಳಿಸಿದ ಲೇಖನಗಳು">
-        <div class="alist-head">
-          <h2 class="rlist-h">ಉಳಿಸಿದ ಲೇಖನಗಳು</h2>
-          <button class="dc-all" type="button" onclick="toggleSaved(this)">ಎಲ್ಲಾ 7 <span aria-hidden="true">→</span></button>
-        </div>
-        <ul class="alist sv-list">
-          <li class="sv-li">
-            <a class="rrow" href="../article-paywall/">
-              <img class="rrow-thumb" src="img/sv1.jpg" alt="" />
-              <span class="rrow-copy"><strong>ಗಗನಸಖಿಯಲ್ಲ, ಲಾರಿ ಚಾಲಕಿ</strong><small>ಸುಧಾ · ಪುಟ 62</small></span>
-            </a>
-            <button class="sv-x" type="button" aria-label="ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ" title="ತೆಗೆಯಿರಿ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          </li>
-          <li class="sv-li">
-            <a class="rrow" href="../edition/">
-              <img class="rrow-thumb" src="img/sv2.jpg" alt="" />
-              <span class="rrow-copy"><strong>ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಟಾ ಪಾಸ್‌</strong><small>ಸುಧಾ · 3 ಡಿಸೆಂಬರ್</small></span>
-            </a>
-            <button class="sv-x" type="button" aria-label="ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ" title="ತೆಗೆಯಿರಿ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          </li>
-          <li class="sv-li">
-            <a class="rrow" href="../edition/">
-              <img class="rrow-thumb" src="img/sv3.jpg" alt="" />
-              <span class="rrow-copy"><strong>ಸೌಂದರ್ಯ ಹೆಣ್ಣಿಗೆ ಶಾಪವಾಗಿ ಕಾಡುವುದೇ ಸತ್ಯ</strong><small>ಸುಧಾ · ಧಾರಾವಾಹಿ</small></span>
-            </a>
-            <button class="sv-x" type="button" aria-label="ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ" title="ತೆಗೆಯಿರಿ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          </li>
-          <!-- rows 4–7 reveal when "ಎಲ್ಲಾ 7 →" is expanded; a couple have no image
-               (▤ placeholder), as the real shelf renders. -->
-          <li class="sv-li sv-extra">
-            <a class="rrow" href="../edition/">
-              <img class="rrow-thumb" src="img/sv2.jpg" alt="" />
-              <span class="rrow-copy"><strong>ಮಳೆಕಾಡಿನ ನಡುವೆ ಒಂದು ರಾತ್ರಿ</strong><small>ಮಯೂರ · ಅಕ್ಟೋಬರ್</small></span>
-            </a>
-            <button class="sv-x" type="button" aria-label="ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ" title="ತೆಗೆಯಿರಿ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          </li>
-          <li class="sv-li sv-extra">
-            <a class="rrow" href="../edition/">
-              <span class="rrow-thumb sv-ph" aria-hidden="true">▤</span>
-              <span class="rrow-copy"><strong>ಅಜ್ಜಿಯ ಅಡುಗೆ ಮನೆಯ ನೆನಪು</strong><small>ಸುಧಾ · ಪುಟ 34</small></span>
-            </a>
-            <button class="sv-x" type="button" aria-label="ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ" title="ತೆಗೆಯಿರಿ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          </li>
-          <li class="sv-li sv-extra">
-            <a class="rrow" href="../edition/">
-              <img class="rrow-thumb" src="img/sv1.jpg" alt="" />
-              <span class="rrow-copy"><strong>ಬೆಟ್ಟದ ಊರಿನ ಶಾಲೆಗೆ ಬೆಳಕು</strong><small>ಮಯೂರ · ಸೆಪ್ಟೆಂಬರ್</small></span>
-            </a>
-            <button class="sv-x" type="button" aria-label="ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ" title="ತೆಗೆಯಿರಿ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          </li>
-          <li class="sv-li sv-extra">
-            <a class="rrow" href="../edition/">
-              <span class="rrow-thumb sv-ph" aria-hidden="true">▤</span>
-              <span class="rrow-copy"><strong>ಕಡಲ ತೀರದ ಮೀನುಗಾರರ ಬದುಕು</strong><small>ಸುಧಾ · ಧಾರಾವಾಹಿ</small></span>
-            </a>
-            <button class="sv-x" type="button" aria-label="ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ" title="ತೆಗೆಯಿರಿ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Issues bought (permanent single-issue receipts) -->
-      <h2 class="rlist-h">ಖರೀದಿಸಿದ ಸಂಚಿಕೆಗಳು · ಶಾಶ್ವತ</h2>
-      <div class="alist">
-        <div class="rrow"><span class="rrow-copy"><strong>ಸುಧಾ</strong><small>26 ನವೆಂಬರ್ 2026</small></span><span class="rrow-meta">₹25</span></div>
-        <div class="rrow"><span class="rrow-copy"><strong>ಮಯೂರ</strong><small>ನವೆಂಬರ್ 2026</small></span><span class="rrow-meta">₹40</span></div>
-      </div>
-      <p class="ib-note">ಶಾಶ್ವತವಾಗಿ ನಿಮ್ಮದು — ಚಂದಾ ಮುಗಿದರೂ ಉಳಿಯುತ್ತದೆ</p>
-
-      <!-- Access & devices (Devices.tsx — compact summary expands to evict/cap list) -->
-      <h2 class="rlist-h">ಪ್ರವೇಶ ಮತ್ತು ಸಾಧನಗಳು</h2>
-      <section class="acct-card si-devices">
-        <p class="si-methods notranslate" translate="no">ಮೊಬೈಲ್ OTP · Google</p>
-        <!-- compact: one-line summary with a "ನೋಡಿ" toggle -->
-        <div class="dv dv-compact">
-          <button class="dv-summary" type="button" onclick="toggleDevices(this)" aria-expanded="false">
-            <span>3 ಸಾಧನಗಳಲ್ಲಿ ಸೈನ್ ಇನ್</span>
-            <span class="dv-view">ನೋಡಿ</span>
-          </button>
-        </div>
-        <!-- expanded: the actionable session list + "sign out other devices" -->
-        <div class="dv dv-expanded">
-          <ul class="dv-list">
-            <li class="dv-row">
-              <span class="dv-main">
-                <span class="dv-dev">Chrome · Windows<span class="dv-here"> · ಈ ಸಾಧನ</span></span>
-                <span class="dv-sub">ಪ್ರಜಾವಾಣಿ · India · ಕೊನೆಯ ಬಳಕೆ 12 Dec, 9:14 am</span>
-              </span>
-            </li>
-            <li class="dv-row">
-              <span class="dv-main">
-                <span class="dv-dev">Safari · iPhone</span>
-                <span class="dv-sub">OTP · India · ಕೊನೆಯ ಬಳಕೆ 10 Dec, 7:02 pm</span>
-              </span>
-              <button class="dv-out" type="button">ನಿರ್ಗಮಿಸಿ</button>
-            </li>
-            <li class="dv-row">
-              <span class="dv-main">
-                <span class="dv-dev">Chrome · Android</span>
-                <span class="dv-sub">ಖರೀದಿ · India · ಕೊನೆಯ ಬಳಕೆ 3 Dec, 4:30 pm</span>
-              </span>
-              <button class="dv-out" type="button">ನಿರ್ಗಮಿಸಿ</button>
-            </li>
-          </ul>
-          <button class="dv-others" type="button">ಇತರ ಸಾಧನಗಳಿಂದ ನಿರ್ಗಮಿಸಿ</button>
-        </div>
-      </section>
-
-      <!-- Greyed identifiers -->
-      <div class="idfoot">
-        <span class="idf-item"><span class="idf-k">Account ID</span><span class="idf-v notranslate" translate="no">a3f1c9e2-7b40-4d18-9a6f-2e0c15d8b934</span></span>
-        <span class="idf-item"><span class="idf-k">Login ID</span><span class="idf-v notranslate" translate="no">pv|supertokens|8821f4</span></span>
-      </div>
-    </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -357,18 +89,6 @@
   </footer>
 
   <script>
-    function setReader(r) {
-      document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === r));
-      document.body.setAttribute('data-reader', r);
-      // the header's Subscribe button hides for any active subscriber (sub, expiring)
-      if (r === 'sub' || r === 'expiring') document.body.setAttribute('data-auth', 'sub');
-      else document.body.removeAttribute('data-auth');
-    }
-    // Plan cards: one plan or two (placeholders until business decides).
-    function setPlans(count) {
-      document.querySelectorAll('.mockbar [data-plans]').forEach((b) => b.classList.toggle('on', b.dataset.plans === count));
-      document.body.setAttribute('data-plans', count);
-    }
     function setPub(pub) {
       document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
       document.documentElement.setAttribute('data-pub', pub);
@@ -377,18 +97,6 @@
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
-    }
-    // Devices "ನೋಡಿ" — reveal the full actionable session list (production expands in place).
-    function toggleDevices(btn) {
-      const wrap = btn.closest('.si-devices');
-      wrap.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
-    }
-    // Saved "ಎಲ್ಲಾ N →" ⇄ "ಕಡಿಮೆ" — expand/collapse the whole list + remove controls.
-    function toggleSaved(btn) {
-      const sec = btn.closest('#saved');
-      const open = sec.classList.toggle('saved-open');
-      btn.innerHTML = open ? 'ಕಡಿಮೆ' : 'ಎಲ್ಲಾ 7 <span aria-hidden="true">→</span>';
     }
   </script>
   <script src="../../reader-chrome.js"></script>
