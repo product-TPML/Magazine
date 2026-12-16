@@ -53,7 +53,7 @@
 .hhero-story:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 /* Continue from the saved page — a quiet underlined link under Read now (reader .home-continue). */
 .hhero-continue {
-  justify-self: start; display: inline-flex; align-items: center; min-height: 44px;
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: -8px; /* tap area tucks into the gap below Read now */
   color: var(--bar-ink); font-family: var(--sans); font-size: 13.12px; text-decoration: underline; text-underline-offset: .18em;
 }
 .hhero-continue[hidden] { display: none; }
@@ -122,7 +122,7 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
   .hhero-eyebrow { font-size: 16px; }
   .hhero-title { font-size: 44px; }
   .hhero-read { min-width: 256px; min-height: 56px; font-size: 17.5px; }
-  .hhero-continue { font-size: 15.2px; }
+  .hhero-continue { margin-top: -14px; font-size: 15.2px; }
   .hshelf { grid-area: shelf; }
   .hcarousel { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-inline: 0; padding: 0; overflow: visible; }
   .hed { gap: 8px; padding: 8px; }
