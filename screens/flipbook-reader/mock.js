@@ -515,13 +515,13 @@ document.addEventListener('keydown', (e) => {
 
 // Panels (contents, stories, pages) — same shell as the menu.
 (function () {
-  let panel = null, opener = null;
-  const close = () => { if (!panel) return; panel.hidden = true; if (opener) opener.focus(); panel = null; };
+  // Focus trap, inert page and focus return come from rPanel (reader-chrome.js); Escape is handled there too.
+  const close = () => window.rPanel.hide();
   document.addEventListener('click', (e) => {
     const open = e.target.closest('[data-open-panel]');
     if (open) {
-      opener = open; panel = document.getElementById(open.dataset.openPanel); panel.hidden = false;
-      const first = panel.querySelector('.is-current, .rrow, input'); if (first) { first.focus(); first.scrollIntoView({ block: 'nearest' }); }
+      const panel = document.getElementById(open.dataset.openPanel);
+      window.rPanel.show(panel, open, panel.querySelector('.is-current, .rrow, input'));
       return;
     }
     const go = e.target.closest('[data-go]');
@@ -529,7 +529,6 @@ document.addEventListener('keydown', (e) => {
     if (e.target.closest('.mv-scrub-go')) { goTo(Number($('#mv-scrub-range').value)); close(); return; }
     if (e.target.closest('[data-close-panel]')) close();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   // The slider only picks a page: it highlights the thumbnail and scrolls it into view; Enter (or ಹೋಗಿ) goes there.
   $('#mv-scrub-range').addEventListener('input', (e) => {
     $('#mv-scrub-out').textContent = e.target.value;

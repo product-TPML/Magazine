@@ -75,6 +75,7 @@ Zoom is in place on the reader page (− / reset / + and the `+` `-` keys), not 
 | D2 | **Receipts list** | — | su, my | ✅ | `/[pub]/account/receipts.astro` → `screens/receipts/` |
 | D3 | **Receipt detail** | — | su, my | ✅ | `/[pub]/account/receipts/[id].astro` → `screens/receipt/` |
 | D4 | **Privacy centre** | — | su, my | ✅ | `/[pub]/account/privacy.astro`, `/[pub]/privacy.astro`, `PrivacyCenter.tsx` → `screens/privacy/` — built; not on the gallery index |
+| D6 | **Saved articles** | — | su, my | placeholder | `/[pub]/saved` — page to be designed later → `screens/saved/` |
 | D5 | **Sign-in** | phone-OTP · email-OTP · google | house | ✅ | `/[pub]/login.astro`, `/auth/login` — surrounds the `<tpml-auth>` component (its **internals are off-limits**) → `screens/signin/` |
 
 **D1 account islands** (each a distinct module in the dashboard): `ReadingNow` ·

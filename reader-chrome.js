@@ -19,6 +19,14 @@
 (function () {
   'use strict';
 
+  // Dark mode is remembered on the device (reader: state.theme). Applied here, as early as
+  // this script runs, so every screen paints in the saved theme. Mockbar "System" clears it.
+  var THEME_KEY = 'vs-theme';
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+  } catch (e) {}
+
   var BRAND = { su: 'ಸುಧಾ', my: 'ಮಯೂರ', sumy: 'ವಾರ್ತಾಸೇತು' };
   var ROOT = (function () {
     var s = document.currentScript && document.currentScript.getAttribute('src');
@@ -35,6 +43,7 @@
     home:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg>',
     find:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
     faq:   '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8h.01"/></svg>',
+    sun:   '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>',
     moon:  '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.6 6.6 0 0 0 10 10Z"/></svg>'
   };
 
@@ -44,6 +53,46 @@
     var forced = document.documentElement.getAttribute('data-theme');
     return forced ? forced === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
+
+  // Open panels (menu, editions, the magazine view's contents / stories / pages): focus stays inside
+  // (Tab wraps), the rest of the page is inert while one is open, and focus returns to the trigger on close
+  // (reader: app.js panel keydown, panels.js renderPanel). Screens call rPanel.show(host, trigger) / rPanel.hide().
+  var openPanel = null;
+  var rPanel = window.rPanel = {
+    show: function (host, trigger, focusEl) {
+      if (openPanel) rPanel.hide();
+      var inerted = [];
+      Array.prototype.forEach.call(document.body.children, function (n) {
+        if (n === host || n.tagName === 'SCRIPT' || n.classList.contains('mockbar') || n.classList.contains('rtoast') || n.classList.contains('roffline') || n.inert) return;
+        n.inert = true; inerted.push(n);
+      });
+      host.hidden = false;
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+      openPanel = { host: host, trigger: trigger, inerted: inerted };
+      var first = focusEl || host.querySelector('.rmenu a[href], .rmenu button');
+      if (first) { first.focus(); if (first.scrollIntoView) first.scrollIntoView({ block: 'nearest' }); }
+    },
+    hide: function () {
+      if (!openPanel) return;
+      var p = openPanel; openPanel = null;
+      p.host.hidden = true;
+      p.inerted.forEach(function (n) { n.inert = false; });
+      if (p.trigger) { p.trigger.setAttribute('aria-expanded', 'false'); p.trigger.focus(); }
+    },
+    isOpen: function () { return !!openPanel; }
+  };
+  document.addEventListener('keydown', function (e) {
+    if (!openPanel) return;
+    if (e.key === 'Escape') { rPanel.hide(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(openPanel.host.querySelectorAll('.rmenu a[href], .rmenu button, .rmenu input, .rmenu select, .rmenu [tabindex]:not([tabindex="-1"])'),
+      function (n) { return !n.disabled && !n.hidden && n.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!openPanel.host.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   function build() {
     if (document.querySelector('.rhead')) return;
@@ -90,6 +139,9 @@
     var row2 = function (href, icon, strong, small) {
       return '<a class="rmenu-row" href="' + href + '"><span class="rmenu-ico">' + icon + '</span><span><strong>' + strong + '</strong><small>' + small + '</small></span></a>';
     };
+    var tile = function (href, icon, label) {
+      return '<a class="rmenu-tile" href="' + href + '"><span class="rmenu-tile-ico">' + icon + '</span><strong>' + label + '</strong></a>';
+    };
     var menu = el(
       '<div class="rmenu-host" id="rmenu" hidden>' +
         '<div class="rmenu-scrim" data-close></div>' +
@@ -97,14 +149,16 @@
           '<div class="rmenu-head"><h2 id="rmenu-title">ಮೆನು</h2>' +
             '<button class="ricon" type="button" data-close aria-label="ಮೆನು ಮುಚ್ಚಿ">' + I.close + '</button></div>' +
           '<div class="rmenu-body">' +
-            row2('https://www.prajavani.net/', I.home, 'ಪ್ರಜಾವಾಣಿ ಮುಖ್ಯಪುಟಕ್ಕೆ', 'ಪ್ರಜಾವಾಣಿ ಮುಖ್ಯಪುಟ') +
-            row2(ROOT + 'screens/search/', I.find, 'ಹುಡುಕಿ', 'ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಹುಡುಕಿ') +
+            '<div class="rmenu-top">' +
+              tile('https://www.prajavani.net/', I.home, 'ಪ್ರಜಾವಾಣಿ ಮುಖ್ಯಪುಟಕ್ಕೆ') +
+              tile(ROOT + 'screens/search/', I.find, 'ಹುಡುಕಿ') +
+            '</div>' +
             '<div class="rmenu-sep"></div>' +
             row2(ROOT + 'screens/signin/', I.user, 'ಸೈನ್ ಇನ್', 'ನನ್ನ ಪ್ರೊಫೈಲ್') +
-            row2(ROOT + 'screens/account/', I.save, 'ಉಳಿಸಿದ ಲೇಖನಗಳು', 'ನೀವು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಲೇಖನಗಳು') +
+            row2(ROOT + 'screens/saved/', I.save, 'ಉಳಿಸಿದ ಲೇಖನಗಳು', 'ನೀವು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಲೇಖನಗಳು') +
             row2(ROOT + 'screens/about/', I.faq, 'ಪ್ರಶ್ನೋತ್ತರಗಳು', 'ಬೆಂಬಲ ಮತ್ತು ಸಂಪರ್ಕ ಮಾಹಿತಿ') +
             '<button class="rmenu-row rmenu-theme" type="button" role="switch" aria-checked="false">' +
-              '<span class="rmenu-ico">' + I.moon + '</span><span><strong>ಡಾರ್ಕ್ ಮೋಡ್</strong><small>ಗಾಢ ಬಣ್ಣಗಳನ್ನು ಬಳಸಿ</small></span>' +
+              '<span class="rmenu-ico rmenu-theme-ico">' + I.moon + '</span><span><strong>ಡಾರ್ಕ್ ಮೋಡ್</strong><small>ಗಾಢ ಬಣ್ಣಗಳನ್ನು ಬಳಸಿ</small></span>' +
               '<span class="rmenu-switch" aria-hidden="true"></span></button>' +
           '</div>' +
         '</div>' +
@@ -116,18 +170,30 @@
 
     var openBtn = head.querySelector('.rhead-menu');
     var theme = menu.querySelector('.rmenu-theme');
-    function syncTheme() { theme.setAttribute('aria-checked', String(isDark())); }
-    function open() { syncTheme(); menu.hidden = false; openBtn.setAttribute('aria-expanded', 'true'); menu.querySelector('.rmenu-row').focus(); }
-    function close() { if (menu.hidden) return; menu.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus(); }
-    openBtn.addEventListener('click', open);
-    menu.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    // Icon: sun while dark mode is on, moon while off (product decision; the reader's panels.js picks them the other way round).
+    function syncTheme() {
+      var dark = isDark();
+      theme.setAttribute('aria-checked', String(dark));
+      theme.querySelector('.rmenu-theme-ico').innerHTML = dark ? I.sun : I.moon;
+      var forced = document.documentElement.getAttribute('data-theme');
+      document.querySelectorAll('.mockbar [data-theme]').forEach(function (b) { b.classList.toggle('on', b.dataset.theme === (forced || 'system')); });
+    }
+    openBtn.addEventListener('click', function () { syncTheme(); rPanel.show(menu, openBtn, menu.querySelector('.rmenu-tile')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) rPanel.hide(); });
     theme.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      document.querySelectorAll('.mockbar [data-theme]').forEach(function (b) { b.classList.toggle('on', b.dataset.theme === next); });
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       syncTheme();
     });
+    // Mockbar theme buttons: remember light / dark; System forgets it. (The screens' own setTheme sets the attribute.)
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.mockbar [data-theme]');
+      if (!b) return;
+      try { if (b.dataset.theme === 'system') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, b.dataset.theme); } catch (er) {}
+      setTimeout(syncTheme);
+    });
+    syncTheme();
 
     // Editions panel (as in the reader): every edition of the current brand from
     // VSEdition.catalog(), 2 columns (4 from 768px). Opens from the header picker and from
@@ -164,22 +230,12 @@
             '<strong>' + c.label + '</strong><small>' + info + '</small></a>';
         }).join('');
       };
-      var edTrigger = null;
-      var edOpen = function (trigger) {
-        fillEds(); edTrigger = trigger || edBtn;
-        eds.hidden = false; if (edTrigger) edTrigger.setAttribute('aria-expanded', 'true');
-        eds.querySelector('.red-card').focus();
-      };
-      var edClose = function () {
-        if (eds.hidden) return; eds.hidden = true;
-        if (edTrigger) { edTrigger.setAttribute('aria-expanded', 'false'); edTrigger.focus(); }
-      };
+      var edOpen = function (trigger) { fillEds(); rPanel.show(eds, trigger || edBtn, eds.querySelector('.red-card')); };
       document.addEventListener('click', function (e) {
         var t = e.target.closest('[data-open-editions]');
         if (t) { e.preventDefault(); edOpen(t); }
       });
-      eds.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) edClose(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') edClose(); });
+      eds.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) rPanel.hide(); });
       new MutationObserver(syncEd).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pub'] });
       addEventListener('resize', syncEd);
       syncEd();

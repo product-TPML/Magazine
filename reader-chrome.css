@@ -111,9 +111,18 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
 .rmenu-row strong { display: block; font-size: 16px; font-weight: 600; }
 .rmenu-row small { display: block; font-size: 13px; color: var(--muted); }
 .rmenu-ico { display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: var(--accent); }
+.rmenu-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 4px 0 8px; }
+.rmenu-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; padding: 12px 8px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); text-align: center; text-decoration: none; font-family: var(--sans);
+}
+.rmenu-tile:hover { background: var(--tint); }
+.rmenu-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rmenu-tile-ico { display: grid; place-items: center; color: var(--accent); }
+.rmenu-tile strong { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
 .rmenu-sep { height: 1px; margin: 8px; background: var(--line); }
-.rmenu-switch { position: relative; flex: 0 0 auto; width: 44px; height: 26px; margin-left: auto; border-radius: 999px; background: var(--line); transition: background .2s; }
-.rmenu-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.rmenu-switch { position: relative; flex: 0 0 auto; width: 44px; height: 26px; margin-left: auto; border-radius: 999px; background: var(--line); transition: background .16s ease; }
+.rmenu-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .16s ease; }
 .rmenu-theme[aria-checked="true"] .rmenu-switch { background: var(--fill); }
 .rmenu-theme[aria-checked="true"] .rmenu-switch::after { transform: translateX(18px); }
 @media (prefers-reduced-motion: reduce) { .rmenu-switch, .rmenu-switch::after, .rhead, .rbar { transition: none; } }
