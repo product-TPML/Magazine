@@ -181,9 +181,9 @@ body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text)
 .rplan-note { font-family: var(--sans); font-size: 13px; opacity: .85; }
 .rpay-cta, .rplan-cta {
   display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 6px; padding: 0 16px;
-  border: 0; border-radius: var(--r-sm); background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to));
+  border-radius: var(--r-sm); background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to));
   color: var(--cta-gold-ink); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
-  box-shadow: inset 0 -2px 0 var(--cta-gold-shadow);
+  border: 1px solid var(--cta-gold-line); border-bottom: 3px solid var(--cta-gold-shadow); /* every gold button: as the header Subscribe button */
 }
 .rplan-cta::before, .rpay-cta--sub::before {
   content: ""; width: 20px; height: 20px; background-color: currentColor;
