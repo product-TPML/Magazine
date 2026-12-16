@@ -63,7 +63,6 @@ function syncHero() {
     if (!a || V.editionFor(document.documentElement.getAttribute('data-pub') || 'su') !== key) return;
     story.href = '../article-paywall/?ed=' + key + '&id=' + a.id;
     story.querySelector('.hhero-hl').textContent = a.title;
-    story.querySelector('.hhero-by').textContent = [a.byline, 'ಪುಟ ' + a.page].filter(Boolean).join(' · ');
     story.hidden = false;
   }).catch(() => {});
   // Reader wording per brand (js/home.js, js/article.js paywallCopy).

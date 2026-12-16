@@ -58,7 +58,6 @@
 }
 .hhero-k { color: var(--cta-gold-text); font-family: var(--display); font-size: 12px; font-weight: 600; }
 .hhero-hl { font-family: var(--headline); font-size: 15px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hhero-by { font-family: var(--sans); font-size: 12px; opacity: .85; }
 .hhero-link:hover .hhero-hl { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--cta-gold-text); }
 .hhero-link:focus-visible, .hhero-read:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 
