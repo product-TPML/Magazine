@@ -375,6 +375,13 @@ function renderArticle(key, ed, a) {
     + (p.caption ? '<figcaption>' + esc(p.caption) + '</figcaption>' : '') + (p.credit ? '<small class="acredit">' + esc(p.credit) + '</small>' : '');
   $('#a-hero').hidden = !hero;
   $('#a-hero').innerHTML = hero ? inner(hero, 0) : '';
+  // As in the reader: the blurred photo behind the caption, and a portrait hero flagged so it stays in the column from 768px.
+  if (hero) {
+    $('#a-hero').style.setProperty('--photo', "url('" + hero.src + "')");
+    const img = $('#a-hero img');
+    const portrait = () => $('#a-hero').classList.toggle('is-portrait', img.naturalHeight > img.naturalWidth);
+    if (img.complete) portrait(); else img.addEventListener('load', portrait, { once: true });
+  }
   $('.ahead').classList.toggle('ahead--hero', !!hero);
   $('#a-gallery').hidden = rest.length === 0;
   $('#a-track').innerHTML = rest.map((p, i) => '<figure class="aphoto" style="--photo:url(\'' + p.src + '\')">' + inner(p, i + 1) + '</figure>').join('');

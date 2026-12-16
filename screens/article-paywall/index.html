@@ -82,9 +82,9 @@
           <a class="btn btn--ghost aerr-back" id="a-err-back" href="../flipbook-reader/">ಪುಟಗಳಿಗೆ ಹಿಂತಿರುಗಿ</a>
         </div>
       </div>
-      <!-- Header: the first photo is the hero (phones: above the title; from 1024px: left, title on the right). Filled by mock.js; never cropped. -->
+      <!-- Header, as in the reader: the title band, then the first photo as the hero, full width on a dark ground
+           (from 1024px: hero left, band right). Filled by mock.js; never cropped. -->
       <header class="ahead">
-        <figure class="ahero" id="a-hero" hidden></figure>
         <div class="ahead-band">
           <span class="akicker" id="a-kicker"></span>
           <h1 class="ahl" id="a-hl"></h1>
@@ -94,6 +94,7 @@
             <span id="a-page-t"></span>
           </a>
         </div>
+        <figure class="ahero" id="a-hero" hidden></figure>
       </header>
 
       <!-- Gallery: the photos after the hero, under a heading with a position count. Hidden when there are none. -->
@@ -223,6 +224,9 @@
     <button class="rbar-btn" id="a-larger" type="button" onclick="stepText(1)"><span class="rbar-glyph" aria-hidden="true">ಅ+</span><span>ದೊಡ್ಡದು</span></button>
     <button class="rbar-btn" type="button" onclick="shareArticle()"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span>ಹಂಚಿಕೊಳ್ಳಿ</span></button>
   </nav>
+
+  <!-- Floating Share: appears while the header and bottom bar are hidden (the bar's Share is gone then). -->
+  <button class="ashare-fab" type="button" aria-label="ಹಂಚಿಕೊಳ್ಳಿ" title="ಹಂಚಿಕೊಳ್ಳಿ" onclick="shareArticle()"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg></button>
 
   <!-- Subscribe bar: gold pill above the bottom bar (the reader's sticky subscribe). -->
   <a class="asub" id="asub" href="../subscribe-sumy/"><i class="nandi" aria-hidden="true"></i><span>ಚಂದಾದಾರರಾಗಿ</span></a>
