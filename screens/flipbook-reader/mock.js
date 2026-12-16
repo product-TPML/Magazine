@@ -186,6 +186,8 @@ function update() {
     t.classList.toggle('is-current', on);
     if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
   });
+  $('.mv-prev').disabled = vis[0] <= 1;
+  $('.mv-next').disabled = vis[vis.length - 1] >= ed.pages.length;
   $('#mv-scrub-range').value = vis[0];
   $('#mv-scrub-out').textContent = vis[0];
 }
