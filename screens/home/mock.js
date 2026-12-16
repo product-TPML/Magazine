@@ -56,6 +56,11 @@ function syncHero() {
   link.href = '../flipbook-reader/?ed=' + key;
   link.setAttribute('aria-label', label + ' ಸಂಚಿಕೆ ಓದಿ');
   document.querySelector('.hhero-read').href = '../flipbook-reader/?ed=' + key;
+  // Continue from the page the reader stopped at in this edition (demo page; the reader keeps it per device).
+  const resume = 19, cont = document.getElementById('hhero-continue');
+  cont.hidden = !resume;
+  cont.href = '../flipbook-reader/?ed=' + key + '&p=' + resume;
+  cont.textContent = 'ಪುಟ ' + resume + ' ರಿಂದ ಮುಂದುವರಿಸಿ';
   // Cover story: the edition's marked lead story; hidden when the edition has none.
   const story = document.getElementById('hhero-story');
   story.hidden = true;
