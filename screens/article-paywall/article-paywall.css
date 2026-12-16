@@ -252,6 +252,8 @@ body.lb-open { overflow: hidden; }
   .ahead--hero .apage { align-self: flex-start; }
   .ahead--hero .ahero { --cap-pad: 24px; order: -1; justify-content: center; min-height: 416px; margin: 0; border-width: 0; border-radius: 0; box-shadow: none; }
   .ahead--hero .ahero img { max-height: 576px; }
+  /* Captions on a dark overlay: the blurred photo behind them is tinted much darker than on phones. */
+  :is(.aphoto, .ahero)::before { background-image: linear-gradient(rgba(12,10,8,.78), rgba(12,10,8,.86)), var(--photo); }
 }
 
 /* Real article body: split preview, sub-heads, hidden-state helpers. */
