@@ -6,6 +6,9 @@
    Configure per screen with attributes on <body>:
      data-header="page"   (default) logo · edition picker · Subscribe · account · menu
      data-header="story"  back to page · logo · save · Subscribe · account · menu
+     data-views           page header: icon group to switch the page layout (single / double /
+                          scroll), shown from 1024px. The screen's own script handles clicks
+                          on [data-view-mode] and sets aria-pressed.
      data-edition="…"     edition picker label. Leave it off on pages with no edition
                           (home, account, search …) and the picker is not shown.
      data-back-page="N"   story header: "back to page N" (default 18)
@@ -61,6 +64,18 @@
     var account = '<a class="ricon" href="' + ROOT + 'screens/account/" aria-label="ಸೈನ್ ಇನ್ / ನನ್ನ ಪ್ರೊಫೈಲ್">' + I.user + '</a>';
     var menuBtn = '<button class="ricon rhead-menu" type="button" aria-label="ಮೆನು ತೆರೆಯಿರಿ" aria-expanded="false" aria-controls="rmenu">' + I.menu + '</button>';
 
+    var VIEWS = [
+      ['single', 'ಒಂದು ಪುಟದ ನೋಟ', 'ಒಂದು ಪುಟ', '<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 10h6"/>'],
+      ['double', 'ಎರಡು ಪುಟಗಳ ಹರವಿನ ನೋಟ', 'ಎರಡು ಪುಟಗಳು', '<rect x="2.5" y="4" width="9" height="16" rx="1"/><rect x="12.5" y="4" width="9" height="16" rx="1"/><path d="M5 8h4M15 8h4"/>'],
+      ['scroll', 'ನಿರಂತರ ಸ್ಕ್ರಾಲ್ ನೋಟ', 'ನಿರಂತರ ಸ್ಕ್ರಾಲ್', '<rect x="5" y="2.5" width="14" height="8" rx="1"/><rect x="5" y="13.5" width="14" height="8" rx="1"/><path d="M8 6h8M8 17h8"/>']
+    ];
+    var views = body.hasAttribute('data-views')
+      ? '<div class="rhead-views" role="group" aria-label="ಪುಟದ ವಿನ್ಯಾಸ">' + VIEWS.map(function (v) {
+          return '<button class="ricon rhead-view" type="button" data-view-mode="' + v[0] + '" aria-pressed="false" aria-label="' + v[1] + '" title="' + v[2] + '">' +
+            '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true">' + v[3] + '</svg></button>';
+        }).join('') + '</div>'
+      : '';
+
     var row = story
       ? '<a class="ricon" href="' + ROOT + 'screens/flipbook-reader/" aria-label="ಪುಟ ' + backPage + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ" title="ಪುಟ ' + backPage + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ">' + I.back + '</a>' +
         logo + '<span class="rhead-gap"></span>' +
@@ -68,7 +83,7 @@
         subscribe + account + menuBtn
       : logo +
         (edition ? '<a class="rhead-edition" href="' + ROOT + 'screens/library/" aria-label="ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ: ' + edition + '"><span>' + edition + '</span>' + I.down + '</a>' : '') +
-        '<span class="rhead-gap"></span>' + subscribe + account + menuBtn;
+        '<span class="rhead-gap"></span>' + views + subscribe + account + menuBtn;
 
     var head = el('<header class="rhead' + (story ? ' rhead--story' : '') + '"><div class="rhead-row">' + row + '</div></header>');
 

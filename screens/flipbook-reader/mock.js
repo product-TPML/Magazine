@@ -31,9 +31,11 @@ function mark(attr, value) {
 
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const $ = (s) => document.querySelector(s);
-const isWide = () => window.matchMedia('(min-width: 1024px)').matches;
-const isVertical = () => body.dataset.layout === 'vertical';
-const useSpread = () => isWide() && body.dataset.spread !== 'one' && !isVertical();
+// Page layout, one setting as in the reader: single | double | scroll (saved on the device).
+const LAYOUT_KEY = 'mv-page-layout', LAYOUTS = ['single', 'double', 'scroll'];
+const isScroll = () => body.dataset.layout === 'scroll';
+// Two pages side by side: double layout, a canvas at least 900px wide, and more than one page (reader: useSpread).
+const useSpread = () => !!ed && body.dataset.layout === 'double' && canvas.clientWidth >= 900 && ed.pages.length > 1;
 const artUrl = (id) => ED_URL + '?ed=' + ed.key + '&id=' + id;
 
 // Guest · Registered · Subscriber · Expired (expired = non-subscriber rules).
@@ -52,13 +54,6 @@ function setTheme(mode) {
   else html.setAttribute('data-theme', mode);
 }
 
-// Desktop view: one page or the two-page spread.
-function setSpread(which) {
-  body.dataset.spread = which;
-  document.querySelectorAll('.mv-view-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spread === which)));
-  if (ed) { goTo(page); }
-}
-
 // Low-resolution prompt: open card or collapsed strip.
 function setLowres(state) {
   body.dataset.lowres = state;
@@ -66,14 +61,33 @@ function setLowres(state) {
   if (target) target.focus();
 }
 
-// Bottom-bar layout toggle: swipe (page by page) ↔ vertical (pages stacked).
-function toggleLayout() {
-  const next = isVertical() ? 'swipe' : 'vertical';
+// Page layout: header buttons and the bottom-bar toggle both set it.
+function setLayout(next, save = true) {
+  if (!LAYOUTS.includes(next)) return;
   body.dataset.layout = next;
-  $('.mv-layout').setAttribute('aria-label', next === 'swipe'
-    ? 'ಪುಟ ವಿನ್ಯಾಸ: ಸ್ವೈಪ್. ಲಂಬಕ್ಕೆ ಬದಲಿಸಿ' : 'ಪುಟ ವಿನ್ಯಾಸ: ಲಂಬ. ಸ್ವೈಪ್‌ಗೆ ಬದಲಿಸಿ');
+  if (save) { try { localStorage.setItem(LAYOUT_KEY, next); } catch (_) {} }
+  syncLayoutControls();
   if (ed) goTo(page);
 }
+// Bottom bar: swipe ↔ scroll. Header buttons: pressed follows the setting (the header is injected after this script runs, so wait for it).
+function toggleLayout() { setLayout(isScroll() ? 'single' : 'scroll'); }
+function syncLayoutControls(tries = 0) {
+  $('.mv-layout').setAttribute('aria-label', isScroll()
+    ? 'ಪುಟ ವಿನ್ಯಾಸ: ಲಂಬ. ಸ್ವೈಪ್‌ಗೆ ಬದಲಿಸಿ' : 'ಪುಟ ವಿನ್ಯಾಸ: ಸ್ವೈಪ್. ಲಂಬಕ್ಕೆ ಬದಲಿಸಿ');
+  const btns = document.querySelectorAll('[data-view-mode]');
+  if (!btns.length) { if (tries < 120) requestAnimationFrame(() => syncLayoutControls(tries + 1)); return; }
+  btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.viewMode === body.dataset.layout)));
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-view-mode]');
+  if (b) setLayout(b.dataset.viewMode);
+});
+// ?layout= wins for review links, then the saved choice, then the default (double).
+(function () {
+  let l = new URLSearchParams(location.search).get('layout');
+  if (!LAYOUTS.includes(l)) { try { l = localStorage.getItem(LAYOUT_KEY); } catch (_) { l = null; } }
+  body.dataset.layout = LAYOUTS.includes(l) ? l : 'double';
+})();
 
 // Mockbar "Pages": jump to the cover, the index page, or the first page after it.
 function jumpTo(which) {
@@ -85,19 +99,23 @@ function jumpTo(which) {
 // Cover alone, then pairs 2–3, 4–5… (reference app: chrome.js spreadStart).
 function spreadStart(p) { return p <= 1 ? 1 : 2 + Math.floor((p - 2) / 2) * 2; }
 function visiblePages() {
-  if (isVertical() || !useSpread()) return [page];
+  if (!useSpread()) return [page];
   const s = spreadStart(page);
   return s > 1 && s + 1 <= ed.pages.length ? [s, s + 1] : [s];
 }
 function clampPage(p) { return Math.max(1, Math.min(ed.pages.length, p || 1)); }
 
+// The spread depends on the canvas width, which CSS cannot test; CSS reads body[data-spread].
+function syncSpread() { body.dataset.spread = useSpread() ? 'on' : 'off'; }
+
 function goTo(p) {
+  syncSpread();
   page = clampPage(p);
-  if (!isVertical() && useSpread()) page = spreadStart(page);
+  if (useSpread()) page = spreadStart(page);
   resetZoom(); renderLeaves(); update();
 }
 function step(dir) {
-  if (isVertical()) return;
+  if (isScroll()) return;
   if (!useSpread()) return goTo(page + dir);
   const s = spreadStart(page);
   goTo(dir > 0 ? (s === 1 ? 2 : s + 2) : (s <= 2 ? 1 : s - 2));
@@ -120,7 +138,7 @@ function leafHtml(pg, lazy, preview) {
 function renderLeaves() {
   const spread = $('#mv-spread'), gate = spread.querySelector('.mv-gate');
   spread.querySelectorAll('.mv-leaf, .mv-error').forEach((n) => n.remove());
-  const vertical = isVertical();
+  const vertical = isScroll();
   const pages = vertical ? ed.pages : visiblePages().map((n) => ed.pages[n - 1]);
   const tmp = document.createElement('div');
   tmp.innerHTML = pages.map((pg) => leafHtml(pg, vertical)).join('');
@@ -284,7 +302,7 @@ document.addEventListener('keydown', (e) => {
   let g = null;      // the one-finger gesture: start point, intent, preview
   let pinch = null;  // the two-finger gesture
   let suppressClick = false;
-  const IGNORE = '.mv-gate .rpay, .mv-low, .mv-nav, .mv-zoom, .mv-view, .mv-hint';
+  const IGNORE = '.mv-gate .rpay, .mv-low, .mv-nav, .mv-zoom, .mv-hint';
   const moving = () => [...spreadEl.querySelectorAll('.mv-leaf'), spreadEl.querySelector('.mv-gate')].filter(Boolean);
   const centre = () => { const r = canvas.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
@@ -316,7 +334,7 @@ document.addEventListener('keydown', (e) => {
     if (!ed || e.button > 0 || stage.classList.contains('is-settling')) return;
     if (e.target.closest(IGNORE)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 2 && !isVertical()) {
+    if (pointers.size === 2 && !isScroll()) {
       // Second finger: pinch. Drop any page drag in progress.
       if (g && g.dir) settle();
       const [a, b] = [...pointers.values()];
@@ -347,7 +365,7 @@ document.addEventListener('keydown', (e) => {
       g.moved = true;
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     }
-    if (isVertical()) return; // the canvas scrolls natively
+    if (isScroll()) return; // the canvas scrolls natively
     if (zoom.scale > 1) { zoom.x = g.panX + dx; zoom.y = g.panY + dy; renderZoom(); return; }
     if (!g.swipe && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) g.swipe = true;
     if (!g.swipe || useSpread()) return;
@@ -372,7 +390,7 @@ document.addEventListener('keydown', (e) => {
       if (!cur.target.closest('a, button, input, .rpay, .rlow')) setChrome(body.classList.contains('mv-chrome-hidden'));
       return;
     }
-    if (isVertical() || zoom.scale > 1 || !cur.swipe) { g = null; return; }
+    if (isScroll() || zoom.scale > 1 || !cur.swipe) { g = null; return; }
     const w = canvas.clientWidth;
     const dir = dx < 0 ? 1 : -1;
     const flick = Math.abs(cur.vx) > 0.7 && Math.sign(cur.vx) === -dir;
@@ -394,7 +412,7 @@ document.addEventListener('keydown', (e) => {
 
   // Desktop: Ctrl / Cmd + wheel zooms around the pointer (as in the reader).
   canvas.addEventListener('wheel', (e) => {
-    if (!(e.ctrlKey || e.metaKey) || isVertical() || !ed) return;
+    if (!(e.ctrlKey || e.metaKey) || isScroll() || !ed) return;
     e.preventDefault();
     const [cx, cy] = centre();
     setZoom(zoom.scale * Math.exp(-e.deltaY * 0.01), e.clientX - cx, e.clientY - cy);
@@ -403,7 +421,7 @@ document.addEventListener('keydown', (e) => {
   // Vertical layout: the page nearest the top of the canvas is the current page.
   let raf = 0;
   canvas.addEventListener('scroll', () => {
-    if (!isVertical() || !ed || raf) return;
+    if (!isScroll() || !ed || raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
       const top = canvas.getBoundingClientRect().top + canvas.clientHeight * 0.3;
@@ -431,7 +449,10 @@ document.addEventListener('keydown', (e) => {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   $('#mv-scrub-range').addEventListener('input', (e) => { $('#mv-scrub-out').textContent = e.target.value; });
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', () => { if (ed) goTo(page); });
 })();
+
+// Window or canvas resized: show or drop the second page, keeping the current one.
+new ResizeObserver(() => { if (ed && useSpread() !== (body.dataset.spread === 'on')) goTo(page); }).observe(canvas);
+syncLayoutControls();
 
 start();

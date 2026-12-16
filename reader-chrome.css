@@ -37,6 +37,9 @@
 .rhead-gap { flex: 1 1 auto; }
 /* House (both magazines) pages have no single edition to pick. */
 [data-pub="sumy"] .rhead-edition { display: none; }
+/* Page-layout switch (body[data-views]): from 1024px, like the reader's view-mode toggle. */
+.rhead-views { display: none; gap: 2px; }
+.rhead-view[aria-pressed="true"] { background: rgba(255,255,255,.18); }
 .rhead-sub { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .rhead-sub span {
   display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 4px;
@@ -79,6 +82,8 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
   .rhead-logo img { width: 92px; }
   .rhead-sub span { font-size: 14.5px; padding: 8px 14px; }
 }
+
+@media (min-width: 1024px) { .rhead-views { display: flex; } }
 
 /* ── Menu panel (right-hand sheet) ──────────────────────────────────────── */
 .rmenu-host { position: fixed; inset: 0; z-index: 60; }

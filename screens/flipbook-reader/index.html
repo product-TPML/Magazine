@@ -17,7 +17,7 @@
      "after" = pages after the index page. Access then depends on the reader:
      guest → registration wall · registered/expired → low-resolution page + prompt
      · subscriber → high-resolution page. -->
-<body class="has-rbar" data-reader="guest" data-page="after" data-reads="0" data-plans="2" data-layout="swipe" data-lowres="open" data-spread="two" data-long="0">
+<body class="has-rbar" data-reader="guest" data-page="after" data-reads="0" data-plans="2" data-layout="double" data-lowres="open" data-spread="off" data-views data-long="0">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
@@ -107,11 +107,6 @@
       <div class="mv-zoom" aria-label="ಪುಟ ಝೂಮ್">
         <button class="mv-zoom-btn" type="button" aria-label="ಝೂಮ್ ಕಡಿಮೆ ಮಾಡಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
         <a class="mv-zoom-btn" href="../flipbook-zoom/" aria-label="ಝೂಮ್ ಹೆಚ್ಚಿಸಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
-      </div>
-      <!-- Desktop: one page or two-page spread (the reader's view switch). -->
-      <div class="mv-view" role="group" aria-label="ಪುಟ ನೋಟ">
-        <button class="mv-view-btn" type="button" data-spread="one" aria-pressed="false" onclick="setSpread('one')"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="1.5"/></svg><span>ಒಂದು ಪುಟ</span></button>
-        <button class="mv-view-btn" type="button" data-spread="two" aria-pressed="true" onclick="setSpread('two')"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="9" height="14" rx="1.2"/><rect x="12.5" y="5" width="9" height="14" rx="1.2"/></svg><span>ಎರಡು ಪುಟ</span></button>
       </div>
       <!-- Phones: one-time hint (production remembers it was dismissed). -->
       <button class="mv-hint" type="button" onclick="this.hidden = true"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5 2 12l2.5 2.5M19.5 9.5 22 12l-2.5 2.5M6 12h12"/></svg><span>ಪುಟ ತಿರುಗಿಸಲು ಅಡ್ಡಡ್ಡ ಸ್ವೈಪ್ ಮಾಡಿ</span></button>

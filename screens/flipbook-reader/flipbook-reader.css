@@ -13,7 +13,8 @@
      • data-page="after" — guest: blurred page + registration wall (.mv-gate)
                            registered / expired: low-resolution page + prompt (.mv-low)
                            subscriber: sharp page.
-   Layout (body[data-layout]): swipe = one page (two from 1024px) · vertical = stacked.
+   Layout (body[data-layout] = single | double | scroll, the reader's one setting; mock.js sets
+   body[data-spread="on"] when two pages show: double + canvas ≥ 900px) · scroll = pages stacked.
 
    Gestures follow the product reader (js/gestures.js): drag with a preview of the
    next page, pinch zoom + pan, tap a hotspot to open its article, tap the page to
@@ -33,8 +34,9 @@ body.has-rbar.mv-chrome-hidden { padding-bottom: 0; }
   position: relative; height: 100%; padding: 12px 8px;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   container-type: size;
-  /* One page fills the canvas by height or width, whichever runs out first. */
-  --page-h: min(100cqh - 24px, (100cqw - 16px) * var(--pr, 1.406));
+  /* --gx / --gy: the canvas padding. One page fills the canvas by height or width, whichever runs out first. */
+  --gx: 16px; --gy: 24px;
+  --page-h: min(100cqh - var(--gy), (100cqw - var(--gx)) * var(--pr, 1.406));
   touch-action: none; /* gestures are handled in mock.js, as in the reader */
 }
 .mv-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
@@ -43,8 +45,10 @@ body.has-rbar.mv-chrome-hidden { padding-bottom: 0; }
 /* Zoom stage: mock.js sets transform (translate + scale) while zoomed. */
 .mv-spread { display: flex; justify-content: center; align-items: center; transform-origin: center; }
 .mv-leaf { flex: 0 0 auto; display: flex; }
-/* Phones / tablets: one page at a time (swipe). */
+/* One page at a time; the second leaf shows only in the two-page spread (below). */
 .mv-leaf + .mv-leaf { display: none; }
+body[data-spread="on"] .mv-leaf + .mv-leaf { display: flex; }
+body[data-spread="on"] .mv-canvas { --page-h: min(100cqh - var(--gy), (100cqw - var(--gx)) / 2 * var(--pr, 1.406)); }
 
 /* Real page image: never cropped (contain), sized by --page-h; the aspect box holds the space while it loads. */
 .mv-art { position: relative; display: block; }
@@ -108,23 +112,23 @@ body.mv-chrome-hidden .mv { height: 100dvh; margin-top: calc(-1 * var(--rhead-h)
 body.mv-chrome-hidden .mv-nav { opacity: 0; pointer-events: none; }
 
 /* Bottom-bar layout toggle shows the current mode's icon + label. */
-body[data-layout="swipe"] .mv-layout .lay-vert, body[data-layout="vertical"] .mv-layout .lay-swipe { display: none; }
+body[data-layout="scroll"] .mv-layout .lay-swipe, body:not([data-layout="scroll"]) .mv-layout .lay-vert { display: none; }
 
-/* ── Vertical layout: pages stacked, the canvas scrolls ────────────────── */
-body[data-layout="vertical"] .mv-canvas { display: block; overflow-y: auto; padding: 12px; container-type: normal; touch-action: pan-y pinch-zoom; }
-body[data-layout="vertical"] .mv-spread { flex-direction: column; align-items: center; gap: 12px; height: auto; }
-body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf { display: flex; justify-content: center; width: min(100%, 720px); }
-body[data-layout="vertical"] .mv-art { width: 100%; }
-body[data-layout="vertical"] .mv-img { height: auto; width: 100%; }
-body[data-layout="vertical"] .mv-nav, body[data-layout="vertical"] .mv-zoom, body[data-layout="vertical"] .mv-view, body[data-layout="vertical"] .mv-hint { display: none; }
+/* ── Scroll layout: pages stacked, the canvas scrolls ────────────────── */
+body[data-layout="scroll"] .mv-canvas { display: block; overflow-y: auto; padding: 12px; container-type: normal; touch-action: pan-y pinch-zoom; }
+body[data-layout="scroll"] .mv-spread { flex-direction: column; align-items: center; gap: 12px; height: auto; }
+body[data-layout="scroll"] .mv-leaf, body[data-layout="scroll"] .mv-leaf + .mv-leaf { display: flex; justify-content: center; width: min(100%, 720px); }
+body[data-layout="scroll"] .mv-art { width: 100%; }
+body[data-layout="scroll"] .mv-img { height: auto; width: 100%; }
+body[data-layout="scroll"] .mv-nav, body[data-layout="scroll"] .mv-zoom, body[data-layout="scroll"] .mv-hint { display: none; }
 /* Phones: one page per screen, snapping (reader: .page-canvas.is-snap). */
 @media (max-width: 1023px) {
-  body[data-layout="vertical"] .mv-canvas { padding: 0; container-type: size; scroll-snap-type: y mandatory; }
-  body[data-layout="vertical"] .mv-spread { gap: 0; }
-  body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf {
+  body[data-layout="scroll"] .mv-canvas { padding: 0; container-type: size; scroll-snap-type: y mandatory; }
+  body[data-layout="scroll"] .mv-spread { gap: 0; }
+  body[data-layout="scroll"] .mv-leaf, body[data-layout="scroll"] .mv-leaf + .mv-leaf {
     width: 100%; height: 100cqh; align-items: center; scroll-snap-align: start; scroll-snap-stop: always;
   }
-  body[data-layout="vertical"] .mv-art { width: min(100cqw - 16px, (100cqh - 16px) / var(--pr, 1.406)); }
+  body[data-layout="scroll"] .mv-art { width: min(100cqw - 16px, (100cqh - 16px) / var(--pr, 1.406)); }
 }
 
 /* ── Access: guest → registration wall over the blurred page ───────────── */
@@ -140,8 +144,8 @@ body[data-page="free"] .mv-gate { display: none; }
 /* Auto margins centre the card without clipping its top when it scrolls. */
 .mv-gate .rpay { width: min(100%, 440px); margin-block: auto; }
 /* mock.js puts the wall before the first page after the index, so it pins over the blurred pages as the guest scrolls. */
-body[data-layout="vertical"] .mv-gate { position: sticky; inset: auto; top: 0; height: 0; overflow: visible; padding: 0; place-items: start center; }
-body[data-layout="vertical"] .mv-gate .rpay { margin-top: 0; }
+body[data-layout="scroll"] .mv-gate { position: sticky; inset: auto; top: 0; height: 0; overflow: visible; padding: 0; place-items: start center; }
+body[data-layout="scroll"] .mv-gate .rpay { margin-top: 0; }
 
 /* ── Access: registered / expired → low-resolution page + docked prompt ── */
 body[data-reader="reg"]    .mv-leaf[data-acc="after"] .mv-img,
@@ -199,14 +203,6 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
 .mv-low-art:hover { background: rgba(255,255,255,.12); }
 .mv-low-art:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 
-/* ── Desktop view switch (one page / two-page spread) ─────────────────── */
-.mv-view { position: absolute; left: 12px; bottom: 12px; z-index: 3; display: none; gap: 4px; padding: 4px;
-  border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--surface) 90%, transparent); }
-.mv-view-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 7px;
-  background: transparent; color: var(--muted); font-family: var(--sans); font-size: 13.5px; font-weight: 600; cursor: pointer; }
-.mv-view-btn[aria-pressed="true"] { background: var(--tint); color: var(--ink); }
-.mv-view-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-
 /* ── Phones: one-time swipe hint ───────────────────────────────────────── */
 .mv-hint { position: absolute; top: 16px; left: 50%; z-index: 6; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); min-height: 44px; padding: 6px 16px;
@@ -214,20 +210,17 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
   font-family: var(--sans); font-size: 13.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
 .mv-hint[hidden] { display: none; }
 
-/* ── Desktop: two-page spread, zoom controls, view switch ──────────────── */
+/* ── Desktop: wider canvas padding, zoom controls ──────────────────────── */
 @media (min-width: 1024px) {
-  .mv-canvas { padding: 20px 72px; --page-h: min(100cqh - 40px, (100cqw - 144px) / 2 * var(--pr, 1.406)); }
-  .mv-leaf + .mv-leaf { display: flex; }
+  .mv-canvas { padding: 20px 72px; --gx: 144px; --gy: 40px; }
   .mv-prev { left: 16px; } .mv-next { right: 16px; }
-  .mv-zoom, .mv-view { display: flex; }
+  .mv-zoom { display: flex; }
   .mv-hint { display: none; }
   .mv-low { padding-bottom: 16px; }
   .mv-gate .rpay { width: min(100%, 600px); }
   .mv-gate .rpay-plans { grid-template-columns: 1fr 1fr; }
-  body[data-spread="one"] .mv-leaf + .mv-leaf { display: none; }
-  body[data-spread="one"] .mv-canvas { --page-h: min(100cqh - 40px, (100cqw - 144px) * var(--pr, 1.406)); }
-  body[data-layout="vertical"] .mv-spread { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  body[data-layout="vertical"] .mv-leaf, body[data-layout="vertical"] .mv-leaf + .mv-leaf { width: min(48%, 560px); }
+  body[data-layout="scroll"] .mv-spread { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  body[data-layout="scroll"] .mv-leaf, body[data-layout="scroll"] .mv-leaf + .mv-leaf { width: min(48%, 560px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
