@@ -145,13 +145,15 @@ body[data-reader="guest"] .mv-leaf[data-acc="after"] .mv-img { filter: blur(10px
   padding: 12px; overflow-y: auto; touch-action: pan-y;
 }
 .mv-gate--page { padding: 8px; }
-body[data-page="free"] .mv-gate, body[data-mixed="1"] .mv-spread > .mv-gate { display: none; }
+body[data-page="free"] .mv-spread > .mv-gate, body[data-mixed="1"] .mv-spread > .mv-gate, body[data-layout="scroll"] .mv-spread > .mv-gate { display: none; }
 /* Auto margins centre the card without clipping its top when it scrolls. */
 .mv-gate .rpay { width: min(100%, 440px); margin-block: auto; }
 .mv-gate--page .rpay { width: 100%; }
-/* mock.js puts the wall before the first page after the index, so it pins over the blurred pages as the guest scrolls. */
-body[data-layout="scroll"] .mv-gate { position: sticky; inset: auto; top: 0; height: 0; overflow: visible; padding: 0; place-items: start center; }
-body[data-layout="scroll"] .mv-gate .rpay { margin-top: 0; }
+/* Vertical: each locked page has its own wall (mock.js). It travels with its page, stopping at the centre of the screen
+   while the page is in view (--wall-h = the card's height, set by mock.js). */
+body[data-layout="scroll"] .mv-gate--page { align-items: start; overflow: visible; }
+body[data-layout="scroll"] .mv-gate--page .rpay { position: sticky; top: max(8px, calc(50% - var(--wall-h, 0px) / 2)); margin-block: 0; }
+body[data-layout="scroll"] .mv-gate--page .rpay { width: min(100%, 440px); }
 
 /* ── Access: registered / expired → low-resolution page + docked prompt ── */
 body[data-reader="reg"]    .mv-leaf[data-acc="after"] .mv-img,
@@ -217,7 +219,7 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
   .mv-nav { display: grid; }
   .mv-zoom { display: flex; }
   .mv-low { padding-bottom: 16px; }
-  .mv-spread > .mv-gate .rpay { width: min(100%, 880px); }
+  .mv-spread > .mv-gate .rpay, .mv-gate--preview .rpay, body[data-layout="scroll"] .mv-gate--page .rpay { width: min(100%, 880px); }
   /* Header buttons switch the layout here, so the bottom-bar toggle goes (reader: .page-layout-toggle). */
   .mv-layout { display: none; }
 }

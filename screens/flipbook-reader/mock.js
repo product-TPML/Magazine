@@ -157,20 +157,31 @@ function renderLeaves() {
   // Mixed spread: the locked page carries its own copy of the wall; the canvas-wide one stays hidden (CSS, body[data-mixed]).
   body.dataset.mixed = isMixed() ? '1' : '0';
   if (body.dataset.mixed === '1') {
-    const card = gate.querySelector('.rpay').cloneNode(true);
-    card.classList.remove('rfold'); card.classList.add('rpay--page');
-    card.setAttribute('aria-label', card.querySelector('.rpay-title').textContent);
-    card.removeAttribute('aria-labelledby'); card.querySelector('.rpay-title').removeAttribute('id');
-    const wrap = document.createElement('div');
-    wrap.className = 'mv-gate mv-gate--page r-anon';
-    wrap.appendChild(card);
-    leaves.find((l) => !readable(Number(l.dataset.n))).querySelector('.mv-art').appendChild(wrap);
+    leaves.find((l) => !readable(Number(l.dataset.n))).querySelector('.mv-art').appendChild(pageWall('mv-gate mv-gate--page r-anon', true));
   }
-  // Vertical: the pinned wall sits before the first page after the index.
-  const firstAfter = vertical ? leaves.find((l) => l.dataset.acc === 'after') : null;
-  if (firstAfter) spread.insertBefore(gate, firstAfter);
+  // Vertical: every locked page carries its own wall, so the wall scrolls with its page (canvas-wide one hidden by CSS).
+  if (vertical) leaves.filter((l) => l.dataset.acc === 'after').forEach((l) => l.querySelector('.mv-art').appendChild(pageWall('mv-gate mv-gate--page r-anon')));
+  wallSize.disconnect();
+  const firstWall = vertical && spread.querySelector('.mv-gate--page .rpay');
+  if (firstWall) wallSize.observe(firstWall);
   $('.mv-canvas').scrollTop = 0;
   if (vertical) scrollToPage(page);
+}
+
+// Vertical layout: the walls' height, so CSS can centre them on screen (it changes with the number of plans).
+const wallSize = new ResizeObserver(([e]) => $('.mv-canvas').style.setProperty('--wall-h', e.target.offsetHeight + 'px'));
+
+// A copy of the wall card for one page (mixed spread, vertical layout, swipe preview). Copies drop the ids the original keeps.
+// compact: the half-width style for one page of a two-page spread.
+function pageWall(cls, compact) {
+  const card = $('#mv-spread > .mv-gate .rpay').cloneNode(true);
+  if (compact) { card.classList.remove('rfold'); card.classList.add('rpay--page'); }
+  card.setAttribute('aria-label', card.querySelector('.rpay-title').textContent);
+  card.removeAttribute('aria-labelledby'); card.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  const wrap = document.createElement('div');
+  wrap.className = cls;
+  wrap.appendChild(card);
+  return wrap;
 }
 
 // Mixed spread, registered / expired: the low-resolution prompt docks under the locked page only (the width of that page).
@@ -384,7 +395,8 @@ document.addEventListener('keydown', (e) => {
   let g = null;      // the one-finger gesture: start point, intent, preview
   let pinch = null;  // the two-finger gesture
   let suppressClick = false;
-  const IGNORE = '.mv-gate .rpay, .mv-low, .mv-nav, .mv-zoom';
+  // The wall card is not ignored: on phones it covers most of the page, so a sideways swipe on it still turns the page (taps on its buttons still work).
+  const IGNORE = '.mv-low, .mv-nav, .mv-zoom';
   const moving = () => [...spreadEl.querySelectorAll('.mv-leaf'), spreadEl.querySelector(':scope > .mv-gate')].filter(Boolean);
   const centre = () => { const r = canvas.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
@@ -400,6 +412,8 @@ document.addEventListener('keydown', (e) => {
     const el = document.createElement('div');
     el.className = 'mv-preview';
     el.innerHTML = leafHtml(ed.pages[n - 1], false, true);
+    // A locked page slides in with its wall, as the current page's wall slides out with it.
+    if (n > freeLimit()) { const w = pageWall('mv-gate mv-gate--preview r-anon'); w.inert = true; el.appendChild(w); }
     canvas.appendChild(el);
     return { el, dir };
   }
