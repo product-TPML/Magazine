@@ -261,7 +261,12 @@ body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text)
 .rrow-copy strong { font-family: var(--headline); font-size: 16px; font-weight: 600; line-height: 1.35; }
 .rrow-copy small { font-size: 13px; color: var(--muted); }
 .rrow-meta { flex: 0 0 auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
-.rrow-thumb { flex: 0 0 auto; width: 64px; height: 64px; border-radius: var(--r-sm); object-fit: contain; background: var(--surround); }
+/* Card photo: 40% of the card, never cropped. The space the photo leaves shows a faded copy of it: the same
+   photo as the background (inline background-image, so its path is the page's), washed out by an inset shadow. */
+.rrow-thumb {
+  grid-row: 1 / -1; align-self: stretch; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain;
+  background: var(--surround) center / cover no-repeat; box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
 .rlist-h { margin: 20px 0 6px; font-family: var(--headline); font-size: 16.5px; font-weight: 600; color: var(--ink); }
 
 /* ── Edition card (cover + date) ────────────────────────────────────────── */
@@ -445,8 +450,9 @@ body.has-rbar .rtoast { bottom: calc(var(--rbar-h) + 72px + env(safe-area-inset-
 
 /* Breadcrumb + author/tag page heading + feed rows (section, sections, tag, tags). */
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 8px 0 4px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
-.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
-.crumbs a::after { content: '/'; margin-left: 8px; color: var(--muted); font-weight: 400; }
+/* The "/" is placed out of the link's flow, so the hover underline stops at the link text. */
+.crumbs a { position: relative; display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.crumbs a::after { content: '/'; position: absolute; left: calc(100% + 8px); color: var(--muted); font-weight: 400; }
 .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .crumbs span[aria-current] { color: var(--muted); }
 .auth-hd { margin: 4px 0 8px; padding: 0 12px; }
@@ -457,5 +463,17 @@ body.has-rbar .rtoast { bottom: calc(var(--rbar-h) + 72px + env(safe-area-inset-
 .rrow-fb { display: flex; align-items: center; justify-content: center; background: var(--accent); }
 .rrow-fb img { width: 30px; height: 30px; object-fit: contain; opacity: .92; }
 .rlist { display: flex; flex-direction: column; }
+/* Article cards (.rcards): as many columns as fit at 280px or more (one on phones, three on wide pages).
+   Each row is a card, its photo taking 40% of the width; headings and links in the list span the full row. */
+.rcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.rcards > :not(.rrow) { grid-column: 1 / -1; }
+.rcards > .rrow {
+  display: grid; grid-template-columns: 40% minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 12px; align-items: start;
+  min-height: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2);
+}
+.rcards > .rrow:not(:has(> .rrow-thumb)) { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }
+.rcards > .rrow:hover { background: var(--tint); }
+.rcards .rrow-copy { padding: 10px 12px 0 0; }
+.rcards .rrow-meta { padding: 6px 12px 10px 0; }
 /* Date / section headings under the breadcrumb sit inside the 12px gutter. */
 .crumbs ~ .rlist-h, .crumbs ~ * .rlist-h { padding: 0 12px; }

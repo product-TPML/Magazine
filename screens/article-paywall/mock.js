@@ -477,7 +477,7 @@ function renderArticle(key, ed, a) {
   more.forEach((id) => V.article(key, id).then((m) => {
     const row = document.querySelector('#a-more-list .rrow[data-id="' + id + '"]');
     if (row && m.photos[0] && !row.querySelector('.rrow-thumb')) {
-      row.insertAdjacentHTML('afterbegin', '<img class="rrow-thumb" src="' + m.photos[0].src + '" alt="" loading="lazy">');
+      row.insertAdjacentHTML('afterbegin', '<img class="rrow-thumb" src="' + m.photos[0].src + '" style="background-image:url(\'' + m.photos[0].src + '\')" alt="" loading="lazy">');
     }
   }).catch(() => {}));
 }

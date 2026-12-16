@@ -156,7 +156,6 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
 .anav-card:only-child { grid-column: 1 / -1; }
 .amore { margin: 28px 0 0; }
 .amore-h { margin: 0 0 8px; color: var(--ink); font-family: var(--headline); font-size: 19px; font-weight: 600; }
-.amore-list { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
 .amore-all { margin-top: 12px; }
 
 /* Subscribe bar — the reader's sticky Subscribe button above the bottom bar. Hidden for subscribers, near a wall, or before scrolling. */
