@@ -453,7 +453,7 @@ body.has-rbar .rtoast { bottom: calc(var(--rbar-h) + 72px + env(safe-area-inset-
 }
 
 /* Breadcrumb + author/tag page heading + feed rows (section, sections, tag, tags). */
-.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 8px 0 4px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 8px 0 4px; padding: 0 12px; /* lines up with the page heading */ font-family: var(--sans); font-size: 13px; color: var(--muted); }
 /* The "/" is placed out of the link's flow, so the hover underline stops at the link text. */
 .crumbs a { position: relative; display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .crumbs a::after { content: '/'; position: absolute; left: calc(100% + 8px); color: var(--muted); font-weight: 400; }
