@@ -17,7 +17,7 @@
      "after" = pages after the index page. Access then depends on the reader:
      guest → registration wall · registered/expired → low-resolution page + prompt
      · subscriber → high-resolution page. -->
-<body class="has-rbar" data-reader="guest" data-page="after" data-reads="0" data-plans="2" data-layout="double" data-lowres="open" data-spread="off" data-views data-long="0">
+<body class="has-rbar" data-reader="guest" data-page="after" data-reads="0" data-plans="2" data-layout="double" data-lowres="open" data-spread="off" data-free="index" data-mixed="0" data-zoomed="0" data-views data-long="0">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
@@ -39,6 +39,11 @@
       <button type="button" onclick="jumpTo('after')">After index</button>
     </span>
     <span class="mockbar-group">
+      <span class="lbl">Free pages:</span>
+      <button type="button" data-free="index" class="on" onclick="setFree('index')">ಸೂಚಿ ಪುಟದವರೆಗೆ</button>
+      <button type="button" data-free="plus" onclick="setFree('plus')">ಒಂದು ಪುಟ ಹೆಚ್ಚು</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Plans:</span>
       <button data-plans="1" onclick="setPlans('1')">1</button>
       <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
@@ -55,7 +60,6 @@
       <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
     </span>
     <span class="spacer"></span>
-    <a href="../flipbook-zoom/">HD zoom →</a>
     <a href="../../index.html">← All mocks</a>
   </div>
 
@@ -109,8 +113,9 @@
       <button class="mv-nav mv-prev" type="button" aria-label="ಹಿಂದಿನ ಪುಟ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <button class="mv-nav mv-next" type="button" aria-label="ಮುಂದಿನ ಪುಟ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       <div class="mv-zoom" aria-label="ಪುಟ ಝೂಮ್">
-        <button class="mv-zoom-btn" type="button" aria-label="ಝೂಮ್ ಕಡಿಮೆ ಮಾಡಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-        <a class="mv-zoom-btn" href="../flipbook-zoom/" aria-label="ಝೂಮ್ ಹೆಚ್ಚಿಸಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+        <button class="mv-zoom-btn mv-zoom-out" type="button" aria-label="ಝೂಮ್ ಕಡಿಮೆ ಮಾಡಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button class="mv-zoom-btn mv-zoom-reset" type="button" aria-label="ಝೂಮ್ ಮರುಹೊಂದಿಸಿ" hidden><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a7 7 0 1 1 1.6 8.9M5 8V4m0 4h4"/></svg></button>
+        <button class="mv-zoom-btn mv-zoom-in" type="button" aria-label="ಝೂಮ್ ಹೆಚ್ಚಿಸಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
       <!-- Phones: one-time hint (production remembers it was dismissed). -->
       <button class="mv-hint" type="button" onclick="this.hidden = true"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5 2 12l2.5 2.5M19.5 9.5 22 12l-2.5 2.5M6 12h12"/></svg><span>ಪುಟ ತಿರುಗಿಸಲು ಅಡ್ಡಡ್ಡ ಸ್ವೈಪ್ ಮಾಡಿ</span></button>
@@ -159,7 +164,12 @@
     <div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="contents-title">
       <div class="rmenu-head"><h2 id="contents-title">ವಿಷಯಸೂಚಿ</h2>
         <button class="ricon" type="button" data-close-panel aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <div class="rmenu-body" id="contents-body"></div>
+      <!-- Two views of the same list; the last one chosen is remembered (mv-contents-tab). -->
+      <div class="mv-tabs" role="tablist" aria-label="ವಿಷಯಸೂಚಿ ನೋಟ">
+        <button class="mv-tab" type="button" role="tab" id="ctab-order" data-tab="order" aria-controls="contents-body" aria-selected="true">ಪುಟ ಕ್ರಮ</button>
+        <button class="mv-tab" type="button" role="tab" id="ctab-section" data-tab="section" aria-controls="contents-body" aria-selected="false" tabindex="-1">ವಿಭಾಗಗಳು</button>
+      </div>
+      <div class="rmenu-body" id="contents-body" role="tabpanel" aria-labelledby="ctab-order"></div>
     </div>
   </div>
 
@@ -200,9 +210,11 @@
       <svg class="ri lay-vert" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="6.5" width="8" height="11" rx="1.5"/><path d="M9.5 4 12 1.8 14.5 4M9.5 20 12 22.2 14.5 20"/></svg>
       <span class="lay-swipe">ಸ್ವೈಪ್</span><span class="lay-vert">ಲಂಬ</span>
     </button>
-    <!-- ಲೇಖನ ಓದಿ: straight in when the pages hold one story (pages 2–3), a list when more (18–19). -->
+    <!-- ಲೇಖನ ಓದಿ: straight in when the pages hold one story, "N ಲೇಖನಗಳು" opening a list when more; none and not zoomed: hidden. -->
     <a class="rbar-btn mv-read-one" href="../article-paywall/"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span>ಲೇಖನ ಓದಿ</span></a>
-    <button class="rbar-btn mv-read-many" type="button" data-open-panel="stories"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span>ಲೇಖನ ಓದಿ</span></button>
+    <button class="rbar-btn mv-read-many" type="button" data-open-panel="stories"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.5 2.5 0 0 0-2.5-2.5h-7Z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h7Z"/></svg><span class="mv-read-n">ಲೇಖನಗಳು</span></button>
+    <!-- While zoomed the same slot resets the zoom (reader: ಝೂಮ್ ಮರುಹೊಂದಿಸಿ). -->
+    <button class="rbar-btn mv-read-reset" type="button"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a7 7 0 1 1 1.6 8.9M5 8V4m0 4h4"/></svg><span>ಝೂಮ್ ಮರುಹೊಂದಿಸಿ</span></button>
   </nav>
 
   <script src="../../shared/edition-data.js"></script>

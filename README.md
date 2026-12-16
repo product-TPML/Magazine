@@ -48,25 +48,24 @@ Every screen links, in order: `tokens.css` → `base.css` → `<screen>.css` →
 ## Screen catalogue
 
 The full, authoritative list — every screen × its states × what it maps to —
-lives in [`CATALOG.md`](CATALOG.md). **25 screens** (24 built · 1 planned) +
+lives in [`CATALOG.md`](CATALOG.md). **24 screens** (23 built · 1 planned) +
 12 cross-cutting behaviours + 5 shared components, covering reading + commerce +
 account + static/marketing. Admin is out of scope.
 
-Status: the build-out is essentially complete — 24 of 25 screens are built and
+Status: the build-out is essentially complete — 23 of 24 screens are built and
 live on GitHub Pages.
 
 | Group | Built |
 |---|---|
 | A. Reading (R1–R11) | ✅ all 11 |
-| B. Flipbook (F1–F4) | ✅ all 4 |
+| B. Flipbook (F1–F3) | ✅ all 3 |
 | C. Commerce (C1–C2) | ✅ both |
 | D. Account (D1–D5) | ✅ all 5 |
 | E. Static (S2–S3) | ✅ both |
 
 The one screen not yet built is **S1** (root / marketing landing, bare domain).
-Two built screens — **F4** HD deep-zoom and **D4** Privacy centre — are published
-but not linked from the gallery `index.html`; the full listing is preserved as
-`index-detailed.html`.
+One built screen — **D4** Privacy centre — is published but not linked from the
+gallery `index.html`; the full listing is preserved as `index-detailed.html`.
 
 > The subscription page is **one** combined screen (`C1`, `/magazine/sumy`), not
 > per-title — both brand walls route there. See DESIGN-STANDARDS § 5.

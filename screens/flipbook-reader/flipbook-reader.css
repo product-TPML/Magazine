@@ -9,10 +9,12 @@
    page height/width ratio of the edition.
 
    Page access (body[data-page] × body[data-reader]; mock.js sets data-page from the visible pages):
-     • data-page="free"  — pages up to and including the index page: sharp for all.
+     • data-page="free"  — pages up to and including the free limit (the index page): sharp for all.
      • data-page="after" — guest: blurred page + registration wall (.mv-gate)
                            registered / expired: low-resolution page + prompt (.mv-low)
                            subscriber: sharp page.
+     • Two-page spread with one free and one locked page (body[data-mixed="1"]): only the locked page is
+       blurred / low-res and carries its own wall (.mv-gate--page) or its own docked prompt (.mv-low, as wide as that page).
    Layout (body[data-layout] = single | double | scroll, the reader's one setting; mock.js sets
    body[data-spread="on"] when two pages show: double + canvas ≥ 900px) · scroll = pages stacked.
 
@@ -99,13 +101,14 @@ body[data-spread="on"] .mv-canvas { --page-h: min(100cqh - var(--gy), (100cqw - 
 .mv-nav:focus-visible { opacity: 1; background: var(--surface-2); outline: 2px solid var(--accent); outline-offset: 2px; }
 .mv-zoom-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Zoom — desktop only, bottom-right of the canvas (the reader's zoom-controls). */
+/* Zoom — desktop only, bottom-right of the canvas (the reader's zoom-controls): − / reset (only while zoomed) / +. */
 .mv-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: none; gap: 5px; }
 .mv-zoom-btn {
   display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink);
   background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
 }
 .mv-zoom-btn:hover { background: var(--surface-2); }
+.mv-zoom-btn:disabled { opacity: .48; cursor: not-allowed; }
 
 /* Tap the page: header and bottom bar slide away and the page area fills the screen (reader: chrome-hidden). */
 .rhead, .rbar { transition: transform .2s ease, opacity .2s ease; }
@@ -120,11 +123,11 @@ body[data-layout="scroll"] .mv-layout .lay-swipe, body:not([data-layout="scroll"
 /* ── Scroll layout: pages stacked, the canvas scrolls ────────────────── */
 body[data-layout="scroll"] .mv-canvas { display: block; overflow-y: auto; padding: 12px; container-type: normal; touch-action: pan-y pinch-zoom; }
 body[data-layout="scroll"] .mv-spread { flex-direction: column; align-items: center; gap: 12px; height: auto; }
-body[data-layout="scroll"] .mv-leaf, body[data-layout="scroll"] .mv-leaf + .mv-leaf { display: flex; justify-content: center; width: min(100%, 720px); }
+body[data-layout="scroll"] .mv-leaf, body[data-layout="scroll"] .mv-leaf + .mv-leaf { display: flex; justify-content: center; width: min(100%, 62.5rem); }
 body[data-layout="scroll"] .mv-art { width: 100%; }
 body[data-layout="scroll"] .mv-img { height: auto; width: 100%; }
 body[data-layout="scroll"] .mv-nav, body[data-layout="scroll"] .mv-zoom, body[data-layout="scroll"] .mv-hint { display: none; }
-/* Phones: one page per screen, snapping (reader: .page-canvas.is-snap). */
+/* Phones and tablets: one page per screen, snapping (reader: .page-canvas.is-snap). */
 @media (max-width: 1023px) {
   body[data-layout="scroll"] .mv-canvas { padding: 0; container-type: size; scroll-snap-type: y mandatory; }
   body[data-layout="scroll"] .mv-spread { gap: 0; }
@@ -135,17 +138,20 @@ body[data-layout="scroll"] .mv-nav, body[data-layout="scroll"] .mv-zoom, body[da
 }
 
 /* ── Access: guest → registration wall over the blurred page ───────────── */
-body[data-reader="guest"] .mv-leaf[data-acc="after"] { filter: blur(10px); opacity: .55; pointer-events: none; user-select: none; }
+body[data-reader="guest"] .mv-leaf[data-acc="after"] .mv-img { filter: blur(10px); opacity: .55; }
 /* Swipe layout: the wall covers the whole page area (the spread is not its
    containing block), so it gets the full screen height. It scrolls vertically;
-   sideways drags that start beside the card turn the page. */
+   sideways drags that start beside the card turn the page.
+   Mixed spread: .mv-gate--page is the same wall inside the locked page's own box (.mv-art), one column. */
 .mv-gate {
   position: absolute; inset: 0; z-index: 4; display: grid; justify-items: center; align-items: start;
   padding: 12px; overflow-y: auto; touch-action: pan-y;
 }
-body[data-page="free"] .mv-gate { display: none; }
+.mv-gate--page { padding: 8px; }
+body[data-page="free"] .mv-gate, body[data-mixed="1"] .mv-spread > .mv-gate { display: none; }
 /* Auto margins centre the card without clipping its top when it scrolls. */
 .mv-gate .rpay { width: min(100%, 440px); margin-block: auto; }
+.mv-gate--page .rpay { width: 100%; }
 /* mock.js puts the wall before the first page after the index, so it pins over the blurred pages as the guest scrolls. */
 body[data-layout="scroll"] .mv-gate { position: sticky; inset: auto; top: 0; height: 0; overflow: visible; padding: 0; place-items: start center; }
 body[data-layout="scroll"] .mv-gate .rpay { margin-top: 0; }
@@ -158,6 +164,8 @@ body[data-reader="lapsed"] .mv-leaf[data-acc="after"] .mv-img { filter: blur(1.6
   display: flex; justify-content: center; padding: 0 8px 8px; pointer-events: none;
 }
 body[data-page="free"] .mv-low { display: none; }
+/* Mixed spread: dock under the locked page only; mock.js sets --low-x / --low-w from that page's box. */
+body[data-mixed="1"] .mv-low { left: var(--low-x); right: auto; width: var(--low-w); padding-inline: 0; }
 .mv-low > * { pointer-events: auto; }
 .mv-low .rlow { width: min(100%, 560px); max-height: calc(100% - 16px); overflow-y: auto; gap: 8px; padding: 14px 16px 12px; touch-action: pan-y; }
 .mv-low .rlow > * { flex-shrink: 0; }
@@ -171,9 +179,9 @@ body[data-page="free"] .mv-low { display: none; }
 .mv-low .rplan-price, .mv-low .rplan-name { white-space: nowrap; }
 @media (min-width: 600px) {
   .mv-low .rplan-note { display: block; }
-  body[data-plans="2"] .mv-low .rpay-plans { grid-template-columns: 1fr 1fr; }
-  body[data-plans="2"] .mv-low .rplan { grid-template-columns: 1fr; }
-  body[data-plans="2"] .mv-low .rplan-cta { grid-column: auto; grid-row: auto; margin-top: 6px; }
+  body[data-plans="2"]:not([data-mixed="1"]) .mv-low .rpay-plans { grid-template-columns: 1fr 1fr; }
+  body[data-plans="2"]:not([data-mixed="1"]) .mv-low .rplan { grid-template-columns: 1fr; }
+  body[data-plans="2"]:not([data-mixed="1"]) .mv-low .rplan-cta { grid-column: auto; grid-row: auto; margin-top: 6px; }
 }
 /* Short screens: drop the explanation line so more of the page shows. */
 @media (max-height: 700px) and (max-width: 1023px) { .mv-low .rpay-lede { display: none; } }
@@ -220,9 +228,9 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
   .mv-zoom { display: flex; }
   .mv-hint { display: none; }
   .mv-low { padding-bottom: 16px; }
-  .mv-gate .rpay { width: min(100%, 880px); }
-  body[data-layout="scroll"] .mv-spread { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  body[data-layout="scroll"] .mv-leaf, body[data-layout="scroll"] .mv-leaf + .mv-leaf { width: min(48%, 560px); }
+  .mv-spread > .mv-gate .rpay { width: min(100%, 880px); }
+  /* Header buttons switch the layout here, so the bottom-bar toggle goes (reader: .page-layout-toggle). */
+  .mv-layout { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -230,9 +238,21 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
   .mv.is-settling .mv-leaf, .mv.is-settling .mv-gate, .mv.is-settling .mv-preview, .rhead, .rbar { transition: none; }
 }
 
-/* ── ಲೇಖನ ಓದಿ: direct link (one story) or stories panel (several) ───────── */
-/* body[data-reads] = how many stories the visible pages hold: 0 hides the button, 1 links straight in, 2+ opens the list. */
-body[data-reads="0"] .mv-read-one, body[data-reads="0"] .mv-read-many, body[data-reads="1"] .mv-read-many, body[data-reads="n"] .mv-read-one { display: none; }
+/* ── ಲೇಖನ ಓದಿ: direct link (one story), "N ಲೇಖನಗಳು" opening the stories panel (several), or the zoom reset ───────── */
+/* body[data-reads] = how many stories the visible pages hold: 0 hides the button, 1 links straight in, 2+ opens the list.
+   While zoomed (body[data-zoomed="1"]) the slot resets the zoom instead, even with no stories. */
+.mv-read-one, .mv-read-many, .mv-read-reset { display: none; }
+body[data-reads="1"][data-zoomed="0"] .mv-read-one, body[data-reads="n"][data-zoomed="0"] .mv-read-many, body[data-zoomed="1"] .mv-read-reset { display: grid; }
+
+/* ── Contents panel: two tabs (page order · by section) ────────────────── */
+.mv-tabs { display: flex; gap: 4px; padding: 8px 12px 0; border-bottom: 1px solid var(--line); }
+.mv-tab {
+  flex: 1 1 0; min-height: 44px; padding: 0 12px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted);
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer;
+}
+.mv-tab:hover { color: var(--ink); }
+.mv-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.mv-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* ── Pages panel: slider + thumbnails ──────────────────────────────────── */
 .rmenu--wide { width: min(100%, 640px); }
@@ -241,7 +261,7 @@ body[data-long="1"] .mv-scrub { display: flex; }
 .mv-scrub label { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 .mv-scrub input { flex: 1 1 auto; min-width: 0; min-height: 44px; accent-color: var(--accent); }
 .mv-scrub-go { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
-.mv-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 16px 12px; padding: 0 8px; }
+.mv-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; padding: 0 8px; }
 .mv-th { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
   color: var(--muted); font-family: var(--sans); font-size: 13px; font-variant-numeric: tabular-nums; }
 .mv-th.is-current { color: var(--ink); font-weight: 700; }
@@ -250,4 +270,25 @@ body[data-long="1"] .mv-scrub { display: flex; }
   border: 2px solid transparent; border-radius: 3px; background: var(--surface); box-shadow: 0 3px 10px rgba(0,0,0,.15); }
 .mv-th.is-current .mv-th-img { border-color: var(--accent); }
 .mv-th:hover .mv-th-img { border-color: var(--cta-gold-line); }
+.mv-th.is-target .mv-th-img { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
 .mv-th-pic { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Locked pages (this reader, this free limit): dimmed, a gold lock on the page and "ಪ್ರೀಮಿಯಂ" under the number. */
+.mv-th.is-locked .mv-th-pic { filter: brightness(.55) saturate(.6); }
+.mv-th-badge, .mv-th-prem { display: none; }
+.mv-th.is-locked .mv-th-badge { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.mv-th-badge .ri {
+  box-sizing: content-box; width: 20px; height: 20px; padding: 10px; border-radius: 50%; color: var(--cta-gold-ink);
+  background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); box-shadow: 0 2px 10px rgba(0,0,0,.45);
+}
+.mv-th.is-locked .mv-th-prem {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
+}
+.mv-th-prem .ri { width: 12px; height: 12px; }
+@media (min-width: 480px) { .mv-thumbs { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) { .mv-thumbs { grid-template-columns: repeat(6, 1fr); } }
+/* From 1024px the panel fills the width (reader: panel-card left 0 / right 0). */
+@media (min-width: 1024px) {
+  .rmenu--wide { width: 100%; border-left: 0; }
+  .mv-thumbs { grid-template-columns: repeat(8, 1fr); }
+}

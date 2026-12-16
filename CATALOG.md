@@ -52,11 +52,10 @@ earlier-in-issue back-link · subscriber = infinite scroll vs guest = finite end
 | F1 | **Flipbook reader + paywall** | free · subscriber · register · metering | su, my | ✅ | `App.tsx` / `Viewer.tsx` / `PageGate.tsx` → `screens/flipbook-reader/` |
 | F2 | **Flipbook landing** (cover + issue picker) | guest · subscriber | su, my | ✅ | `Home.tsx`, `ArchiveGrid.tsx`, `Calendar.tsx` → `screens/flipbook-landing/` |
 | F3 | **All-pages grid** (thumbnails) | — | su, my | ✅ | `Grid.tsx` → `screens/flipbook-grid/` |
-| F4 | **HD deep-zoom view** ("look closer") | — | su, my | ✅ | `ZoomViewer.tsx` / `PageView.tsx` → `screens/flipbook-zoom/` — built; not on the gallery index (reached from the reader's zoom control) |
 
 **F1 reading modes & behaviours** — built as toggles: single · spread (ಜೋಡಿ) ·
 vertical-scroll + the mobile thumbnail drawer / overflow-sheet mode switch.
-HD-zoom is the separate F4 screen.
+Zoom is in place on the reader page (− / reset / + and the `+` `-` keys), not a separate screen.
 
 ---
 
@@ -136,12 +135,12 @@ SRI-pinned — design *around* it, not inside it).
 ## Status
 
 The build-out is essentially complete. The one remaining ◻ is **S1** (root /
-marketing landing, bare domain). All of A (R1–R11), B (F1–F4), C, D, and S2–S3
+marketing landing, bare domain). All of A (R1–R11), B (F1–F3), C, D, and S2–S3
 are built and live on GitHub Pages.
 
-Count: **25 screens** (24 built · 1 planned) + 12 cross-cutting behaviours +
+Count: **24 screens** (23 built · 1 planned) + 12 cross-cutting behaviours +
 5 shared components.
 
-> Two built screens — **F4** HD deep-zoom and **D4** Privacy centre — are not
-> surfaced on the gallery `index.html` (the detailed listing is kept as
-> `index-detailed.html`). The screens themselves remain published and reachable.
+> One built screen — **D4** Privacy centre — is not surfaced on the gallery
+> `index.html` (the detailed listing is kept as `index-detailed.html`). The
+> screen itself remains published and reachable.

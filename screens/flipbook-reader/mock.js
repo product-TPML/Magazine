@@ -41,6 +41,9 @@ const artUrl = (id) => ED_URL + '?ed=' + ed.key + '&id=' + id;
 // Guest · Registered · Subscriber · Expired (expired = non-subscriber rules).
 function setReader(which) { mark('reader', which); body.dataset.reader = which; if (ed) { renderLeaves(); update(); } }
 
+// Free pages: up to the contents page, or one page more (so a spread can be free | locked).
+function setFree(which) { mark('free', which); body.dataset.free = which; if (ed) { renderLeaves(); update(); } }
+
 // Low-resolution prompt with one plan card or two.
 function setPlans(count) { mark('plans', count); body.dataset.plans = count; }
 
@@ -92,7 +95,7 @@ document.addEventListener('click', (e) => {
 // Mockbar "Pages": jump to the cover, the index page, or the first page after it.
 function jumpTo(which) {
   if (!ed) return;
-  goTo(which === 'cover' ? 1 : which === 'index' ? ed.indexPage : Math.min(ed.pages.length, ed.indexPage + 1));
+  goTo(which === 'cover' ? 1 : which === 'index' ? ed.indexPage : Math.min(ed.pages.length, freeLimit() + 1));
 }
 
 // ── Pages: which are visible, and how ─────────────────────────────────────────
@@ -121,8 +124,15 @@ function step(dir) {
   goTo(dir > 0 ? (s === 1 ? 2 : s + 2) : (s <= 2 ? 1 : s - 2));
 }
 
-// A page the reader may read in full: up to the index page, or any page for subscribers.
-const readable = (n) => n <= ed.indexPage || body.dataset.reader === 'sub';
+// A page the reader may read in full: up to the free limit (the index page, or one more), or any page for subscribers.
+const freeLimit = () => ed.indexPage + (body.dataset.free === 'plus' ? 1 : 0);
+const readable = (n) => n <= freeLimit() || body.dataset.reader === 'sub';
+// Two pages on screen and exactly one of them locked: each page then carries its own wall / prompt (reader: per-page paywall).
+function isMixed() {
+  if (!ed || isScroll() || !useSpread()) return false;
+  const vis = visiblePages();
+  return vis.length === 2 && readable(vis[0]) !== readable(vis[1]);
+}
 
 // One page. Readable pages carry article hotspots (coords.json); the drag preview leaves them out.
 function leafHtml(pg, lazy, preview) {
@@ -130,13 +140,13 @@ function leafHtml(pg, lazy, preview) {
   const hots = full && !preview ? pg.hot.filter((h) => ed.articles[h.id]).map((h) =>
     '<a class="mv-hot" href="' + artUrl(h.id) + '" style="top:' + h.top + ';left:' + h.left + ';width:' + h.width + ';height:' + h.height
     + '" aria-label="ಓದಿ: ' + esc(ed.articles[h.id].title || 'ಲೇಖನ') + '"></a>').join('') : '';
-  return '<div class="mv-leaf" data-n="' + pg.n + '" data-acc="' + (pg.n <= ed.indexPage ? 'free' : 'after') + '"><div class="mv-art">'
+  return '<div class="mv-leaf" data-n="' + pg.n + '" data-acc="' + (pg.n <= freeLimit() ? 'free' : 'after') + '"><div class="mv-art">'
     + '<img class="mv-img" ' + (lazy ? 'loading="lazy" ' : '') + 'decoding="async" draggable="false" src="' + (full ? pg.src : pg.thumb) + '" alt="ಪುಟ ' + pg.n + '">'
     + hots + '</div></div>';
 }
 
 function renderLeaves() {
-  const spread = $('#mv-spread'), gate = spread.querySelector('.mv-gate');
+  const spread = $('#mv-spread'), gate = spread.querySelector(':scope > .mv-gate');
   spread.querySelectorAll('.mv-leaf, .mv-error').forEach((n) => n.remove());
   const vertical = isScroll();
   const pages = vertical ? ed.pages : visiblePages().map((n) => ed.pages[n - 1]);
@@ -144,11 +154,33 @@ function renderLeaves() {
   tmp.innerHTML = pages.map((pg) => leafHtml(pg, vertical)).join('');
   const leaves = [...tmp.children];
   leaves.forEach((l) => spread.insertBefore(l, gate));
+  // Mixed spread: the locked page carries its own copy of the wall; the canvas-wide one stays hidden (CSS, body[data-mixed]).
+  body.dataset.mixed = isMixed() ? '1' : '0';
+  if (body.dataset.mixed === '1') {
+    const card = gate.querySelector('.rpay').cloneNode(true);
+    card.classList.remove('rfold'); card.classList.add('rpay--page');
+    card.setAttribute('aria-label', card.querySelector('.rpay-title').textContent);
+    card.removeAttribute('aria-labelledby'); card.querySelector('.rpay-title').removeAttribute('id');
+    const wrap = document.createElement('div');
+    wrap.className = 'mv-gate mv-gate--page r-anon';
+    wrap.appendChild(card);
+    leaves.find((l) => !readable(Number(l.dataset.n))).querySelector('.mv-art').appendChild(wrap);
+  }
   // Vertical: the pinned wall sits before the first page after the index.
   const firstAfter = vertical ? leaves.find((l) => l.dataset.acc === 'after') : null;
   if (firstAfter) spread.insertBefore(gate, firstAfter);
   $('.mv-canvas').scrollTop = 0;
   if (vertical) scrollToPage(page);
+}
+
+// Mixed spread, registered / expired: the low-resolution prompt docks under the locked page only (the width of that page).
+function dockLow() {
+  const low = $('.mv-low');
+  const leaf = body.dataset.mixed === '1' && [...spreadEl.querySelectorAll('.mv-leaf')].find((l) => !readable(Number(l.dataset.n)));
+  if (!leaf) { low.style.removeProperty('--low-x'); low.style.removeProperty('--low-w'); return; }
+  const r = leaf.querySelector('.mv-img').getBoundingClientRect(), s = stage.getBoundingClientRect();
+  low.style.setProperty('--low-x', (r.left - s.left) + 'px');
+  low.style.setProperty('--low-w', r.width + 'px');
 }
 
 function scrollToPage(p) {
@@ -160,12 +192,13 @@ function scrollToPage(p) {
 function update() {
   const vis = visiblePages();
   $('.mv-pno').textContent = vis.length > 1 ? 'ಪುಟಗಳು ' + vis[0] + '–' + vis[1] : 'ಪುಟ ' + vis[0];
-  body.dataset.page = vis.every((n) => n <= ed.indexPage) ? 'free' : 'after';
+  body.dataset.page = vis.every((n) => n <= freeLimit()) ? 'free' : 'after';
 
   const ids = [];
   vis.forEach((n) => ed.pages[n - 1].articles.forEach((id) => { if (!ids.includes(id)) ids.push(id); }));
   body.dataset.reads = ids.length === 0 ? '0' : ids.length === 1 ? '1' : 'n';
   if (ids.length === 1) $('.mv-read-one').href = artUrl(ids[0]);
+  $('.mv-read-n').textContent = ids.length + ' ಲೇಖನಗಳು';
   $('#stories-body').innerHTML = ids.map((id) => rowHtml(ed.articles[id])).join('');
 
   const chips = $('.mv-low-arts');
@@ -178,14 +211,15 @@ function update() {
   const q = new URLSearchParams(location.search);
   q.set('p', vis[0]); q.set('ed', ed.key);
   history.replaceState(null, '', location.pathname + '?' + q.toString());
-  const zoom = $('a.mv-zoom-btn');
-  if (zoom) zoom.href = '../flipbook-zoom/?ed=' + ed.key + '&p=' + vis[0];
 
   document.querySelectorAll('.mv-th').forEach((t) => {
     const on = vis.includes(Number(t.dataset.go));
     t.classList.toggle('is-current', on);
+    t.classList.toggle('is-locked', !readable(Number(t.dataset.go)));
+    t.classList.remove('is-target');
     if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
   });
+  dockLow();
   $('.mv-prev').disabled = vis[0] <= 1;
   $('.mv-next').disabled = vis[vis.length - 1] >= ed.pages.length;
   $('#mv-scrub-range').value = vis[0];
@@ -197,21 +231,50 @@ function rowHtml(a) {
     + (a.byline ? '<small>' + esc(a.byline) + '</small>' : '') + '</span><span class="rrow-meta">ಪುಟ ' + a.page + '</span></a>';
 }
 
-function buildPanels() {
-  // Contents: real articles grouped by section, in reading order.
+// Contents: two views of the real articles. Page order = reading order (page, then top to bottom); by section = grouped.
+const TAB_KEY = 'mv-contents-tab', TABS = ['order', 'section'];
+function contentsHtml(tab) {
+  if (tab === 'order') return ed.order.map((id) => rowHtml(ed.articles[id])).join('');
   const groups = [], byName = {};
   ed.order.forEach((id) => {
     const a = ed.articles[id], name = a.section || 'ಇತರೆ';
     if (!byName[name]) { byName[name] = []; groups.push(name); }
     byName[name].push(a);
   });
-  $('#contents-body').innerHTML = groups.map((g) =>
-    '<h3 class="rlist-h">' + esc(g) + '</h3>' + byName[g].map(rowHtml).join('')).join('');
+  return groups.map((g) => '<h3 class="rlist-h">' + esc(g) + '</h3>' + byName[g].map(rowHtml).join('')).join('');
+}
+function setTab(tab, focus) {
+  if (!TABS.includes(tab)) tab = 'order';
+  document.querySelectorAll('.mv-tab').forEach((b) => {
+    const on = b.dataset.tab === tab;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+    if (on) { $('#contents-body').setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
+  });
+  if (ed) $('#contents-body').innerHTML = contentsHtml(tab);
+  try { localStorage.setItem(TAB_KEY, tab); } catch (_) {}
+}
+function savedTab() { try { return localStorage.getItem(TAB_KEY); } catch (_) { return null; } }
+$('.mv-tabs').addEventListener('click', (e) => { const b = e.target.closest('.mv-tab'); if (b) setTab(b.dataset.tab); });
+$('.mv-tabs').addEventListener('keydown', (e) => {
+  const i = TABS.indexOf(document.activeElement.dataset.tab);
+  if (i < 0) return;
+  const next = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
+  if (next < 0) return;
+  e.preventDefault(); setTab(TABS[next], true);
+});
 
-  // Pages: every page's thumbnail; the slider only over 80 pages.
+const LOCK_ICON = '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+function buildPanels() {
+  setTab(TABS.includes(savedTab()) ? savedTab() : 'order');
+
+  // Pages: every page's thumbnail; locked ones (update() sets .is-locked) show a lock and "ಪ್ರೀಮಿಯಂ"; the slider only over 80 pages.
   const total = ed.pages.length;
   $('.mv-thumbs').innerHTML = ed.pages.map((pg) =>
-    '<button class="mv-th" type="button" data-go="' + pg.n + '"><span class="mv-th-img"><img class="mv-th-pic" loading="lazy" src="' + pg.thumb + '" alt=""></span><span>ಪುಟ ' + pg.n + '</span></button>').join('');
+    '<button class="mv-th" type="button" data-go="' + pg.n + '"><span class="mv-th-img"><img class="mv-th-pic" loading="lazy" src="' + pg.thumb + '" alt="">'
+    + '<span class="mv-th-badge" aria-hidden="true">' + LOCK_ICON + '</span></span><span>ಪುಟ ' + pg.n + '</span>'
+    + '<span class="mv-th-prem">' + LOCK_ICON + 'ಪ್ರೀಮಿಯಂ</span></button>').join('');
   body.dataset.long = total > 80 ? '1' : '0';
   const range = $('#mv-scrub-range');
   range.min = 1; range.max = total;
@@ -263,20 +326,25 @@ function turn(dir) {
 }
 stage.addEventListener('animationend', () => stage.classList.remove('mv-turn-next', 'mv-turn-prev'));
 
-// Zoom: only pages shown in full resolution, up to their real pixels (max 4×).
+// Zoom: only pages shown in full resolution, up to their real pixels in both directions (max 4×; reader: maxPageZoom).
 function maxZoom() {
   const imgs = [...spreadEl.querySelectorAll('.mv-leaf .mv-img')].filter((i) => i.offsetParent && readable(Number(i.closest('.mv-leaf').dataset.n)));
   if (!imgs.length) return 1;
-  return Math.min(4, ...imgs.map((i) => (i.naturalWidth && i.clientWidth ? Math.max(1, i.naturalWidth / i.clientWidth) : 1)));
+  return Math.min(4, ...imgs.map((i) => (i.naturalWidth && i.naturalHeight && i.clientWidth && i.clientHeight
+    ? Math.max(1, Math.min(i.naturalWidth / i.clientWidth, i.naturalHeight / i.clientHeight)) : 1)));
 }
+// A zoomed page may be dragged until only 64px of it is left in view (reader: clampPageZoom).
 function renderZoom() {
   if (zoom.scale <= 1.01) { zoom.scale = 1; zoom.x = 0; zoom.y = 0; }
-  const mx = Math.max(0, (spreadEl.offsetWidth * zoom.scale - canvas.clientWidth) / 2);
-  const my = Math.max(0, (spreadEl.offsetHeight * zoom.scale - canvas.clientHeight) / 2);
-  zoom.x = Math.max(-mx, Math.min(mx, zoom.x));
-  zoom.y = Math.max(-my, Math.min(my, zoom.y));
+  const cw = canvas.clientWidth, ch = canvas.clientHeight, w = spreadEl.offsetWidth * zoom.scale, h = spreadEl.offsetHeight * zoom.scale;
+  const vx = Math.min(64, cw, w), vy = Math.min(64, ch, h);
+  zoom.x = Math.max(vx - cw / 2 - w / 2, Math.min(cw / 2 - vx + w / 2, zoom.x));
+  zoom.y = Math.max(vy - ch / 2 - h / 2, Math.min(ch / 2 - vy + h / 2, zoom.y));
   spreadEl.style.transform = zoom.scale === 1 ? '' : 'translate3d(' + zoom.x + 'px,' + zoom.y + 'px,0) scale(' + zoom.scale + ')';
   canvas.classList.toggle('is-zoomed', zoom.scale > 1);
+  body.dataset.zoomed = zoom.scale > 1 ? '1' : '0';
+  $('.mv-zoom-reset').hidden = zoom.scale <= 1;
+  $('.mv-zoom-in').disabled = zoom.scale >= maxZoom() - .001;
 }
 // Anchor: the point (relative to the canvas centre) that stays under the fingers.
 function setZoom(scale, ax, ay) {
@@ -288,15 +356,27 @@ function setZoom(scale, ax, ay) {
   renderZoom();
 }
 function resetZoom() { zoom.scale = 1; renderZoom(); }
+// A page image finishing its load changes the real-pixel limit (+ enables once it is known).
+spreadEl.addEventListener('load', renderZoom, true);
 
 function setChrome(visible) { body.classList.toggle('mv-chrome-hidden', !visible); }
 
 $('.mv-prev').addEventListener('click', () => ed && turn(-1));
 $('.mv-next').addEventListener('click', () => ed && turn(1));
+// In-place zoom (reader: − / reset / + in half steps); the bottom-bar button resets while zoomed.
+$('.mv-zoom-out').addEventListener('click', () => setZoom(zoom.scale - .5, 0, 0));
+$('.mv-zoom-in').addEventListener('click', () => setZoom(zoom.scale + .5, 0, 0));
+$('.mv-zoom-reset').addEventListener('click', resetZoom);
+$('.mv-read-reset').addEventListener('click', resetZoom);
+// Keys (reader: app.js): ignored while focus is on a control or a panel is open.
 document.addEventListener('keydown', (e) => {
-  if (!ed || (e.target.closest && e.target.closest('input, textarea, select')) || document.querySelector('.rmenu-host:not([hidden])')) return;
+  if (!ed || (e.target.matches && e.target.matches('input, select, textarea, button, a')) || document.querySelector('.rmenu-host:not([hidden])')) return;
   if (e.key === 'ArrowLeft') turn(-1);
   else if (e.key === 'ArrowRight') turn(1);
+  else if (e.key === 'Home') goTo(1);
+  else if (e.key === 'End') goTo(ed.pages.length);
+  else if (!isScroll() && (e.key === '+' || e.key === '=')) setZoom(zoom.scale + .5, 0, 0);
+  else if (!isScroll() && e.key === '-') setZoom(zoom.scale - .5, 0, 0);
 });
 
 (function () {
@@ -305,7 +385,7 @@ document.addEventListener('keydown', (e) => {
   let pinch = null;  // the two-finger gesture
   let suppressClick = false;
   const IGNORE = '.mv-gate .rpay, .mv-low, .mv-nav, .mv-zoom, .mv-hint';
-  const moving = () => [...spreadEl.querySelectorAll('.mv-leaf'), spreadEl.querySelector('.mv-gate')].filter(Boolean);
+  const moving = () => [...spreadEl.querySelectorAll('.mv-leaf'), spreadEl.querySelector(':scope > .mv-gate')].filter(Boolean);
   const centre = () => { const r = canvas.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
   function place(travel, preview) {
@@ -395,7 +475,7 @@ document.addEventListener('keydown', (e) => {
     if (isScroll() || zoom.scale > 1 || !cur.swipe) { g = null; return; }
     const w = canvas.clientWidth;
     const dir = dx < 0 ? 1 : -1;
-    const flick = Math.abs(cur.vx) > 0.7 && Math.sign(cur.vx) === -dir;
+    const flick = Math.abs(cur.vx) > 0.7; // a fast flick commits whichever way the drag went (reader: gestures.js)
     if (useSpread()) { g = null; if (Math.abs(dx) > 50) turn(dir); return; }
     if (cur.preview && (Math.abs(dx) > Math.max(50, w * 0.2) || flick)) {
       clearPreview(); place(0); g = null; turn(dir);
@@ -420,13 +500,13 @@ document.addEventListener('keydown', (e) => {
     setZoom(zoom.scale * Math.exp(-e.deltaY * 0.01), e.clientX - cx, e.clientY - cy);
   }, { passive: false });
 
-  // Vertical layout: the page nearest the top of the canvas is the current page.
+  // Vertical layout: the page crossing 40% of the canvas height is the current page (reader: syncScrollPage).
   let raf = 0;
   canvas.addEventListener('scroll', () => {
     if (!isScroll() || !ed || raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
-      const top = canvas.getBoundingClientRect().top + canvas.clientHeight * 0.3;
+      const top = canvas.getBoundingClientRect().top + canvas.clientHeight * 0.4;
       const leaf = [...canvas.querySelectorAll('.mv-leaf')].find((l) => l.getBoundingClientRect().bottom > top);
       if (leaf && Number(leaf.dataset.n) !== page) { page = Number(leaf.dataset.n); update(); }
     });
@@ -450,11 +530,18 @@ document.addEventListener('keydown', (e) => {
     if (e.target.closest('[data-close-panel]')) close();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  $('#mv-scrub-range').addEventListener('input', (e) => { $('#mv-scrub-out').textContent = e.target.value; });
+  // The slider only picks a page: it highlights the thumbnail and scrolls it into view; Enter (or ಹೋಗಿ) goes there.
+  $('#mv-scrub-range').addEventListener('input', (e) => {
+    $('#mv-scrub-out').textContent = e.target.value;
+    document.querySelectorAll('.mv-th.is-target').forEach((t) => t.classList.remove('is-target'));
+    const th = document.querySelector('.mv-th[data-go="' + e.target.value + '"]');
+    if (th) { th.classList.add('is-target'); th.scrollIntoView({ block: 'nearest' }); }
+  });
+  $('#mv-scrub-range').addEventListener('keydown', (e) => { if (e.key === 'Enter') { goTo(Number(e.target.value)); close(); } });
 })();
 
 // Window or canvas resized: show or drop the second page, keeping the current one.
-new ResizeObserver(() => { if (ed && useSpread() !== (body.dataset.spread === 'on')) goTo(page); }).observe(canvas);
+new ResizeObserver(() => { if (ed && useSpread() !== (body.dataset.spread === 'on')) goTo(page); else if (ed) dockLow(); }).observe(canvas);
 syncLayoutControls();
 
 start();
