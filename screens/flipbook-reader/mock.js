@@ -210,7 +210,8 @@ function update() {
   body.dataset.reads = ids.length === 0 ? '0' : ids.length === 1 ? '1' : 'n';
   if (ids.length === 1) $('.mv-read-one').href = artUrl(ids[0]);
   $('.mv-read-n').textContent = ids.length + ' ಲೇಖನಗಳು';
-  $('#stories-body').innerHTML = ids.map((id) => rowHtml(ed.articles[id])).join('');
+  $('#stories-body').innerHTML = '<div class="rcards">' + ids.map((id) => rowHtml(ed.articles[id])).join('') + '</div>';
+  fillThumbs($('#stories-body'));
 
   const chips = $('.mv-low-arts');
   chips.hidden = ids.length === 0;
@@ -237,14 +238,32 @@ function update() {
   $('#mv-scrub-out').textContent = vis[0];
 }
 
+// Article rows are cards: the brand tile first, swapped for the article's first photo once it loads (fillThumbs).
 function rowHtml(a) {
-  return '<a class="rrow" href="' + artUrl(a.id) + '"><span class="rrow-copy"><strong>' + esc(a.title || 'ಲೇಖನ') + '</strong>'
+  return '<a class="rrow" data-id="' + a.id + '" href="' + artUrl(a.id) + '"><span class="rrow-ph rrow-fb"><span class="nandi" aria-hidden="true"></span></span>'
+    + '<span class="rrow-copy"><strong>' + esc(a.title || 'ಲೇಖನ') + '</strong>'
     + (a.byline ? '<small>' + esc(a.byline) + '</small>' : '') + '</span><span class="rrow-meta">ಪುಟ ' + a.page + '</span></a>';
 }
 
 // Contents: two views of the real articles. Page order = reading order (page, then top to bottom); by section = grouped.
 const TAB_KEY = 'mv-contents-tab', TABS = ['order', 'section'];
+const photoOf = {};
+function fillThumbs(box) {
+  box.querySelectorAll('.rrow[data-id]').forEach((row) => {
+    const key = ed.key, id = row.dataset.id;
+    (photoOf[key + ':' + id] ||= V.article(key, id).then((a) => (a.photos[0] || {}).src || null, () => null)).then((src) => {
+      const slot = row.querySelector('.rrow-fb');
+      if (!src || !slot || ed.key !== key) return;
+      slot.className = 'rrow-ph';
+      slot.style.backgroundImage = "url('" + src + "')";
+      slot.innerHTML = '<img class="rrow-thumb" src="' + src + '" alt="" loading="lazy">';
+    });
+  });
+}
 function contentsHtml(tab) {
+  return '<div class="rcards">' + contentsRows(tab) + '</div>';
+}
+function contentsRows(tab) {
   if (tab === 'order') return ed.order.map((id) => rowHtml(ed.articles[id])).join('');
   const groups = [], byName = {};
   ed.order.forEach((id) => {
@@ -262,7 +281,7 @@ function setTab(tab, focus) {
     b.tabIndex = on ? 0 : -1;
     if (on) { $('#contents-body').setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
   });
-  if (ed) $('#contents-body').innerHTML = contentsHtml(tab);
+  if (ed) { $('#contents-body').innerHTML = contentsHtml(tab); fillThumbs($('#contents-body')); }
   try { localStorage.setItem(TAB_KEY, tab); } catch (_) {}
 }
 function savedTab() { try { return localStorage.getItem(TAB_KEY); } catch (_) { return null; } }
