@@ -141,11 +141,10 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
   font-family: var(--sans); font-size: 15.2px; font-weight: 800; line-height: 20px; white-space: nowrap; text-decoration: none;
   transform: translate(-50%, 12px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s;
 }
-.asub.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+/* Shown only while the bottom bar is; hidden with it while reading, as in the reader. */
+body:not(.chrome-hidden) .asub.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 .asub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 body[data-reader="sub"] .asub { display: none; }
-/* Bottom bar hidden while reading: the pill drops to the screen edge. */
-body.chrome-hidden .asub { bottom: calc(12px + env(safe-area-inset-bottom)); }
 .asub .nandi { width: 20px; height: 20px; }
 @media (max-width: 479px) {
   .asub { gap: 4px; }
