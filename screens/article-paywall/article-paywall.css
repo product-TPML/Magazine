@@ -76,10 +76,10 @@ body[data-load="error"] .afeed > :not(.astory--main) { display: none; }
 .abody--loading { -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
 
 /* Access states. */
-.awall { display: none; margin: 8px 0 32px; }
-body[data-reader="guest"] .awall--reg { display: flex; }
-body[data-reader="reg"][data-meter="spent"] .awall--pay,
-body[data-reader="lapsed"] .awall--pay { display: flex; }
+.awall { margin: 8px 0 32px; }
+/* Shown: guest → registration wall; registered past the limit, or expired → paywall. Display itself comes from .rpay / .rfold. */
+body:not([data-reader="guest"]) .awall--reg,
+body:not([data-reader="lapsed"]):not([data-reader="reg"][data-meter="spent"]) .awall--pay { display: none; }
 /* Behind a wall: hide the rest and fade the last preview paragraph. */
 body[data-reader="guest"] .astory:not(.astory--next) .arest,
 body[data-reader="reg"][data-meter="spent"] .astory:not(.astory--next) .arest,
@@ -156,6 +156,8 @@ body.lb-open { overflow: hidden; }
   .ahead { padding-left: 24px; }
   .awall { padding: 28px 32px 32px; }
 }
+/* Desktop: the wall is wider than the text column (two columns), centred on it. */
+@media (min-width: 1024px) { .awall { width: min(880px, 100vw - 48px); margin-inline: calc(50% - min(440px, 50vw - 24px)); } }
 
 /* Real article body: split preview, sub-heads, hidden-state helpers. */
 .anext[hidden], .astory--next[hidden], .atags[hidden], .agallery[hidden] { display: none; }
