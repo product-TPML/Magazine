@@ -123,7 +123,7 @@ body[data-layout="scroll"] .mv-spread { flex-direction: column; align-items: cen
 body[data-layout="scroll"] .mv-leaf, body[data-layout="scroll"] .mv-leaf + .mv-leaf { display: flex; justify-content: center; width: min(100%, 62.5rem); }
 body[data-layout="scroll"] .mv-art { width: 100%; }
 body[data-layout="scroll"] .mv-img { height: auto; width: 100%; }
-body[data-layout="scroll"] .mv-nav, body[data-layout="scroll"] .mv-zoom, body[data-layout="scroll"] .mv-hint { display: none; }
+body[data-layout="scroll"] .mv-nav, body[data-layout="scroll"] .mv-zoom { display: none; }
 /* Phones and tablets: one page per screen, snapping (reader: .page-canvas.is-snap). */
 @media (max-width: 1023px) {
   body[data-layout="scroll"] .mv-canvas { padding: 0; container-type: size; scroll-snap-type: y mandatory; }
@@ -211,19 +211,11 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
 .mv-low-art:hover { background: rgba(255,255,255,.12); }
 .mv-low-art:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 
-/* ── Phones: one-time swipe hint ───────────────────────────────────────── */
-.mv-hint { position: absolute; top: 16px; left: 50%; z-index: 6; transform: translateX(-50%);
-  display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); min-height: 44px; padding: 6px 16px;
-  border: 0; border-radius: 999px; background: rgba(20,16,12,.86); color: #FFFFFF; cursor: pointer;
-  font-family: var(--sans); font-size: 13.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
-.mv-hint[hidden] { display: none; }
-
 /* ── Desktop: wider canvas, prev / next arrows, zoom controls ──────────── */
 @media (min-width: 1024px) {
   .mv-canvas { padding: 20px 72px; --gx: 144px; --gy: 40px; }
   .mv-nav { display: grid; }
   .mv-zoom { display: flex; }
-  .mv-hint { display: none; }
   .mv-low { padding-bottom: 16px; }
   .mv-spread > .mv-gate .rpay { width: min(100%, 880px); }
   /* Header buttons switch the layout here, so the bottom-bar toggle goes (reader: .page-layout-toggle). */

@@ -384,7 +384,7 @@ document.addEventListener('keydown', (e) => {
   let g = null;      // the one-finger gesture: start point, intent, preview
   let pinch = null;  // the two-finger gesture
   let suppressClick = false;
-  const IGNORE = '.mv-gate .rpay, .mv-low, .mv-nav, .mv-zoom, .mv-hint';
+  const IGNORE = '.mv-gate .rpay, .mv-low, .mv-nav, .mv-zoom';
   const moving = () => [...spreadEl.querySelectorAll('.mv-leaf'), spreadEl.querySelector(':scope > .mv-gate')].filter(Boolean);
   const centre = () => { const r = canvas.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
