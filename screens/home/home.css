@@ -41,7 +41,17 @@
   font-family: var(--sans); font-size: 16px; font-weight: 600; text-decoration: none;
 }
 .hhero-read:hover { filter: brightness(.96); }
-/* Continue reading + hero story — two quiet links under Read now. */
+/* Cover story: a small card under Read now, the whole card is the link. */
+.hhero-story {
+  display: grid; justify-items: start; gap: 2px; margin-top: 4px; padding: 10px 12px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: var(--r-sm);
+  color: var(--bar-ink); text-decoration: none;
+}
+.hhero-story-read { margin-top: 6px; color: var(--cta-gold-text); font-family: var(--sans); font-size: 13.5px; font-weight: 700; }
+.hhero-story:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
+.hhero-story:hover .hhero-story-read { text-decoration: underline; text-underline-offset: 3px; }
+.hhero-story:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
+/* Continue reading — a quiet link under Read now. */
 .hhero-link {
   display: grid; gap: 2px; min-height: 44px; padding: 8px 0 0;
   border-top: 1px solid rgba(var(--bar-ink-rgb), .22); color: var(--bar-ink); text-decoration: none;
