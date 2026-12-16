@@ -110,7 +110,7 @@
         '<span class="pub-sumy">ವಾರ್ತಾಸೇತು</span>' +
       '</a>';
     var subscribe = '<a class="rhead-sub" href="' + ROOT + 'screens/subscribe-sumy/"><span><i class="nandi" aria-hidden="true"></i><b class="rhead-sub-txt">ಚಂದಾದಾರರಾಗಿ</b></span></a>';
-    var account = '<a class="ricon rhead-account" href="' + ROOT + 'screens/account/" aria-label="ಸೈನ್ ಇನ್ / ನನ್ನ ಪ್ರೊಫೈಲ್">' + I.user + '</a>';
+    var account = '<a class="ricon rhead-account" href="' + ROOT + 'screens/account/" aria-label="ಸೈನ್ ಇನ್ / ನನ್ನ ಪ್ರೊಫೈಲ್"><span class="rhead-account-ico" aria-hidden="true"></span></a>';
     var menuBtn = '<button class="ricon rhead-menu" type="button" aria-label="ಮೆನು ತೆರೆಯಿರಿ" aria-expanded="false" aria-controls="rmenu">' + I.menu + '</button>';
 
     var VIEWS = [
