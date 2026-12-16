@@ -10,9 +10,9 @@
 .sb { position: relative; }
 
 .sb-form { display: flex; gap: 8px; margin: 0 0 12px; }
-.sb-input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; font-family: var(--sans); font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.sb-input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; font-family: var(--sans); font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
 .sb-input:focus, .sb-input.is-focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-.sb-go { flex: none; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; cursor: pointer; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 15px; font-weight: 600; }
+.sb-go { flex: none; min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--r-sm); cursor: pointer; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 15px; font-weight: 600; }
 .sb-go:hover { filter: brightness(1.05); }
 .sb-hint, .sb-empty { margin: 10px 2px 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 .sb-count { margin: 4px 2px 0; font-size: 13px; color: var(--muted); }
@@ -41,7 +41,7 @@
 .sb-more { min-height: 44px; font-size: var(--fs-base); }
 
 .sr-note { max-width: 720px; margin: 8px auto 0; font-size: 12px; color: var(--muted); }
-.sr-note code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--tint); color: var(--accent); padding: 1px 6px; border-radius: 4px; }
+.sr-note code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--tint); color: var(--accent); padding: 1px 6px; border-radius: var(--r-sm); }
 @media (min-width: 768px) {
   .sr-h1 { font-size: 26px; }
 }

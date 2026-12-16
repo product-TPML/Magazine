@@ -12,7 +12,7 @@
 @media (min-width: 768px) { .wrap { padding: 40px 20px 20px; } }
 
 /* ── ComingSoon card (ported from ComingSoon.astro <style>) ───────────────── */
-.soon { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 36px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); text-align: center; }
+.soon { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 36px 20px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); text-align: center; }
 .soon-badge { font-family: var(--display); font-size: 12px; font-weight: 600; color: var(--accent); background: var(--tint); border-radius: 999px; padding: 4px 14px; }
 .soon-title { font-family: var(--headline); font-weight: 600; font-size: clamp(24px, 6vw, 32px); line-height: 1.3; margin: 0; color: var(--ink); text-wrap: balance; }
 .soon-blurb { font-family: var(--sans); font-size: 16px; line-height: var(--lh-prose); color: var(--body); margin: 0; max-width: 46ch; }

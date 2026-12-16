@@ -17,7 +17,7 @@ body { margin: 0; font-family: var(--sans); background: var(--surround); }
 .pgrid { max-width: 1344px; margin: 0 auto; padding: 12px 12px 40px; }
 .pgrid-head { display: flex; align-items: center; gap: 8px; margin: 4px 0 16px; }
 .pgrid-back {
-  display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 10px; color: var(--ink);
+  display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--r-sm); color: var(--ink);
 }
 .pgrid-back:hover { background: var(--tint); }
 .pgrid-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -46,7 +46,7 @@ body { margin: 0; font-family: var(--sans); background: var(--surround); }
   transition: border-color .15s, transform .1s;
   display: flex; flex-direction: column;
 }
-.grid-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.grid-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); }
 .grid-cell:hover .gthumb { border-color: var(--cta-gold-line); transform: translateY(-2px); }
 .grid-cell.is-current .gthumb { border-color: var(--accent); }
 .gt-band {

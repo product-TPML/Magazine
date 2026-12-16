@@ -10,7 +10,7 @@
 .arow-fb img { width: 30px; height: 30px; object-fit: contain; opacity: .92; }
 .pg-note {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px;
-  margin-top: 28px; padding: 12px 14px; border-radius: 10px; background: var(--tint);
+  margin-top: 28px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--tint);
   font-size: 14.5px; color: var(--muted);
 }
 .pg-note a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--accent); text-decoration: none; }

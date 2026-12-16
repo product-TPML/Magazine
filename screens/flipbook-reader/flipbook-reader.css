@@ -64,7 +64,7 @@ body[data-spread="on"] .mv-canvas { --page-h: min(100cqh - var(--gy), (100cqw - 
 
 /* Article hotspots on readable pages (reader's .hotspot): invisible until hover / focus. */
 .mv-hot {
-  position: absolute; z-index: 1; border: 1px solid transparent; border-radius: 4px;
+  position: absolute; z-index: 1; border: 1px solid transparent; border-radius: var(--r-sm);
 }
 .mv-hot:hover, .mv-hot:focus-visible {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -105,7 +105,7 @@ body[data-spread="on"] .mv-canvas { --page-h: min(100cqh - var(--gy), (100cqw - 
 .mv-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: none; gap: 5px; }
 .mv-zoom-btn {
   display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink);
-  background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
+  background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: var(--r-sm); cursor: pointer;
 }
 .mv-zoom-btn:hover { background: var(--surface-2); }
 .mv-zoom-btn:disabled { opacity: .48; cursor: not-allowed; }
@@ -191,7 +191,7 @@ body[data-mixed="1"] .mv-low { left: var(--low-x); right: auto; width: var(--low
 .mv-low-x:focus-visible, .mv-low-strip:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 .mv-low-strip {
   display: none; align-items: center; gap: 10px; width: min(100%, 560px); min-height: 48px; padding: 6px 12px;
-  border: 0; border-radius: 9px; cursor: pointer; text-align: left;
+  border: 0; border-radius: var(--r-sm); cursor: pointer; text-align: left;
   background: linear-gradient(132deg, var(--bar-deep) 37.64%, var(--bar) 91.6%); color: var(--cta-gold-text);
   font-family: var(--sans); font-size: 14.5px; font-weight: 600; box-shadow: 0 0 8px rgba(0,0,0,.25);
 }
@@ -248,12 +248,12 @@ body[data-reads="1"][data-zoomed="0"] .mv-read-one, body[data-reads="n"][data-zo
 body[data-long="1"] .mv-scrub { display: flex; }
 .mv-scrub label { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 .mv-scrub input { flex: 1 1 auto; min-width: 0; min-height: 44px; accent-color: var(--accent); }
-.mv-scrub-go { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.mv-scrub-go { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .mv-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; padding: 0 8px; }
 .mv-th { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
   color: var(--muted); font-family: var(--sans); font-size: 13px; font-variant-numeric: tabular-nums; }
 .mv-th.is-current { color: var(--ink); font-weight: 700; }
-.mv-th:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.mv-th:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); }
 .mv-th-img { position: relative; display: flex; flex-direction: column; width: 100%; aspect-ratio: 1 / var(--pr, 1.406); overflow: hidden;
   border: 2px solid transparent; border-radius: 3px; background: var(--surface); box-shadow: 0 3px 10px rgba(0,0,0,.15); }
 .mv-th.is-current .mv-th-img { border-color: var(--accent); }

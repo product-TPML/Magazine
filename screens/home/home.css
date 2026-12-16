@@ -24,13 +24,13 @@
 /* ── Current edition ─────────────────────────────────────────────────────── */
 .hhero {
   display: grid; grid-template-columns: minmax(120px, 42%) 1fr; gap: 14px; align-items: center;
-  padding: 14px; border-radius: 12px; color: var(--bar-ink);
+  padding: 14px; border-radius: var(--r-sm); color: var(--bar-ink);
   background: linear-gradient(132deg, var(--bar-deep) 37.64%, var(--bar) 91.6%);
   box-shadow: 0 10px 26px rgba(0,0,0,.16);
 }
-.hhero-cover { display: block; border-radius: 6px; }
+.hhero-cover { display: block; border-radius: var(--r-sm); }
 .hhero-art { position: relative; display: block; }
-.hhero-cover img { display: block; width: 100%; height: auto; max-height: min(34dvh, 272px); object-fit: contain; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.hhero-cover img { display: block; width: 100%; height: auto; max-height: min(34dvh, 272px); object-fit: contain; border-radius: var(--r-sm); box-shadow: 0 8px 22px rgba(0,0,0,.45); }
 .hhero-cover:focus-visible { outline: 3px solid var(--cta-gold-text); outline-offset: 3px; }
 .hhero-copy { display: grid; gap: 8px; min-width: 0; }
 .hhero-eyebrow { margin: 0; color: var(--cta-gold-text); font-family: var(--display); font-size: 13px; font-weight: 600; }
@@ -39,7 +39,7 @@
 .hhero-title b { font-weight: inherit; }
 .hhero-read {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 2px;
-  border-radius: var(--r-md); background: #FFFFFF; color: var(--bar);
+  border-radius: var(--r-sm); background: #FFFFFF; color: var(--bar);
   font-family: var(--sans); font-size: 16px; font-weight: 600; text-decoration: none;
 }
 .hhero-read:hover { filter: brightness(.96); }
@@ -82,9 +82,9 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
   scroll-snap-type: x mandatory; scroll-padding-inline: 12px; scrollbar-width: none;
 }
 .hcarousel::-webkit-scrollbar { display: none; }
-.hed { display: grid; gap: 5px; color: var(--ink); text-decoration: none; scroll-snap-align: start; border-radius: var(--r-md); }
+.hed { display: grid; gap: 5px; color: var(--ink); text-decoration: none; scroll-snap-align: start; border-radius: var(--r-sm); }
 .hed-cover { position: relative; display: block; }
-.hed-cover img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--surround); border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.16); }
+.hed-cover img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--surround); border-radius: var(--r-sm); box-shadow: 0 4px 12px rgba(0,0,0,.16); }
 .hed-tag { position: absolute; top: 5px; left: 5px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 11.5px; font-weight: 600; }
 .hed-date { font-family: var(--sans); font-size: 13px; }
 
@@ -112,7 +112,7 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
   /* Cover art is never cropped: it scales to fit the panel at its natural ratio. */
   .hhero-cover { display: flex; align-items: center; justify-content: center; min-height: 0; }
   .hhero-art { display: inline-block; }
-  .hhero-cover img { width: auto; max-width: 100%; height: auto; max-height: min(688px, calc(100vh - var(--rhead-h) - 144px)); border-radius: 12px; }
+  .hhero-cover img { width: auto; max-width: 100%; height: auto; max-height: min(688px, calc(100vh - var(--rhead-h) - 144px)); border-radius: var(--r-sm); }
   .hhero-copy { gap: 14px; align-content: center; }
   .hhero-eyebrow { font-size: 16px; }
   .hhero-title { font-size: 44px; }

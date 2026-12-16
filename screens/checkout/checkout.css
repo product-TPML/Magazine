@@ -29,7 +29,7 @@
 .ck-appbar-secure { display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); }
 .ck-appbar-secure svg { color: var(--accent); }
 
-.ck-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.ck-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 16px; }
 @media (min-width: 768px) { .ck-card { padding: 24px; } }
 
 /* Review */
@@ -41,8 +41,8 @@
 
 /* Add-on — the OTHER title's colour, from --o-* vars set per add-on variant */
 .addon-my, .addon-su { --o-fill: var(--fill); --o-accent: var(--accent); }
-.ck-addon { display: none; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 16px 0 0; padding: 14px; border: 1.5px solid color-mix(in srgb, var(--o-accent) 45%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--o-fill) 6%, transparent); cursor: pointer; min-height: 44px; }
-.ck-addon-box { width: 22px; height: 22px; border: 2px solid color-mix(in srgb, var(--o-accent) 60%, var(--line)); border-radius: 5px; margin-top: 1px; position: relative; transition: background .12s, border-color .12s; }
+.ck-addon { display: none; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 16px 0 0; padding: 14px; border: 1.5px solid color-mix(in srgb, var(--o-accent) 45%, var(--line)); border-radius: var(--r-sm); background: color-mix(in srgb, var(--o-fill) 6%, transparent); cursor: pointer; min-height: 44px; }
+.ck-addon-box { width: 22px; height: 22px; border: 2px solid color-mix(in srgb, var(--o-accent) 60%, var(--line)); border-radius: var(--r-sm); margin-top: 1px; position: relative; transition: background .12s, border-color .12s; }
 .ck-addon-body { display: flex; flex-direction: column; gap: 3px; }
 .ck-addon-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .ck-addon-name { font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--ink); }
@@ -59,7 +59,7 @@ body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position:
 .ck-total b { font-family: var(--display); font-weight: 700; font-size: 27px; color: var(--accent); }
 
 /* Promo box */
-.ck-promo { display: flex; align-items: center; gap: 9px; margin-top: 16px; min-height: 44px; padding: 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.ck-promo { display: flex; align-items: center; gap: 9px; margin-top: 16px; min-height: 44px; padding: 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
 .ck-promo > svg { flex: none; color: var(--accent); }
 .ck-promo-in { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: transparent; font-family: var(--sans); font-size: 14.5px; color: var(--ink); }
 .ck-promo-in:focus-visible { outline: none; }
@@ -75,7 +75,7 @@ body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position:
 .ck-bd-total b { font-family: var(--sans); font-weight: 600; font-size: 27px; color: var(--accent); }
 
 /* Primary actions: the reader's gold call-to-action (same as .rpay-cta). */
-.ck-pay-cta { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
+.ck-pay-cta { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-sm); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
 .ck-obtn--primary { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); }
 .ck-pay-cta:hover, .ck-obtn--primary:hover { filter: brightness(1.04); }
 .ck-pay-cta:focus-visible, .ck-obtn:focus-visible, .ck-upsell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -85,7 +85,7 @@ body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position:
 /* Sign in (11c) — plan chosen; prove identity before pay. */
 .ck-signin { display: flex; flex-direction: column; }
 .ck-signin-step { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; margin-bottom: 14px; }
-.ck-plansum { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-bottom: 20px; }
+.ck-plansum { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); margin-bottom: 20px; }
 .ck-plansum-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ck-plansum-name { font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--ink); }
 .ck-plansum-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }
@@ -94,9 +94,9 @@ body[data-plan="bundle"] .addon-my .ck-addon-box::after { content: ''; position:
 .ck-signin-sub { font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 8px auto 0; max-width: 34ch; text-align: center; }
 /* Google's own button — mocked as a static outline button to its 11d spec. */
 .ck-gsi { display: flex; justify-content: center; align-items: center; min-height: 44px; width: 300px; max-width: 100%; margin: 18px auto 0; }
-.ck-gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 44px; width: 300px; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.ck-gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 44px; width: 300px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer; }
 .ck-gbtn:hover { border-color: var(--accent); }
-.ck-email-btn { display: flex; align-items: center; justify-content: center; height: 44px; width: 300px; max-width: 100%; margin: 10px auto 0; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none; box-sizing: border-box; }
+.ck-email-btn { display: flex; align-items: center; justify-content: center; height: 44px; width: 300px; max-width: 100%; margin: 10px auto 0; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none; box-sizing: border-box; }
 .ck-email-btn:hover { border-color: var(--accent); }
 .ck-signin-hint { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); margin: 16px auto 0; max-width: 36ch; text-align: center; }
 
@@ -125,13 +125,13 @@ body[data-plan="my"]     .addon-su { display: grid; }
 /* ── Single-issue plan (₹25 buy-this-issue) — no add-on, no promo, + upsell ── */
 body[data-plan="issue"] .pv-issue { display: inline; }
 body[data-plan="issue"] .ck-promo { display: none; }
-.ck-upsell { display: none; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; margin-top: 16px; padding: 13px 14px; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 10px; background: var(--accent-soft); text-decoration: none; }
+.ck-upsell { display: none; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; margin-top: 16px; padding: 13px 14px; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: var(--r-sm); background: var(--accent-soft); text-decoration: none; }
 body[data-plan="issue"] .ck-upsell { display: grid; }
 .ck-upsell-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ck-upsell-k { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--accent); }
 .ck-upsell-h { font-family: var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
 .ck-upsell-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }
-.ck-upsell-btn { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 6px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.ck-upsell-btn { background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-sm); font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
 .ck-upsell:hover .ck-upsell-btn { filter: brightness(1.08); }
 
 /* ── Outcome states (paying · success · failed · owned) ───────────────────── */
@@ -155,7 +155,7 @@ body[data-ck="paying"] .ck-plans, body[data-ck="success"] .ck-plans, body[data-c
 .ck-outcome-meta { font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 12px; }
 .ck-outcome-meta b { color: var(--ink); font-weight: 700; }
 .ck-outcome-acts { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 20px; }
-.ck-obtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; box-sizing: border-box; }
+.ck-obtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: var(--r-sm); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; box-sizing: border-box; }
 .ck-obtn--ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
 .ck-obtn--ghost:hover { background: var(--accent-soft); }
 .ck-outcome-note { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 14px; }
@@ -167,15 +167,15 @@ body[data-ck="paying"] .ck-plans, body[data-ck="success"] .ck-plans, body[data-c
 @media (prefers-reduced-motion: reduce) { .ck-spinner { animation-duration: 2.4s; } }
 
 /* Owned → add-the-other-title (prorated). Mirrors live /su/subscribe for a sub. */
-.ck-addother { display: none; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 4px; width: 100%; margin-top: 18px; padding: 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--fill) 7%, transparent); text-align: left; box-sizing: border-box; }
+.ck-addother { display: none; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 4px; width: 100%; margin-top: 18px; padding: 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: var(--r-sm); background: color-mix(in srgb, var(--fill) 7%, transparent); text-align: left; box-sizing: border-box; }
 body[data-plan="su"] .step--owned .ck-addother--my { display: grid; }
 body[data-plan="my"] .step--owned .ck-addother--su { display: grid; }
 .ck-addother-k { grid-column: 1 / -1; font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--accent); }
 .ck-addother-name { grid-column: 1; align-self: baseline; font-family: var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); }
 .ck-addother-price { grid-column: 2; grid-row: 2; justify-self: end; align-self: baseline; font-family: var(--sans); font-weight: 600; font-size: 18px; color: var(--accent); }
 .ck-addother-sub { grid-column: 1 / -1; font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.45; }
-.ck-addother-btn { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; border-radius: 6px; background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; }
+.ck-addother-btn { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; border-radius: var(--r-sm); background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink); box-shadow: inset 0 -2px 0 var(--cta-gold-shadow); font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; }
 .ck-addother-btn:hover { filter: brightness(1.04); }
-.ck-owned-both { display: none; font-family: var(--sans); font-size: 14.5px; color: var(--body); margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.ck-owned-both { display: none; font-family: var(--sans); font-size: 14.5px; color: var(--body); margin: 16px 0 0; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); }
 body[data-plan="bundle"] .step--owned .ck-owned-both,
 body[data-plan="pv"]     .step--owned .ck-owned-both { display: block; }

@@ -19,9 +19,9 @@
 /* issue group: cover + label + count + link, then its rows */
 .sissue { margin: 0 0 8px; }
 .sissue[hidden] { display: none; }
-.sihead { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 18px 0 4px; padding: 6px 12px; border-radius: 10px; background: var(--tint); }
+.sihead { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 18px 0 4px; padding: 6px 12px; border-radius: var(--r-sm); background: var(--tint); }
 .sissue:first-child .sihead { margin-top: 4px; }
-.sihead-cover { flex: none; width: 36px; height: 48px; object-fit: contain; border-radius: 4px; background: var(--surround); }
+.sihead-cover { flex: none; width: 36px; height: 48px; object-fit: contain; border-radius: var(--r-sm); background: var(--surround); }
 .sihead-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .sihead-label { font-family: var(--headline); font-size: 16px; font-weight: 600; color: var(--ink); }
 .sihead-count { font-family: var(--sans); font-size: 13px; color: var(--muted); }
@@ -30,12 +30,12 @@
 .sissue-more { display: inline-flex; align-items: center; min-height: 44px; margin: 2px 0 0; padding: 0 12px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .sissue-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.loadmore-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.loadmore-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
 .loadmore-btn:hover { background: var(--tint); }
 .loadmore-btn[hidden] { display: none; }
 
 /* print promo to the e-magazine */
-.sec-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin: 8px 0 12px; padding: 14px 16px; border-radius: 10px; background: var(--tint); }
+.sec-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin: 8px 0 12px; padding: 14px 16px; border-radius: var(--r-sm); background: var(--tint); }
 .sec-promo-txt { display: flex; flex-direction: column; gap: 3px; }
 .sec-promo-h { font-family: var(--headline); font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ink); }
 .sec-promo-sub { font-family: var(--sans); font-size: 13px; color: var(--muted); }

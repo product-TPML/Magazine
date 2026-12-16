@@ -16,13 +16,13 @@
 /* ── Current edition ────────────────────────────────────────────────────── */
 .fhero {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: center;
-  padding: 16px; border-radius: 12px; color: var(--bar-ink);
+  padding: 16px; border-radius: var(--r-sm); color: var(--bar-ink);
   background: linear-gradient(132deg, var(--bar-deep) 37.64%, var(--bar) 91.6%);
   box-shadow: 0 10px 26px rgba(0,0,0,.16);
 }
-.fhero-cover { display: block; width: min(100%, 300px); border-radius: 6px; }
+.fhero-cover { display: block; width: min(100%, 300px); border-radius: var(--r-sm); }
 /* Cover art is never cropped: natural ratio, scaled to the column. */
-.fhero-cover img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.fhero-cover img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); box-shadow: 0 8px 22px rgba(0,0,0,.45); }
 .fhero-cover:focus-visible { outline: 3px solid var(--cta-gold-text); outline-offset: 3px; }
 .fhero-copy { display: grid; gap: 8px; width: 100%; min-width: 0; }
 .fhero-eyebrow { margin: 0; color: var(--cta-gold-text); font-family: var(--display); font-size: 13px; font-weight: 600; }
@@ -30,7 +30,7 @@
 .fhero-title span { font-family: var(--sans); font-size: 14.5px; font-weight: 400; opacity: .9; }
 .fhero-read {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 2px;
-  border-radius: var(--r-md); background: #FFFFFF; color: var(--bar);
+  border-radius: var(--r-sm); background: #FFFFFF; color: var(--bar);
   font-family: var(--sans); font-size: 16px; font-weight: 600; text-decoration: none;
 }
 .fhero-read:hover { filter: brightness(.96); }
