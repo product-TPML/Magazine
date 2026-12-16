@@ -46,7 +46,7 @@
   display: inline-flex; align-items: center; padding: 7px 10px; border-radius: var(--r-sm);
   background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
   border: 1px solid var(--cta-gold-line); box-shadow: 0 2px 0 var(--cta-gold-shadow);
-  font-family: var(--sans); font-size: 13px; font-weight: 600; white-space: nowrap; gap: 6px;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; line-height: 20px; white-space: nowrap; gap: 6px;
 }
 body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: none; }
 /* Nandi mark (Product Team reader's premium-icon) on every subscribe action. */
