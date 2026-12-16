@@ -137,8 +137,8 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
   position: fixed; left: 50%; z-index: 31; bottom: calc(var(--rbar-h) + 12px + env(safe-area-inset-bottom));
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: calc(100vw - 32px); padding: 8px 22px;
   border-radius: 999px; background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
-  border: 1px solid var(--cta-gold-line); box-shadow: 0 2px 0 var(--cta-gold-shadow), 0 6px 16px rgba(0,0,0,.22);
-  font-family: var(--sans); font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none;
+  border: 1px solid var(--cta-gold-line); border-bottom: 3px solid var(--cta-gold-shadow); box-shadow: 0 6px 16px rgba(0,0,0,.22); /* raised edge as a border: no stepped ends */
+  font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 20px; white-space: nowrap; text-decoration: none;
   transform: translate(-50%, 12px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s;
 }
 .asub.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
