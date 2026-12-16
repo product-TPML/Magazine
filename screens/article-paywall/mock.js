@@ -16,6 +16,13 @@ function setReader(which, meter) {
 }
 
 function setPlans(count) { mark('plans', count); document.body.dataset.plans = count; }
+// Photo layout (body[data-layout]): story = photos inside the text, no gallery; structured (recipes and similar) =
+// gallery at the top. The edition data can't tell them apart yet (TECH_HANDOFF), so the Mockbar picks.
+let lastRender = null;
+function setLayout(layout) {
+  mark('layout', layout); document.body.dataset.layout = layout;
+  if (lastRender) { renderArticle.apply(null, lastRender); if (window.syncProgress) window.syncProgress(); }
+}
 
 function setPub(pub) { mark('pub', pub); document.documentElement.dataset.pub = pub; startArticle(null); }
 
@@ -297,6 +304,7 @@ function splitPreview(paras) {
   const prev = [], rest = [];
   let n = 0, i = 0;
   for (; i < paras.length && n < 100; i++) {
+    if (paras[i].startsWith('<figure')) { prev.push(paras[i]); continue; } // an inline photo adds no words
     const p = paras[i], w = wordCount(p);
     if (n + w <= 100) { prev.push(p); n += w; continue; }
     const m = p.match(/^<p>([^<]*)<\/p>$/);
@@ -355,8 +363,42 @@ function shareArticle() {
   } else window.rToast('ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
 }
 
+// Story layout: the photos after the hero go inside the text, spread evenly between paragraphs, as the
+// reader first placed them (commit e343971); any left over follow the last paragraph.
+function placeInline(paras, figs) {
+  const out = paras.slice(), n = paras.length, interval = Math.max(2, Math.floor(n / (figs.length + 1)));
+  const tail = [];
+  for (let k = figs.length - 1; k >= 0; k--) {
+    const pos = 1 + (k + 1) * interval;
+    if (pos < n) out.splice(pos, 0, figs[k]); else tail.unshift(figs[k]);
+  }
+  return out.concat(tail);
+}
+
+// Gallery captions show 2 lines; "read more" appears only on a card whose caption or credit is cut.
+function fitCaptions() {
+  document.querySelectorAll('#a-track .aphoto').forEach((f) => {
+    f.querySelector('.acap-more')?.remove();
+    if (f.classList.contains('is-open')) return addMore(f, true);
+    const cut = [...f.querySelectorAll('figcaption, .acredit')].some((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+    if (cut) addMore(f, false);
+  });
+  function addMore(f, open) {
+    f.insertAdjacentHTML('beforeend', '<button class="acap-more" type="button" aria-expanded="' + open + '">' + (open ? 'ಕಡಿಮೆ ತೋರಿಸಿ' : 'ಇನ್ನಷ್ಟು ಓದಿ') + '</button>');
+  }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.acap-more');
+  if (!b) return;
+  b.closest('.aphoto').classList.toggle('is-open');
+  fitCaptions();
+});
+addEventListener('resize', fitCaptions);
+
 function renderArticle(key, ed, a) {
+  lastRender = [key, ed, a];
   const date = V.dateLabel(key);
+  const structured = document.body.dataset.layout === 'structured';
   $('#a-kicker').textContent = a.section || 'ಲೇಖನಗಳು';
   $('#a-hl').textContent = a.title || 'ಲೇಖನ';
   $('#a-by').textContent = a.byline; $('#a-by').hidden = !a.byline; $('#a-sep').hidden = !a.byline;
@@ -383,16 +425,29 @@ function renderArticle(key, ed, a) {
     if (img.complete) portrait(); else img.addEventListener('load', portrait, { once: true });
   }
   $('.ahead').classList.toggle('ahead--hero', !!hero);
-  $('#a-gallery').hidden = rest.length === 0;
-  $('#a-track').innerHTML = rest.map((p, i) => '<figure class="aphoto" style="--photo:url(\'' + p.src + '\')">' + inner(p, i + 1) + '</figure>').join('');
+  const fig = (p, i, extra) => '<figure class="aphoto' + extra + '" style="--photo:url(\'' + p.src + '\')">' + inner(p, i) + '</figure>';
+  $('#a-gallery').hidden = !structured || rest.length === 0;
+  $('#a-track').innerHTML = structured ? rest.map((p, i) => fig(p, i + 1, '')).join('') : '';
   $('#a-track').scrollLeft = 0;
   $('#a-gcount').textContent = '1 / ' + rest.length;
+  if (structured) { fitCaptions(); if (document.fonts) document.fonts.ready.then(fitCaptions); }
 
-  const sp = splitPreview(a.paragraphs);
+  const paras = structured || !rest.length ? a.paragraphs
+    : placeInline(a.paragraphs, rest.map((p, i) => fig(p, i + 1, ' ainline" data-side="' + (i % 2 ? 'left' : 'right'))));
+  const sp = splitPreview(paras);
   $('#a-preview').innerHTML = sp.prev.join('');
   const last = $('#a-preview').lastElementChild;
   if (last) last.classList.add('apreview-last');
   $('#a-rest').innerHTML = sp.rest.join('');
+  // Inline photos: portrait and square ones sit beside the text from 768px, landscape ones run full width.
+  document.querySelectorAll('.ainline img').forEach((img) => {
+    const shape = () => {
+      if (!img.naturalWidth) return;
+      const r = img.naturalWidth / img.naturalHeight, f = img.closest('.ainline');
+      f.classList.add(r >= 1.15 ? 'is-landscape' : r <= 0.9 ? 'is-portrait' : 'is-square');
+    };
+    if (img.complete) shape(); else img.addEventListener('load', shape, { once: true });
+  });
 
   const tags = $('#a-tags');
   tags.innerHTML = a.section ? '<a class="atag" href="../tag/">' + esc(a.section) + '</a>' : '';
@@ -412,6 +467,7 @@ function renderArticle(key, ed, a) {
   nav.hidden = !pid && !nid;
   const more = a.section ? ed.order.filter((id) => id !== a.id && ed.articles[id].section === a.section).slice(0, 4) : [];
   $('#a-more').hidden = more.length === 0;
+  $('#a-more-h').textContent = (a.section || 'ಈ') + ' ವಿಭಾಗದಿಂದ ಇನ್ನಷ್ಟು';
   $('#a-more-list').innerHTML = more.map((id) => {
     const t = ed.articles[id];
     return '<a class="rrow" href="' + href(id) + '"><span class="rrow-copy"><strong>' + esc(t.title || 'ಲೇಖನ') + '</strong>'

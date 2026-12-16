@@ -18,7 +18,7 @@
      registered, free articles left → full article
      registered, free articles used up / expired subscriber → paywall after 100 words
      subscriber → full article. -->
-<body class="has-rbar" data-header="story" data-back-page="18" data-reader="guest" data-meter="left" data-plans="2">
+<body class="has-rbar" data-header="story" data-back-page="18" data-reader="guest" data-meter="left" data-plans="2" data-layout="story">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
@@ -33,6 +33,11 @@
       <button data-r="reg-spent" onclick="setReader('reg','spent')">Registered · limit reached</button>
       <button data-r="sub" onclick="setReader('sub')">Subscriber</button>
       <button data-r="lapsed" onclick="setReader('lapsed')">Expired</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Layout:</span>
+      <button data-layout="story" class="on" onclick="setLayout('story')">Story</button>
+      <button data-layout="structured" onclick="setLayout('structured')">Structured</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Plans:</span>
@@ -86,7 +91,7 @@
            (from 1024px: hero left, band right). Filled by mock.js; never cropped. -->
       <header class="ahead">
         <div class="ahead-band">
-          <span class="akicker" id="a-kicker"></span>
+          <a class="akicker" id="a-kicker" href="../section/"></a>
           <h1 class="ahl" id="a-hl"></h1>
           <p class="abyline"><a href="../author/" id="a-by"></a><span id="a-sep"> · </span><span id="a-date"></span> · <span id="a-read"></span></p>
           <a class="apage" id="a-page" href="../flipbook-reader/">
@@ -181,6 +186,7 @@
       <section class="amore" id="a-more" aria-labelledby="a-more-h" hidden>
         <h2 class="amore-h" id="a-more-h">ಈ ವಿಭಾಗದಿಂದ ಇನ್ನಷ್ಟು</h2>
         <div class="amore-list" id="a-more-list"></div>
+        <a class="btn btn--ghost amore-all" id="a-more-all" href="../section/">ಇನ್ನಷ್ಟು ನೋಡಿ ›</a>
       </section>
     </article>
 
