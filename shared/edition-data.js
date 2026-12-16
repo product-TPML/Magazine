@@ -64,8 +64,8 @@
   // Back issues are placeholders: they reuse sample covers from screens/home/img and a made-up
   // "continue from page N" for a few, so the shelf and the editions panel have something to show.
   var BACK = {
-    su: [['SU-2026-12-10', 'back1.jpg', 12], ['SU-2026-12-03', 'back2.jpg', 0], ['SU-2026-11-26', 'back3.jpg', 40],
-         ['SU-2026-11-19', 'back4.jpg', 0], ['SU-2026-11-12', 'back5.jpg', 0], ['SU-2026-11-05', 'back6.jpg', 0]],
+    su: [['SU-2026-09-24', 'back1.jpg', 12], ['SU-2026-09-17', 'back2.jpg', 0], ['SU-2026-09-10', 'back3.jpg', 40],
+         ['SU-2026-09-03', 'back4.jpg', 0], ['SU-2026-08-27', 'back5.jpg', 0], ['SU-2026-08-20', 'back6.jpg', 0]],
     my: [['MY-2026-09-01', 'back2.jpg', 0], ['MY-2026-08-01', 'back4.jpg', 18], ['MY-2026-07-01', 'back5.jpg', 0],
          ['MY-2026-06-01', 'back6.jpg', 0], ['MY-2026-05-01', 'back1.jpg', 0]]
   };

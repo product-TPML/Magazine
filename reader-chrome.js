@@ -170,11 +170,11 @@
 
     var openBtn = head.querySelector('.rhead-menu');
     var theme = menu.querySelector('.rmenu-theme');
-    // Icon: sun while dark mode is on, moon while off (product decision; the reader's panels.js picks them the other way round).
+    // Icon shows the current mode, as in the reader: moon while dark mode is on, sun while off.
     function syncTheme() {
       var dark = isDark();
       theme.setAttribute('aria-checked', String(dark));
-      theme.querySelector('.rmenu-theme-ico').innerHTML = dark ? I.sun : I.moon;
+      theme.querySelector('.rmenu-theme-ico').innerHTML = dark ? I.moon : I.sun;
       var forced = document.documentElement.getAttribute('data-theme');
       document.querySelectorAll('.mockbar [data-theme]').forEach(function (b) { b.classList.toggle('on', b.dataset.theme === (forced || 'system')); });
     }
