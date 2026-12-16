@@ -470,9 +470,16 @@ function renderArticle(key, ed, a) {
   $('#a-more-h').textContent = (a.section || 'ಈ') + ' ವಿಭಾಗದಿಂದ ಇನ್ನಷ್ಟು';
   $('#a-more-list').innerHTML = more.map((id) => {
     const t = ed.articles[id];
-    return '<a class="rrow" href="' + href(id) + '"><span class="rrow-copy"><strong>' + esc(t.title || 'ಲೇಖನ') + '</strong>'
+    return '<a class="rrow" href="' + href(id) + '" data-id="' + id + '"><span class="rrow-copy"><strong>' + esc(t.title || 'ಲೇಖನ') + '</strong>'
       + (t.byline ? '<small>' + esc(t.byline) + '</small>' : '') + '</span><span class="rrow-meta">ಪುಟ ' + t.page + '</span></a>';
   }).join('');
+  // Each story's hero (its first photo) as the row's thumbnail, where it has one.
+  more.forEach((id) => V.article(key, id).then((m) => {
+    const row = document.querySelector('#a-more-list .rrow[data-id="' + id + '"]');
+    if (row && m.photos[0] && !row.querySelector('.rrow-thumb')) {
+      row.insertAdjacentHTML('afterbegin', '<img class="rrow-thumb" src="' + m.photos[0].src + '" alt="" loading="lazy">');
+    }
+  }).catch(() => {}));
 }
 
 function startArticle(idFromUrl) {
