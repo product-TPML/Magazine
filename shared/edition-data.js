@@ -34,6 +34,10 @@
   })();
   var BASE = ROOT + 'shared/editions/';
   var DEFAULTS = { su: 'SU-2026-10-01', my: 'MY-2026-10-01' };
+  // Cover story per edition (the story the printed cover leads with). The edition data has no such
+  // field, and no rule finds it reliably, so the desk should mark it when publishing (TECH_HANDOFF).
+  // Until then, the placeholder editions are marked here by hand, checked against their covers.
+  var COVER_STORY = { 'SU-2026-10-01': '1203979289', 'MY-2026-10-01': '25692903' };
   var MONTHS = ['ಜನವರಿ', 'ಫೆಬ್ರವರಿ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿಲ್', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗಸ್ಟ್', 'ಸೆಪ್ಟೆಂಬರ್', 'ಅಕ್ಟೋಬರ್', 'ನವೆಂಬರ್', 'ಡಿಸೆಂಬರ್'];
   var cache = {}, articleCache = {}, rawCache = {};
 
@@ -247,6 +251,7 @@
   window.VSEdition = {
     editionFor: editionFor, pubOf: pubOf, dateLabel: dateLabel, shortLabel: shortLabel, coverUrl: coverUrl, catalog: catalog,
     load: load, article: article,
+    coverStory: function (key) { var id = COVER_STORY[key]; return id ? article(key, id) : Promise.resolve(null); },
     defaultArticle: function (key) {
       return load(key).then(function (ed) {
         var cands = ed.order.filter(function (id) { return ed.articles[id].page > ed.indexPage; });

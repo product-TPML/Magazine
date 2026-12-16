@@ -51,12 +51,21 @@ function syncHero() {
   const my = V.pubOf(key) === 'my';
   document.getElementById('hhero-img').src = V.coverUrl(key);
   document.getElementById('hhero-img').alt = label + ' ಸಂಚಿಕೆಯ ಮುಖಪುಟ';
-  document.getElementById('hhero-brand').textContent = my ? 'ಮಯೂರ' : 'ಸುಧಾ';
   document.getElementById('hhero-date').textContent = label;
   const link = document.getElementById('hhero-cover');
   link.href = '../flipbook-reader/?ed=' + key;
   link.setAttribute('aria-label', label + ' ಸಂಚಿಕೆ ಓದಿ');
   document.querySelector('.hhero-read').href = '../flipbook-reader/?ed=' + key;
+  // Cover story: the edition's marked lead story; hidden when the edition has none.
+  const story = document.getElementById('hhero-story');
+  story.hidden = true;
+  V.coverStory(key).then((a) => {
+    if (!a || V.editionFor(document.documentElement.getAttribute('data-pub') || 'su') !== key) return;
+    story.href = '../article-paywall/?ed=' + key + '&id=' + a.id;
+    story.querySelector('.hhero-hl').textContent = a.title;
+    story.querySelector('.hhero-by').textContent = [a.byline, 'ಪುಟ ' + a.page].filter(Boolean).join(' · ');
+    story.hidden = false;
+  }).catch(() => {});
   // Reader wording per brand (js/home.js, js/article.js paywallCopy).
   document.getElementById('hhero-eyebrow').textContent = my ? 'ಈ ತಿಂಗಳ ಸಂಚಿಕೆ' : 'ಈ ವಾರದ ಸಂಚಿಕೆ';
   document.getElementById('hpay-h').textContent = my

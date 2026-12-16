@@ -35,8 +35,6 @@
 .hhero-copy { display: grid; gap: 8px; min-width: 0; }
 .hhero-eyebrow { margin: 0; color: var(--cta-gold-text); font-family: var(--display); font-size: 13px; font-weight: 600; }
 .hhero-title { display: grid; margin: 0; color: var(--bar-ink); font-family: var(--headline); font-size: 21px; font-weight: 600; line-height: 1.2; }
-.hhero-title span { font-family: var(--sans); font-size: 14.5px; font-weight: 400; opacity: .9; }
-.hhero-title b { font-weight: inherit; }
 .hhero-read {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 2px;
   border-radius: var(--r-sm); background: #FFFFFF; color: var(--bar);
@@ -96,7 +94,6 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
   .hhero { grid-template-columns: 256px 1fr; gap: 28px; padding: 24px; }
   .hhero-cover img { max-height: none; }
   .hhero-title { font-size: 32px; }
-  .hhero-title span { font-size: 17.5px; }
   .hhero-read { justify-self: start; min-width: 224px; }
   .hcarousel { grid-auto-columns: 152px; gap: 16px; }
 }
@@ -116,7 +113,6 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
   .hhero-copy { gap: 14px; align-content: center; }
   .hhero-eyebrow { font-size: 16px; }
   .hhero-title { font-size: 44px; }
-  .hhero-title span { font-size: 21.5px; }
   .hhero-read { min-width: 256px; min-height: 56px; font-size: 17.5px; }
   .hshelf { grid-area: shelf; }
   .hcarousel { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-inline: 0; padding: 0; overflow: visible; }
