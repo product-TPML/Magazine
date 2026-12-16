@@ -26,8 +26,10 @@
   transition: transform .2s ease, opacity .2s ease;
 }
 .rhead-row { display: flex; align-items: center; gap: 6px; max-width: 1344px; min-height: 44px; margin: 0 auto; }
-.rhead-logo { display: flex; align-items: center; flex: 0 1 auto; min-height: 44px; }
-.rhead-logo img { width: clamp(56px, 15vw, 80px); height: auto; max-height: 34px; object-fit: contain; }
+.rhead-logo { display: flex; align-items: center; flex: 0 1 auto; min-width: 44px; min-height: 44px; padding: 0 4px; border-radius: var(--r-md); }
+.rhead-logo:hover { background: rgba(255,255,255,.1); }
+/* Same size as the reader's logo at every width; no height cap, so Mayura's taller mast isn't shrunk. */
+.rhead-logo img { width: clamp(56px, 15vw, 80px); height: auto; object-fit: contain; }
 .rhead-logo .pub-sumy { font-family: var(--headline); font-size: 18px; font-weight: 600; color: var(--bar-ink); }
 .rhead-edition {
   display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; padding: 0 10px;
@@ -67,6 +69,7 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
 /* Phones: tighter spacing so the edition date fits beside Subscribe. */
 @media (max-width: 479px) {
   .rhead-row { gap: 2px; }
+  .rhead-logo { padding: 0 2.4px; }
   .rhead-edition { gap: 2px; padding: 0 4px; font-size: 14px; }
   .rhead-sub span { gap: 3px; padding: 6px 6px; font-size: 12.5px; }
   .rhead-sub .nandi { width: 15px; height: 15px; }
@@ -81,11 +84,30 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
   .rhead-sub .nandi { width: 20px; height: 20px; }
 }
 @media (min-width: 768px) {
-  .rhead-logo img { width: 92px; }
   .rhead-sub span { font-size: 14.5px; padding: 8px 14px; }
 }
 
 @media (min-width: 1024px) { .rhead-views { display: flex; } }
+
+/* Story header: spacing as in the reader's story header. Back arrow and logo sit
+   together; the actions on the right are 5.6px apart; icon buttons 46px (36px on phones). */
+body[data-header="story"] { --rhead-h: 57px; } /* 48px row + 2×4px padding + 1px border */
+.rhead--story .rhead-row { gap: 0; min-height: 48px; }
+.rhead--story .rhead-logo { padding: 0; }
+.rhead--story .rhead-gap ~ * { margin-left: 5.6px; }
+.rhead--story .ricon { width: 46px; height: 46px; }
+.rhead--story .rhead-account { width: 44px; height: 48px; }
+@media (max-width: 479px) {
+  body[data-header="story"] { --rhead-h: 53px; }
+  .rhead--story { padding-inline: 8px; }
+  .rhead--story .rhead-row { min-height: 44px; }
+  .rhead--story .ricon { width: 36px; height: 44px; }
+  .rhead--story .rhead-account { width: 34px; height: 44px; }
+}
+@media (min-width: 1024px) {
+  .rhead--story { padding-inline: 20px; }
+  .rhead--story .rhead-row { max-width: 1440px; }
+}
 
 /* ── Menu panel (right-hand sheet) ──────────────────────────────────────── */
 .rmenu-host { position: fixed; inset: 0; z-index: 60; }
