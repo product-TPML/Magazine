@@ -123,7 +123,8 @@ body[data-header="story"] { --rhead-h: 57px; } /* 48px row + 2×4px padding + 1p
   border-left: 1px solid var(--line); box-shadow: -16px 0 48px rgba(0,0,0,.3);
 }
 .rmenu--wide { width: min(100%, 640px); }
-@media (min-width: 1024px) { .rmenu--wide { width: 100%; border-left: 0; } }
+/* rmenu--full: a side sheet up to 1023px, the full width from 1024px (reader: contents and stories panels). */
+@media (min-width: 1024px) { :is(.rmenu--wide, .rmenu--full) { width: 100%; border-left: 0; } }
 .rmenu-head { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--line); }
 .rmenu-head h2 { margin: 0; font-family: var(--headline); font-size: 20px; font-weight: 600; }
 .rmenu-head .ricon:hover { background: var(--tint); }
