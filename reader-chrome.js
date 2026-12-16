@@ -82,7 +82,7 @@
         '<button class="ricon rhead-save" type="button" aria-pressed="false" aria-label="ಲೇಖನ ಉಳಿಸಿ">' + I.save + '</button>' +
         subscribe + account + menuBtn
       : logo +
-        (edition ? '<a class="rhead-edition" href="' + ROOT + 'screens/library/" aria-label="ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ: ' + edition + '"><span>' + edition + '</span>' + I.down + '</a>' : '') +
+        (edition ? '<button class="rhead-edition" type="button" data-open-editions aria-haspopup="dialog" aria-expanded="false" aria-label="ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ: ' + edition + '"><span>' + edition + '</span>' + I.down + '</button>' : '') +
         '<span class="rhead-gap"></span>' + views + subscribe + account + menuBtn;
 
     var head = el('<header class="rhead' + (story ? ' rhead--story' : '') + '"><div class="rhead-row">' + row + '</div></header>');
@@ -129,58 +129,60 @@
       syncTheme();
     });
 
-    // Edition picker → panel of edition covers (as in the reader). Editions
-    // already opened say where the reader left off. Mock data below.
+    // Editions panel (as in the reader): every edition of the current brand from
+    // VSEdition.catalog(), 2 columns (4 from 768px). Opens from the header picker and from
+    // any [data-open-editions] button (home "ಎಲ್ಲಾ"). Rebuilt on each open, so it follows the Mockbar brand switch.
+    var V = window.VSEdition;
     var edBtn = head.querySelector('.rhead-edition');
-    if (edBtn) {
-      var IMG = ROOT + 'screens/home/img/';
-      // With edition data on the page (VSEdition), the current card is the brand's real
-      // edition: its cover and date. The other cards stay placeholders.
-      var V = window.VSEdition;
-      var EDS = [
-        ['cover.jpg', 'ಡಿಸೆಂಬರ್ 17', 'ಈಗ ಓದುತ್ತಿರುವ ಸಂಚಿಕೆ', true],
-        ['back1.jpg', 'ಡಿಸೆಂಬರ್ 10', 'ಪುಟ 12ರಿಂದ ಮುಂದುವರಿಸಿ'],
-        ['back2.jpg', 'ಡಿಸೆಂಬರ್ 3', 'ತೆರೆಯಿರಿ'],
-        ['back3.jpg', 'ನವೆಂಬರ್ 26', 'ಪುಟ 40ರಿಂದ ಮುಂದುವರಿಸಿ'],
-        ['back4.jpg', 'ನವೆಂಬರ್ 19', 'ತೆರೆಯಿರಿ'],
-        ['back5.jpg', 'ನವೆಂಬರ್ 12', 'ತೆರೆಯಿರಿ']
-      ];
+    if (V) {
       var eds = document.createElement('div');
       eds.className = 'rmenu-host'; eds.id = 'reditions'; eds.hidden = true;
       eds.innerHTML =
         '<div class="rmenu-scrim" data-close></div>' +
-        '<div class="rmenu" role="dialog" aria-modal="true" aria-labelledby="reditions-title">' +
+        '<div class="rmenu rmenu--wide" role="dialog" aria-modal="true" aria-labelledby="reditions-title">' +
           '<div class="rmenu-head"><h2 id="reditions-title">ಸಂಚಿಕೆಗಳು</h2>' +
             '<button class="ricon" type="button" data-close aria-label="ಮುಚ್ಚಿ">' + I.close + '</button></div>' +
-          '<div class="rmenu-body"><p class="red-note">ಓದಲು ಸಂಚಿಕೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</p><div class="red-grid">' +
-            EDS.map(function (e) {
-              return '<a class="red-card' + (e[3] ? ' is-current' : '') + '" href="' + ROOT + 'screens/flipbook-reader/"' + (e[3] ? ' aria-current="true"' : '') + '>' +
-                '<span class="red-cover"><img loading="lazy" src="' + (e[3] && V ? V.coverUrl(V.editionFor(pub)) : IMG + e[0]) + '" alt=""></span>' +
-                '<strong>' + (e[3] && V ? V.dateLabel(V.editionFor(pub)) : e[1]) + '</strong><small>' + e[2] + '</small></a>';
-            }).join('') +
-          '</div><a class="red-all" href="' + ROOT + 'screens/library/">ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು →</a></div>' +
+          '<div class="rmenu-body"><p class="red-note">ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ.</p><div class="red-grid"></div></div>' +
         '</div>';
       body.insertBefore(eds, menu.nextSibling);
-      // Real edition: follow the Mockbar brand switch (cover, date, header label, link).
-      if (V) {
-        var syncEd = function () {
-          var p = document.documentElement.getAttribute('data-pub') || 'su', key = V.editionFor(p), lbl = V.dateLabel(key);
-          var card = eds.querySelector('.red-card.is-current');
-          card.querySelector('img').src = V.coverUrl(key);
-          card.querySelector('strong').textContent = lbl;
-          card.href = ROOT + 'screens/flipbook-reader/?ed=' + key;
-          edBtn.querySelector('span').textContent = lbl;
-          edBtn.setAttribute('aria-label', 'ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ: ' + lbl);
-        };
-        new MutationObserver(syncEd).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pub'] });
-        syncEd();
-      }
-      edBtn.setAttribute('aria-haspopup', 'dialog');
-      var edOpen = function (e) { e.preventDefault(); eds.hidden = false; edBtn.setAttribute('aria-expanded', 'true'); eds.querySelector('.red-card').focus(); };
-      var edClose = function () { if (eds.hidden) return; eds.hidden = true; edBtn.setAttribute('aria-expanded', 'false'); edBtn.focus(); };
-      edBtn.addEventListener('click', edOpen);
+      var curPub = function () { return document.documentElement.getAttribute('data-pub') || 'su'; };
+      // Short date label under 480px (reader: js/chrome.js).
+      var syncEd = function () {
+        if (!edBtn) return;
+        var key = V.editionFor(curPub()), lbl = V.dateLabel(key);
+        edBtn.querySelector('span').textContent = innerWidth < 480 ? V.shortLabel(key) : lbl;
+        edBtn.setAttribute('aria-label', 'ಸಂಚಿಕೆ ಆಯ್ಕೆಮಾಡಿ: ' + lbl);
+      };
+      var fillEds = function () {
+        var cur = V.editionFor(curPub()), onEdition = body.hasAttribute('data-edition');
+        eds.querySelector('.red-grid').innerHTML = V.catalog(curPub()).map(function (c) {
+          var isCur = c.key === cur;
+          var info = isCur && onEdition ? 'ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ' : c.progress ? 'ಪುಟ ' + c.progress + ' ರಿಂದ ಮುಂದುವರಿಸಿ' : 'ತೆರೆಯಿರಿ';
+          var href = ROOT + 'screens/flipbook-reader/?ed=' + c.open + (c.progress && !isCur ? '&p=' + c.progress : '');
+          return '<a class="red-card' + (isCur ? ' is-current' : '') + '" href="' + href + '"' + (isCur ? ' aria-current="true"' : '') + '>' +
+            '<span class="red-cover"><img loading="lazy" src="' + c.cover + '" alt=""></span>' +
+            '<strong>' + c.label + '</strong><small>' + info + '</small></a>';
+        }).join('');
+      };
+      var edTrigger = null;
+      var edOpen = function (trigger) {
+        fillEds(); edTrigger = trigger || edBtn;
+        eds.hidden = false; if (edTrigger) edTrigger.setAttribute('aria-expanded', 'true');
+        eds.querySelector('.red-card').focus();
+      };
+      var edClose = function () {
+        if (eds.hidden) return; eds.hidden = true;
+        if (edTrigger) { edTrigger.setAttribute('aria-expanded', 'false'); edTrigger.focus(); }
+      };
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-open-editions]');
+        if (t) { e.preventDefault(); edOpen(t); }
+      });
       eds.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) edClose(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') edClose(); });
+      new MutationObserver(syncEd).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pub'] });
+      addEventListener('resize', syncEd);
+      syncEd();
     }
 
     var save = head.querySelector('.rhead-save');

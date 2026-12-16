@@ -9,6 +9,12 @@
      VSEdition.pubOf(key)        'su' | 'my'
      VSEdition.dateLabel(key)    sync, e.g. 'ಅಕ್ಟೋಬರ್ 1, 2026' (Mayura: 'ಅಕ್ಟೋಬರ್ 2026')
      VSEdition.coverUrl(key)     sync
+     VSEdition.shortLabel(key)   sync, date without the year for Sudha ('ಅಕ್ಟೋಬರ್ 1'); Mayura keeps month and year
+     VSEdition.catalog(pub)      sync, every edition of that brand, newest first:
+                                 [{ key, pub, real, label, short, cover, progress, open }].
+                                 The real edition comes first; the rest are placeholder back issues (only
+                                 the real edition has data) that keep their own date but open the real one
+                                 (open = key to pass as ?ed=). progress = demo page the reader stopped at (0 = none).
      VSEdition.load(key)         Promise → { key, pub, dateLabel, cover, ratio,
                                    pages:[{n, src, thumb, articles:[id], hot:[{id,top,left,width,height} as % strings]}],
                                    articles:{id:{id,title,byline,section,page}},
@@ -48,6 +54,30 @@
   }
 
   function coverUrl(key) { return BASE + key + '/cover.jpg'; }
+
+  function shortLabel(key) {
+    var m = String(key).match(/^[A-Z]{2}-(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return key;
+    return pubOf(key) === 'my' ? dateLabel(key) : (MONTHS[Number(m[2]) - 1] || '') + ' ' + Number(m[3]);
+  }
+
+  // Back issues are placeholders: they reuse sample covers from screens/home/img and a made-up
+  // "continue from page N" for a few, so the shelf and the editions panel have something to show.
+  var BACK = {
+    su: [['SU-2026-12-10', 'back1.jpg', 12], ['SU-2026-12-03', 'back2.jpg', 0], ['SU-2026-11-26', 'back3.jpg', 40],
+         ['SU-2026-11-19', 'back4.jpg', 0], ['SU-2026-11-12', 'back5.jpg', 0], ['SU-2026-11-05', 'back6.jpg', 0]],
+    my: [['MY-2026-09-01', 'back2.jpg', 0], ['MY-2026-08-01', 'back4.jpg', 18], ['MY-2026-07-01', 'back5.jpg', 0],
+         ['MY-2026-06-01', 'back6.jpg', 0], ['MY-2026-05-01', 'back1.jpg', 0]]
+  };
+  function catalog(pub) {
+    pub = pub === 'my' ? 'my' : 'su';
+    var real = DEFAULTS[pub];
+    var list = [{ key: real, pub: pub, real: true, label: dateLabel(real), short: shortLabel(real), cover: coverUrl(real), progress: 0, open: real }];
+    BACK[pub].forEach(function (b) {
+      list.push({ key: b[0], pub: pub, real: false, label: dateLabel(b[0]), short: shortLabel(b[0]), cover: ROOT + 'screens/home/img/' + b[1], progress: b[2], open: real });
+    });
+    return list;
+  }
 
   function getJson(url) {
     return fetch(url).then(function (r) {
@@ -215,7 +245,7 @@
   }
 
   window.VSEdition = {
-    editionFor: editionFor, pubOf: pubOf, dateLabel: dateLabel, coverUrl: coverUrl,
+    editionFor: editionFor, pubOf: pubOf, dateLabel: dateLabel, shortLabel: shortLabel, coverUrl: coverUrl, catalog: catalog,
     load: load, article: article,
     defaultArticle: function (key) {
       return load(key).then(function (ed) {

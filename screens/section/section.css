@@ -34,7 +34,7 @@
 .loadmore-btn:hover { background: var(--tint); }
 .loadmore-btn[hidden] { display: none; }
 
-/* print promo into the library */
+/* print promo to the e-magazine */
 .sec-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin: 8px 0 12px; padding: 14px 16px; border-radius: 10px; background: var(--tint); }
 .sec-promo-txt { display: flex; flex-direction: column; gap: 3px; }
 .sec-promo-h { font-family: var(--headline); font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ink); }

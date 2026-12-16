@@ -30,7 +30,6 @@ commerce + account core**, plus the static/marketing pages. Admin, `/lab/*`,
 | R4 | **Section landing** | guest · subscriber (locked badges) | su, my | ✅ | `/[pub]/section/[key].astro` → `screens/section/` |
 | R5 | **Author hub** (cross-edition) | — | su, my | ✅ | `/[pub]/author/[slug].astro` → `screens/author/` |
 | R6 | **Tag hub** | — | su, my | ✅ | `/[pub]/tag/[slug].astro` → `screens/tag/` |
-| R7 | **Library / past editions** | guest · subscriber | su, my | ✅ | `/[pub]/issues.astro` → `screens/library/` |
 | R8 | **Archive search** | landing · results · filtered · no-results | su, my | ✅ | `/[pub]/search` — type-ahead + ವಿಷಯ/ವಿಭಾಗ facets, `noindex` → `screens/search/` |
 | R9 | **Topics index** | — | su, my | ✅ | `/[pub]/tags` → `screens/tags/` |
 | R10 | **Sections index** | — | su, my | ✅ | `/[pub]/sections` → `screens/sections/` |

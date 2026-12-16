@@ -75,7 +75,7 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
 /* ── Older editions ──────────────────────────────────────────────────────── */
 .hshelf-head { display: flex; align-items: center; justify-content: space-between; }
 .hshelf-head h2 { margin: 0; color: var(--ink); font-family: var(--headline); font-size: 16.5px; font-weight: 600; }
-.hshelf-head a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--accent); font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+.hshelf-head button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; color: var(--accent); font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none; }
 .hcarousel {
   display: grid; grid-auto-flow: column; grid-auto-columns: 108px; gap: 11px;
   margin-inline: -12px; padding: 4px 12px 8px; overflow-x: auto; overscroll-behavior-x: contain;

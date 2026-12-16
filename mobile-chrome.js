@@ -19,7 +19,6 @@
     { k: 'authors', t: 'ಲೇಖಕರು',        h: '../authors/' },
     { k: 'toc',     t: 'ಪರಿವಿಡಿ',       h: '../edition/#contents' },
     { k: 'emag',    t: 'ಇ-ಮ್ಯಾಗಜಿನ್',   h: '../flipbook-reader/' },
-    { k: 'library', t: 'ಗ್ರಂಥಾಲಯ',      h: '../library/' },
     { k: 'search',  t: 'ಹುಡುಕಿ',        h: '../search/' },
     { k: 'tags',    t: 'ವಿಷಯಗಳು',       h: '../tags/' }
   ];
