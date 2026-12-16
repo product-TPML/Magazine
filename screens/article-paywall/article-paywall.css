@@ -242,15 +242,19 @@ body.lb-open { overflow: hidden; }
    full-width split right under the bar: photo left, title band right. */
 @media (min-width: 1024px) {
   .awall { width: min(880px, 100vw - 48px); margin-inline: calc(50% - min(440px, 50vw - 24px)); }
+  /* The split fits between the header (and its 2px progress rail) and the bottom bar: the photo shrinks, uncropped,
+     to make room; the caption and the title band keep their size. */
   .ahead--hero {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    --ahead-fit: calc(100dvh - var(--rhead-h) - 2px - var(--rbar-h));
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: fit-content(var(--ahead-fit));
     margin: calc(-1 * var(--astory-top)) calc((100% - 100cqw) / 2 - var(--feed-pad)) 32px;
   }
   .ahead--hero .ahead-band { display: flex; flex-direction: column; padding: 40px clamp(24px, 4vw, 64px); background: var(--tint); border-left: 4px solid var(--accent); }
   .ahead--hero .abyline { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--accent); }
   .ahead--hero .apage { align-self: flex-start; }
-  .ahead--hero .ahero { --cap-pad: 24px; order: -1; justify-content: center; min-height: 416px; margin: 0; border-width: 0; border-radius: 0; box-shadow: none; }
-  .ahead--hero .ahero img { max-height: 576px; }
+  .ahead--hero .ahero { --cap-pad: 24px; order: -1; justify-content: center; min-height: 0; margin: 0; border-width: 0; border-radius: 0; box-shadow: none; }
+  .ahead--hero .ahero .aphoto-open { flex: 0 1 auto; min-height: 0; }
+  .ahead--hero .ahero img { height: 100%; max-height: 576px; }
   /* Previous / next: the full page width, side by side (a lone card takes the whole row). */
   .anav { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc((100% - 100cqw) / 2 - var(--feed-pad)); padding-inline: var(--feed-pad); }
   /* Captions on a dark overlay (the caption block only; the blurred photo elsewhere is unchanged). */
