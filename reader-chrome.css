@@ -261,14 +261,15 @@ body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text)
 .rrow-copy strong { font-family: var(--headline); font-size: 16px; font-weight: 600; line-height: 1.35; }
 .rrow-copy small { font-size: 13px; color: var(--muted); }
 .rrow-meta { flex: 0 0 auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
-/* Card photo: 40% of the card, never cropped. The space the photo leaves shows a blurred copy of it, as in the
-   app's home lead card: the wrapper holds the photo (inline background-image, so its path is the page's) and a
-   layer larger than the wrapper blurs it, so the blur has no soft edge; the wrapper clips it. */
+/* Card photo: 40% of the card, never cropped. The space the photo leaves is the article hero's band: the wrapper
+   holds the photo (inline background-image, so its path is the page's); ::before blurs a copy larger than the
+   wrapper, so the blur has no soft edge, and ::after darkens it with the same tint; the wrapper clips both. */
 .rrow-ph {
   position: relative; isolation: isolate; overflow: hidden; display: flex;
-  grid-row: 1 / -1; align-self: stretch; width: 100%; min-width: 0; aspect-ratio: 4 / 3; background: var(--surround) center / cover no-repeat;
+  grid-row: 1 / -1; align-self: stretch; width: 100%; min-width: 0; aspect-ratio: 4 / 3; background: var(--photo-band-ground) center / cover no-repeat;
 }
-.rrow-ph::before { content: ""; position: absolute; inset: -48px; z-index: -1; background: inherit; filter: var(--photo-band); transform: translateZ(0); }
+.rrow-ph:has(> .rrow-thumb)::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: inherit; filter: var(--photo-band); }
+.rrow-ph:has(> .rrow-thumb)::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--photo-band-tint); }
 .rrow-thumb { width: 100%; height: 100%; object-fit: contain; }
 .rlist-h { margin: 20px 0 6px; font-family: var(--headline); font-size: 16.5px; font-weight: 600; color: var(--ink); }
 
