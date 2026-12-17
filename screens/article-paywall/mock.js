@@ -536,8 +536,9 @@ function renderArticle(key, ed, a) {
       + '<strong>' + esc(t.title || 'ಲೇಖನ') + '</strong>' + (t.byline ? '<small>' + esc(t.byline) + '</small>' : '') + '</a>';
   };
   const nav = $('#a-nav');
-  nav.innerHTML = (pid ? card(pid, 'prev', 'ಹಿಂದಿನ ಲೇಖನ', '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>') : '')
-    + (nid ? card(nid, 'next', 'ಮುಂದಿನ ಲೇಖನ', '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>') : '');
+  // Next first (phones stack them, and the next story is the one most readers want); wide screens put previous left.
+  nav.innerHTML = (nid ? card(nid, 'next', 'ಮುಂದಿನ ಲೇಖನ', '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>') : '')
+    + (pid ? card(pid, 'prev', 'ಹಿಂದಿನ ಲೇಖನ', '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>') : '');
   nav.hidden = !pid && !nid;
   const more = a.section ? ed.order.filter((id) => id !== a.id && ed.articles[id].section === a.section).slice(0, 4) : [];
   $('#a-more').hidden = more.length === 0;

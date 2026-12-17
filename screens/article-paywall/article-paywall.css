@@ -185,7 +185,7 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
 .atag:hover { background: var(--tint); border-color: var(--accent); color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .atag { transition: none; } }
 
-/* End of story: previous / next cards (previous left, next right; stacked on phones), then more from this section. */
+/* End of story: previous / next cards (previous left, next right; stacked on phones, next first), then more from this section. */
 .anav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
 .anav-card {
   display: grid; align-content: start; gap: 8px; min-width: 0; min-height: 120px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-sm);
@@ -344,6 +344,8 @@ body.lb-open { overflow: hidden; }
   .ahead--hero .ahero :is(figcaption, .acredit) { background: rgba(12,10,8,.72); }
   /* Previous / next: the full page width, side by side (a lone card takes the whole row). */
   .anav { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc((100% - 100cqw) / 2 - var(--feed-pad)); padding-inline: var(--feed-pad); }
+  .anav-card--prev { grid-area: 1 / 1; }
+  .anav-card--next { grid-area: 1 / 2; }
   /* Gallery captions on a dark overlay (the caption block only; the blurred photo elsewhere is unchanged). */
   .aphoto :is(figcaption, .acredit, .acap-more) { background: rgba(12,10,8,.72); }
   .acap-more { align-self: stretch; text-align: start; }
