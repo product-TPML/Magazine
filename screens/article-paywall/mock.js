@@ -416,6 +416,11 @@ function renderArticle(key, ed, a) {
     if (img.complete) portrait(); else img.addEventListener('load', portrait, { once: true });
   }
   $('.ahead').classList.toggle('ahead--hero', !!hero);
+  // The header's height, so a header taller than the screen stays put only once its bottom is in view (.ahead in CSS).
+  if (!window.__aheadRO) {
+    window.__aheadRO = new ResizeObserver(([e]) => document.documentElement.style.setProperty('--ahead-h', e.target.offsetHeight + 'px'));
+    window.__aheadRO.observe($('.ahead'));
+  }
   const fig = (p, i, extra) => '<figure class="aphoto' + extra + '" style="--photo:url(\'' + p.src + '\')">' + inner(p, i) + '</figure>';
   $('#a-gallery').hidden = !structured || rest.length === 0;
   $('#a-track').innerHTML = structured ? rest.map((p, i) => fig(p, i + 1, '')).join('') : '';
