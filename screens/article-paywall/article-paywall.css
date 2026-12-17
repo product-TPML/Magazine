@@ -263,24 +263,29 @@ body.lb-open { overflow: hidden; }
   .ainline.is-landscape { clear: both; }
 }
 /* Desktop: the wall is wider than the text column (two columns), centred on it. A story with a photo opens as a
-   two-column spread, full width: the photo left (framed, uncropped, caption under it) and the opener right, both
-   centred vertically. The spread is as tall as its content and never taller than the space between the header
-   (with its 2px progress rail) and the bottom bar: the photo shrinks to fit; mock.js measures the caption (--cap-h). */
+   two-column spread, full width. Left: the photo, uncropped, on a dark ground with the blurred photo behind it (the
+   rich hero from before the magazine redesign), edge to edge, caption on a dark overlay. Right: the opener, centred
+   vertically. The spread never gets taller than the space between the header (with its 2px progress rail) and the
+   bottom bar: the photo shrinks to fit; mock.js measures the caption (--cap-h). */
 @media (min-width: 1024px) {
   .awall { width: min(880px, 100vw - 48px); margin-inline: calc(50% - min(440px, 50vw - 24px)); }
   .ahead--hero {
     --ahead-fit: calc(100dvh - var(--rhead-h) - 2px - var(--rbar-h));
-    --spread-pad: 32px;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(32px, 4vw, 64px);
-    box-sizing: border-box;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px);
     margin: calc(-1 * var(--astory-top)) calc((100% - 100cqw) / 2 - var(--feed-pad)) 0;
-    padding: var(--spread-pad) clamp(24px, 4vw, 64px);
+    padding-right: clamp(24px, 4vw, 64px);
   }
-  .ahead--hero .ahead-band { padding: 0; }
-  /* The figure is as wide as the (shrunk) photo, so the caption and credit line up with its edges. */
-  .ahead--hero .ahero { order: -1; justify-self: center; width: fit-content; max-width: 100%; margin: 0; }
-  .ahead--hero .ahero :is(figcaption, .acredit) { width: 0; min-width: 100%; box-sizing: border-box; }
-  .ahead--hero .ahero img { width: auto; max-width: 100%; max-height: max(240px, calc(var(--ahead-fit) - 2 * var(--spread-pad) - var(--cap-h, 0px))); }
+  .ahead--hero .ahead-band { align-self: center; padding: 32px 0; }
+  .ahead--hero .ahero {
+    order: -1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+    margin: 0; background: var(--photo-band-ground);
+  }
+  .ahead--hero .ahero::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--photo-band-tint), var(--photo) center / cover; filter: var(--photo-band); }
+  /* A portrait photo keeps its whole frame; the blurred photo shows on either side. */
+  .ahead--hero .ahero img { width: 100%; max-height: calc(var(--ahead-fit) - var(--cap-h, 0px)); object-fit: contain; border: 0; }
+  .ahead--hero .ahero figcaption { padding: 11.2px 24px 3.2px; color: #F4F1EA; background: rgba(12,10,8,.72); }
+  .ahead--hero .ahero .acredit { padding: 0 24px 11.2px; color: rgba(244,241,234,.7); background: rgba(12,10,8,.72); text-align: start; }
+  .ahead--hero .ahero figcaption:last-child { padding-bottom: 11.2px; }
   /* Previous / next: the full page width, side by side (a lone card takes the whole row). */
   .anav { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc((100% - 100cqw) / 2 - var(--feed-pad)); padding-inline: var(--feed-pad); }
   /* Gallery captions on a dark overlay (the caption block only; the blurred photo elsewhere is unchanged). */
