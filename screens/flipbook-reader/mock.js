@@ -369,7 +369,7 @@ function start() {
 // Two-page spread: a drag of 50px turns, with no preview.
 // Swipes that start on the wall or the low-res card are left to the card (as in
 // the reader). Two fingers pinch-zoom readable pages; one finger pans while
-// zoomed. A tap on an article opens it; a tap elsewhere hides / shows the bars.
+// zoomed. A tap on an article opens it. Taps never hide the header and bottom bar (they stay put).
 const stage = $('.mv'), canvas = $('.mv-canvas'), spreadEl = $('#mv-spread');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const zoom = { scale: 1, x: 0, y: 0 };
@@ -418,7 +418,6 @@ function resetZoom() { zoom.scale = 1; renderZoom(); }
 // A page image finishing its load changes the real-pixel limit (+ enables once it is known).
 spreadEl.addEventListener('load', renderZoom, true);
 
-function setChrome(visible) { body.classList.toggle('chrome-hidden', !visible); }
 
 $('.mv-prev').addEventListener('click', () => ed && turn(-1));
 $('.mv-next').addEventListener('click', () => ed && turn(1));
@@ -530,8 +529,7 @@ document.addEventListener('keydown', (e) => {
     if (cur.moved) suppressClick = true;
     if (!cur.moved) {
       g = null;
-      // Tap: links (articles, buttons) work as normal; elsewhere the bars toggle.
-      if (!cur.target.closest('a, button, input, .rpay, .rlow')) setChrome(body.classList.contains('chrome-hidden'));
+      // Tap: links (articles, buttons) work as normal; the header and bottom bar stay.
       return;
     }
     if (isScroll() || zoom.scale > 1 || !cur.swipe) { g = null; return; }
