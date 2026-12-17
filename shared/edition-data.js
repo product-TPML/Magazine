@@ -9,7 +9,8 @@
      VSEdition.pubOf(key)        'su' | 'my'
      VSEdition.dateLabel(key)    sync, e.g. 'ಅಕ್ಟೋಬರ್ 1, 2026' (Mayura: 'ಅಕ್ಟೋಬರ್ 2026')
      VSEdition.coverUrl(key)     sync
-     VSEdition.shortLabel(key)   sync, date without the year for Sudha ('ಅಕ್ಟೋಬರ್ 1'); Mayura keeps month and year
+     VSEdition.shortLabel(key)   sync, what identifies the issue (phone header, shelf): Sudha (weekly) month and
+                                 day ('ಅಕ್ಟೋಬರ್ 1'), Mayura (monthly) the month ('ಅಕ್ಟೋಬರ್'); the year only when it isn't this year
      VSEdition.catalog(pub)      sync, every edition of that brand, newest first:
                                  [{ key, pub, real, label, short, cover, open }].
                                  The real edition comes first; the rest are placeholder back issues (only
@@ -67,7 +68,9 @@
   function shortLabel(key) {
     var m = String(key).match(/^[A-Z]{2}-(\d{4})-(\d{2})-(\d{2})$/);
     if (!m) return key;
-    return pubOf(key) === 'my' ? dateLabel(key) : (MONTHS[Number(m[2]) - 1] || '') + ' ' + Number(m[3]);
+    var month = MONTHS[Number(m[2]) - 1] || '';
+    var label = pubOf(key) === 'my' ? month : month + ' ' + Number(m[3]);
+    return Number(m[1]) === new Date().getFullYear() ? label : label + (pubOf(key) === 'my' ? ' ' : ', ') + m[1];
   }
 
   // Back issues are placeholders with sample covers from screens/home/img (each brand its own), so the
