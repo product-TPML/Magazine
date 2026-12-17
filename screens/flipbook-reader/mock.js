@@ -140,10 +140,35 @@ function leafHtml(pg, lazy, preview) {
   const hots = full && !preview ? pg.hot.filter((h) => ed.articles[h.id]).map((h) =>
     '<a class="mv-hot" href="' + artUrl(h.id) + '" style="top:' + h.top + ';left:' + h.left + ';width:' + h.width + ';height:' + h.height
     + '" aria-label="ಓದಿ: ' + esc(ed.articles[h.id].title || 'ಲೇಖನ') + '"></a>').join('') : '';
+  const tocs = full && !preview ? (ed.toc || []).filter((m) => m.tocPage === pg.n).map(tocHtml).join('') : '';
   return '<div class="mv-leaf" data-n="' + pg.n + '" data-acc="' + (pg.n <= freeLimit() ? 'free' : 'after') + '"><div class="mv-art">'
     + '<img class="mv-img" ' + (lazy ? 'loading="lazy" ' : '') + 'decoding="async" draggable="false" src="' + (full ? pg.src : pg.thumb) + '" alt="ಪುಟ ' + pg.n + '">'
-    + hots + '</div></div>';
+    + hots + tocs + '</div></div>';
 }
+
+// Printed contents page (shared/editions/<key>/toc.json, big entries only): each entry is a box; tap or click it
+// to pick it, and its button opens the story (or, with no matching story, turns to the page).
+// The story: toc.json's "article" when given ("" = none), else the first story on the target page, else the page after.
+function tocTarget(m) {
+  if (m.article !== undefined) return m.article;
+  const on = (p) => ed.order.find((id) => ed.articles[id].page === p);
+  return on(m.targetPage) || on(m.targetPage + 1) || '';
+}
+function tocHtml(m) {
+  const id = tocTarget(m), title = id && ed.articles[id] ? ed.articles[id].title : '';
+  const go = 'top:' + (m.y + m.height) + '%;left:' + (m.x + m.width / 2) + '%';
+  return '<button class="mv-toc" type="button" aria-expanded="false" style="top:' + m.y + '%;left:' + m.x + '%;width:' + m.width + '%;height:' + m.height + '%"'
+    + ' aria-label="ಪುಟ ' + m.targetPage + (title ? ': ' + esc(title) : '') + '"></button>'
+    + (id ? '<a class="mv-toc-go" href="' + artUrl(id) + '" style="' + go + '">ಲೇಖನ ಓದಿ <span aria-hidden="true">›</span></a>'
+          : '<button class="mv-toc-go" type="button" data-toc-go="' + m.targetPage + '" style="' + go + '">ಪುಟ ' + m.targetPage + 'ಕ್ಕೆ ಹೋಗಿ</button>');
+}
+document.addEventListener('click', (e) => {
+  const box = e.target.closest('.mv-toc'), was = box && box.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll('.mv-toc[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  if (box && !was) box.setAttribute('aria-expanded', 'true');
+  const go = e.target.closest('[data-toc-go]');
+  if (go) goTo(Number(go.dataset.tocGo));
+});
 
 function renderLeaves() {
   const spread = $('#mv-spread'), gate = spread.querySelector(':scope > .mv-gate');
@@ -324,9 +349,11 @@ function showError() {
 function start() {
   const key = V.editionFor(html.dataset.pub), token = ++loadToken;
   body.dataset.edition = V.dateLabel(key);
-  V.load(key).then((data) => {
+  const toc = fetch('../../shared/editions/' + key + '/toc.json').then((r) => (r.ok ? r.json() : null)).then((t) => (t && t.mappings) || [], () => []);
+  Promise.all([V.load(key), toc]).then(([data, mappings]) => {
     if (token !== loadToken) return;
     ed = data;
+    ed.toc = mappings;
     body.style.setProperty('--pr', ed.ratio.toFixed(4));
     buildPanels();
     goTo(page);

@@ -74,6 +74,23 @@ body[data-spread="on"] .mv-canvas { --page-h: min(100cqh - var(--gy), (100cqw - 
   border-color: color-mix(in srgb, var(--accent) 75%, transparent); outline: none;
 }
 
+/* Printed contents page: big entries are boxes (mock.js tocHtml). The picked box is outlined and shows a button,
+   centred just below it, that opens the story. */
+.mv-toc {
+  position: absolute; z-index: 1; padding: 0; border: 2px solid transparent; border-radius: var(--r-sm);
+  background: none; cursor: pointer;
+}
+.mv-toc:focus-visible { border-color: color-mix(in srgb, var(--accent) 75%, transparent); outline: none; }
+@media (hover: hover) { .mv-toc:hover { border-color: color-mix(in srgb, var(--accent) 75%, transparent); } }
+.mv-toc[aria-expanded="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.mv-toc-go {
+  position: absolute; z-index: 2; display: none; align-items: center; gap: 6px; transform: translate(-50%, 6px);
+  min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; white-space: nowrap; cursor: pointer;
+  background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+.mv-toc[aria-expanded="true"] + .mv-toc-go { display: inline-flex; }
+
 /* Drag preview: the next / previous page slides in beside the current one. */
 .mv-preview {
   position: absolute; inset: 0; z-index: 2; padding: inherit; pointer-events: none;
