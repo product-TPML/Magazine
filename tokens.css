@@ -88,6 +88,9 @@
   --bar: #6E1318;            --bar-ink: #FFFFFF;
   --accent: #A5232A;         --accent-rgb: 165,35,42;
   --gold: #C8922F;
+  /* Story page type, option A (default): Anek Kannada semi-condensed headline, Noto Serif Kannada body. */
+  --story-head: 'Anek Kannada', var(--headline); --story-head-wt: 700; --story-head-wd: 87.5%;
+  --story-body: 'Noto Serif Kannada', var(--serif);
   --fill: #A5232A;           --on-fill: #FFFFFF;
   --accent-soft: #F3EBDD;
   --ink: #29211F;            --body: #29211F;        --muted: #6B5A55;
@@ -127,6 +130,10 @@
   --bar: #0F3D3B;            --bar-ink: #FFFFFF;
   --accent: #176B69;         --accent-rgb: 23,107,105;
   --gold: #C08A2E;
+  --rubric: #A5232A;         /* red section rubric on the story page */
+  /* Story page type, option A (default): Tiro Kannada headline (regular only), Noto Serif Kannada body. */
+  --story-head: 'Tiro Kannada', var(--headline); --story-head-wt: 400; --story-head-wd: 100%;
+  --story-body: 'Noto Serif Kannada', var(--serif);
   --fill: #176B69;           --on-fill: #FFFFFF;
   --accent-soft: #EDEAE3;
   --ink: #263032;            --body: #263032;        --muted: #5C6668;
@@ -141,7 +148,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-pub="my"],
   :root:not([data-theme="light"]) [data-pub="my"] {
-    --bar: #0F3D3B; --accent: #86C9BF; --accent-rgb: 134,201,191; --gold: #C08A2E;
+    --bar: #0F3D3B; --accent: #86C9BF; --accent-rgb: 134,201,191; --gold: #C08A2E; --rubric: #E78282;
     --fill: #176B69; --on-fill: #FFFFFF; --accent-soft: #2E3636;
     --ink: #F2F3EE; --body: #F2F3EE; --muted: #B3BCBA;
     --surface: #171C1D; --surface-2: #232A2A; --line: #3A4040;
@@ -152,7 +159,7 @@
 }
 :root[data-theme="dark"][data-pub="my"],
 :root[data-theme="dark"] [data-pub="my"] {
-  --bar: #0F3D3B; --accent: #86C9BF; --accent-rgb: 134,201,191; --gold: #C08A2E;
+  --bar: #0F3D3B; --accent: #86C9BF; --accent-rgb: 134,201,191; --gold: #C08A2E; --rubric: #E78282;
   --fill: #176B69; --on-fill: #FFFFFF; --accent-soft: #2E3636;
   --ink: #F2F3EE; --body: #F2F3EE; --muted: #B3BCBA;
   --surface: #171C1D; --surface-2: #232A2A; --line: #3A4040;
@@ -204,3 +211,8 @@
   --surround: #141210; --surround-2: #1E1A16; --hover: rgba(227,180,99,.12);
   --tint: #221C15; --tint-line: #332C24; --tint-hover: #29211A;
 }
+
+/* ---- Story page type options (mock switch: html[data-type="a|b|house"]; A is the default set in the brand blocks) -- */
+[data-pub="su"][data-type="b"]   { --story-head: 'Baloo Tamma 2', var(--headline); --story-head-wt: 700; --story-head-wd: 100%; }
+[data-pub="my"][data-type="b"]   { --story-head: 'Noto Serif Kannada', var(--headline); --story-head-wt: 700; --story-head-wd: 100%; }
+[data-type="house"]              { --story-head: var(--headline); --story-head-wt: 600; --story-head-wd: 100%; --story-body: var(--serif); }

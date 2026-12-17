@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="sumy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon-sudha.svg" />
+  <title>Story type options — mock</title>
+
+  <!-- Story fonts (free, SIL OFL): Anek Kannada, Baloo Tamma 2, Noto Serif Kannada, Tiro Kannada. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&family=Baloo+Tamma+2:wght@400..800&family=Noto+Serif+Kannada:wght@400..800&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Load order: TOKENS → BASE → READER CHROME → STORY (the opener and body looks) → SCREEN → MOCK. -->
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../reader-chrome.css" />
+  <link rel="stylesheet" href="../article-paywall/article-paywall.css" />
+  <link rel="stylesheet" href="type-options.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body>
+
+  <!-- MOCK STATE SWITCHER — not production chrome. -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Story type options</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../index.html">← All mocks</a>
+  </div>
+
+  <main class="topt">
+    <h1 class="topt-h">ಕಥಾ ಪುಟದ ಅಕ್ಷರ ಆಯ್ಕೆಗಳು</h1>
+    <p class="topt-note">Option A (default), B and C (house: Prajavani) for each brand. Same opener, body paragraph and poem on every card. Free Google Fonts (SIL OFL) except C.</p>
+    <p class="topt-status" id="status"></p>
+
+    <!-- Sudha -->
+    <section class="topt-brand" data-pub="su" aria-label="Sudha">
+      <h2 class="topt-brand-h">Sudha</h2>
+      <div class="topt-row">
+        <article class="tcard" data-pub="su" data-type="a">
+          <p class="tcard-label"><b>A</b> Anek Kannada (semi-condensed, 700) + Noto Serif Kannada</p>
+          <div class="ahead-band">
+            <p class="aissue">ಸುಧಾ · ಅಕ್ಟೋಬರ್ 1, 2026 ಸಂಚಿಕೆ · <a href="../flipbook-reader/?ed=SU-2026-10-01&amp;p=40">ಪುಟ 40</a></p>
+            <a class="akicker" href="../section/">ಲೇಖನಗಳು</a>
+            <h3 class="ahl">ರೇಬಿಸ್ ರೋಗ ನಿಯಂತ್ರಣಕ್ಕೆ ಜೀರೊ ಬೈ ಥರ್ಟಿ</h3>
+            <p class="abyline">ಬರಹ — <a href="../author/">ಪ್ರೊ. ರಮೇಶ್ ಬಿ.ಕೆ.</a></p>
+            <p class="ameta">ಅಕ್ಟೋಬರ್ 1, 2026 · 3 ನಿಮಿಷ ಓದು</p>
+            <div class="aorn" aria-hidden="true"><i class="nandi"></i></div>
+          </div>
+          <div class="abody sample-prose"><p><strong class="alead">ಕೋಳಿಮಾಂಸದ ಅಂಗಡಿಯವನು</strong> ಪ್ಲಾಸ್ಟಿಕ್ ಕೈಚೀಲದೊಳಗೆ ಹಾಕಿ ಕೊಟ್ಟ ಮಾಂಸವನ್ನು ಹಿಡಿದು ಹೊರಬಂದ ಬಾಲಕನೊಬ್ಬನನ್ನು ಅಂಗಡಿ ಬಳಿಯೇ ಇದ್ದ ಬೀದಿನಾಯಿಯೊಂದು ಹಿಂಬಾಲಿಸಿ, ತನ್ನೆಲ್ಲ ದಂತಪಂಕ್ತಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿ ಅಡ್ಡಗಟ್ಟಿ ನಿಲ್ಲುತ್ತದೆ. ಅಳುತ್ತಾ ಹೆದರಿ ನಿಂತ ಬಾಲಕನ ಕಡೆ ಧಾವಿಸಿ, ಕೈಚೀಲ ಕಸಿಯುವ ಭರದಲ್ಲಿ ಅವನ ಕೈಯನ್ನೂ ಕಚ್ಚಿ ಗಾಯಗೊಳಿಸಿ ಚೀಲದೊಂದಿಗೆ ಪರಾರಿಯಾಗುತ್ತದೆ.</p></div>
+          <div class="astory" data-form="poem"><div class="abody"><p><span class="aline">ಬೆಳಗ್ಗೆ ಗಾಂಧಿ ಜಯಂತಿ</span><span class="aline">ರಾತ್ರಿಯ ನಸುಗನಸಲ್ಲಿ</span><span class="aline">ನನ್ನ ತಾತ ರಂಗಪ್ಪ ಗಾಂಧಿಯಂತೆ ಕಂಡ</span><span class="aline">ಸಿಟ್ಟು ಸೆಡವಿನಲ್ಲಿರುವ ಇವನು</span><span class="aline">ಗಾಂಧಿಯಾಗುವನೇ ಅನುಮಾನ</span></p></div></div>
+        </article>
+        <article class="tcard" data-pub="su" data-type="b">
+          <p class="tcard-label"><b>B</b> Baloo Tamma 2 (700) + Noto Serif Kannada</p>
+          <div class="ahead-band">
+            <p class="aissue">ಸುಧಾ · ಅಕ್ಟೋಬರ್ 1, 2026 ಸಂಚಿಕೆ · <a href="../flipbook-reader/?ed=SU-2026-10-01&amp;p=40">ಪುಟ 40</a></p>
+            <a class="akicker" href="../section/">ಲೇಖನಗಳು</a>
+            <h3 class="ahl">ರೇಬಿಸ್ ರೋಗ ನಿಯಂತ್ರಣಕ್ಕೆ ಜೀರೊ ಬೈ ಥರ್ಟಿ</h3>
+            <p class="abyline">ಬರಹ — <a href="../author/">ಪ್ರೊ. ರಮೇಶ್ ಬಿ.ಕೆ.</a></p>
+            <p class="ameta">ಅಕ್ಟೋಬರ್ 1, 2026 · 3 ನಿಮಿಷ ಓದು</p>
+            <div class="aorn" aria-hidden="true"><i class="nandi"></i></div>
+          </div>
+          <div class="abody sample-prose"><p><strong class="alead">ಕೋಳಿಮಾಂಸದ ಅಂಗಡಿಯವನು</strong> ಪ್ಲಾಸ್ಟಿಕ್ ಕೈಚೀಲದೊಳಗೆ ಹಾಕಿ ಕೊಟ್ಟ ಮಾಂಸವನ್ನು ಹಿಡಿದು ಹೊರಬಂದ ಬಾಲಕನೊಬ್ಬನನ್ನು ಅಂಗಡಿ ಬಳಿಯೇ ಇದ್ದ ಬೀದಿನಾಯಿಯೊಂದು ಹಿಂಬಾಲಿಸಿ, ತನ್ನೆಲ್ಲ ದಂತಪಂಕ್ತಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿ ಅಡ್ಡಗಟ್ಟಿ ನಿಲ್ಲುತ್ತದೆ. ಅಳುತ್ತಾ ಹೆದರಿ ನಿಂತ ಬಾಲಕನ ಕಡೆ ಧಾವಿಸಿ, ಕೈಚೀಲ ಕಸಿಯುವ ಭರದಲ್ಲಿ ಅವನ ಕೈಯನ್ನೂ ಕಚ್ಚಿ ಗಾಯಗೊಳಿಸಿ ಚೀಲದೊಂದಿಗೆ ಪರಾರಿಯಾಗುತ್ತದೆ.</p></div>
+          <div class="astory" data-form="poem"><div class="abody"><p><span class="aline">ಬೆಳಗ್ಗೆ ಗಾಂಧಿ ಜಯಂತಿ</span><span class="aline">ರಾತ್ರಿಯ ನಸುಗನಸಲ್ಲಿ</span><span class="aline">ನನ್ನ ತಾತ ರಂಗಪ್ಪ ಗಾಂಧಿಯಂತೆ ಕಂಡ</span><span class="aline">ಸಿಟ್ಟು ಸೆಡವಿನಲ್ಲಿರುವ ಇವನು</span><span class="aline">ಗಾಂಧಿಯಾಗುವನೇ ಅನುಮಾನ</span></p></div></div>
+        </article>
+        <article class="tcard" data-pub="su" data-type="house">
+          <p class="tcard-label"><b>C</b> House: Prajavani Headline + Prajavani Text</p>
+          <div class="ahead-band">
+            <p class="aissue">ಸುಧಾ · ಅಕ್ಟೋಬರ್ 1, 2026 ಸಂಚಿಕೆ · <a href="../flipbook-reader/?ed=SU-2026-10-01&amp;p=40">ಪುಟ 40</a></p>
+            <a class="akicker" href="../section/">ಲೇಖನಗಳು</a>
+            <h3 class="ahl">ರೇಬಿಸ್ ರೋಗ ನಿಯಂತ್ರಣಕ್ಕೆ ಜೀರೊ ಬೈ ಥರ್ಟಿ</h3>
+            <p class="abyline">ಬರಹ — <a href="../author/">ಪ್ರೊ. ರಮೇಶ್ ಬಿ.ಕೆ.</a></p>
+            <p class="ameta">ಅಕ್ಟೋಬರ್ 1, 2026 · 3 ನಿಮಿಷ ಓದು</p>
+            <div class="aorn" aria-hidden="true"><i class="nandi"></i></div>
+          </div>
+          <div class="abody sample-prose"><p><strong class="alead">ಕೋಳಿಮಾಂಸದ ಅಂಗಡಿಯವನು</strong> ಪ್ಲಾಸ್ಟಿಕ್ ಕೈಚೀಲದೊಳಗೆ ಹಾಕಿ ಕೊಟ್ಟ ಮಾಂಸವನ್ನು ಹಿಡಿದು ಹೊರಬಂದ ಬಾಲಕನೊಬ್ಬನನ್ನು ಅಂಗಡಿ ಬಳಿಯೇ ಇದ್ದ ಬೀದಿನಾಯಿಯೊಂದು ಹಿಂಬಾಲಿಸಿ, ತನ್ನೆಲ್ಲ ದಂತಪಂಕ್ತಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿ ಅಡ್ಡಗಟ್ಟಿ ನಿಲ್ಲುತ್ತದೆ. ಅಳುತ್ತಾ ಹೆದರಿ ನಿಂತ ಬಾಲಕನ ಕಡೆ ಧಾವಿಸಿ, ಕೈಚೀಲ ಕಸಿಯುವ ಭರದಲ್ಲಿ ಅವನ ಕೈಯನ್ನೂ ಕಚ್ಚಿ ಗಾಯಗೊಳಿಸಿ ಚೀಲದೊಂದಿಗೆ ಪರಾರಿಯಾಗುತ್ತದೆ.</p></div>
+          <div class="astory" data-form="poem"><div class="abody"><p><span class="aline">ಬೆಳಗ್ಗೆ ಗಾಂಧಿ ಜಯಂತಿ</span><span class="aline">ರಾತ್ರಿಯ ನಸುಗನಸಲ್ಲಿ</span><span class="aline">ನನ್ನ ತಾತ ರಂಗಪ್ಪ ಗಾಂಧಿಯಂತೆ ಕಂಡ</span><span class="aline">ಸಿಟ್ಟು ಸೆಡವಿನಲ್ಲಿರುವ ಇವನು</span><span class="aline">ಗಾಂಧಿಯಾಗುವನೇ ಅನುಮಾನ</span></p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mayura -->
+    <section class="topt-brand" data-pub="my" aria-label="Mayura">
+      <h2 class="topt-brand-h">Mayura</h2>
+      <div class="topt-row">
+        <article class="tcard" data-pub="my" data-type="a">
+          <p class="tcard-label"><b>A</b> Tiro Kannada (regular) + Noto Serif Kannada</p>
+          <div class="ahead-band">
+            <p class="aissue">ಮಯೂರ · ಅಕ್ಟೋಬರ್ 2026 ಸಂಚಿಕೆ · <a href="../flipbook-reader/?ed=MY-2026-10-01&amp;p=50">ಪುಟ 50</a></p>
+            <a class="akicker" href="../section/?pub=my">ನನ್ನ ಓದು</a>
+            <h3 class="ahl">ಕಾಲದ ಬಿಕ್ಕಟ್ಟು–ವಾಗ್ವಾದಗಳನ್ನು ಎದುರುಗೊಳ್ಳುವ ಮಾತುಕತೆಗಳು</h3>
+            <p class="abyline">ಬರಹ — <a href="../author/?pub=my">ಅರುಣ್ ಜೋಳದಕೂಡ್ಲಿಗಿ</a></p>
+            <p class="ameta">ಅಕ್ಟೋಬರ್ 2026 · 6 ನಿಮಿಷ ಓದು</p>
+            <div class="aorn" aria-hidden="true"><i class="nandi"></i></div>
+          </div>
+          <div class="abody sample-prose"><p><strong class="alead">ಕನ್ನಡದಲ್ಲಿ ಹೊಸ ತಲೆಮಾರಿನ</strong> ಮತ್ತು ಹಿರಿಯರ ವೈವಿಧ್ಯಮಯ ಕೃತಿಗಳು ಪ್ರಕಟವಾಗುತ್ತಿವೆ. ಅದರಲ್ಲಿ ಕೆಲವು ಮುಖ ತೋರಿಸಿ ಮರೆಯಾದರೆ, ಮತ್ತೆ ಕೆಲವು ನಮ್ಮನ್ನು ಕೆಣಕುತ್ತವೆ. ಈಚೆಗೆ ನಾನು ಓದಿದ ಮಹತ್ವದ ಕೃತಿಗಳಲ್ಲಿ ವಿಕ್ರಮ ವಿಸಾಜಿಯವರ ‘ಸ್ವಗತದಲ್ಲಿ ಸಂವಾದ’ (ಬರಹಗಾರರೊಂದಿಗೆ ಮಾತುಕತೆ) ಹಲವು ಕಾರಣಗಳಿಗಾಗಿ ಮುಖ್ಯವಾಗಿದೆ.</p></div>
+          <div class="astory" data-form="poem"><div class="abody"><p><span class="aline">ಬೆಳಗ್ಗೆ ಗಾಂಧಿ ಜಯಂತಿ</span><span class="aline">ರಾತ್ರಿಯ ನಸುಗನಸಲ್ಲಿ</span><span class="aline">ನನ್ನ ತಾತ ರಂಗಪ್ಪ ಗಾಂಧಿಯಂತೆ ಕಂಡ</span><span class="aline">ಸಿಟ್ಟು ಸೆಡವಿನಲ್ಲಿರುವ ಇವನು</span><span class="aline">ಗಾಂಧಿಯಾಗುವನೇ ಅನುಮಾನ</span></p></div></div>
+        </article>
+        <article class="tcard" data-pub="my" data-type="b">
+          <p class="tcard-label"><b>B</b> Noto Serif Kannada (700) + Noto Serif Kannada</p>
+          <div class="ahead-band">
+            <p class="aissue">ಮಯೂರ · ಅಕ್ಟೋಬರ್ 2026 ಸಂಚಿಕೆ · <a href="../flipbook-reader/?ed=MY-2026-10-01&amp;p=50">ಪುಟ 50</a></p>
+            <a class="akicker" href="../section/?pub=my">ನನ್ನ ಓದು</a>
+            <h3 class="ahl">ಕಾಲದ ಬಿಕ್ಕಟ್ಟು–ವಾಗ್ವಾದಗಳನ್ನು ಎದುರುಗೊಳ್ಳುವ ಮಾತುಕತೆಗಳು</h3>
+            <p class="abyline">ಬರಹ — <a href="../author/?pub=my">ಅರುಣ್ ಜೋಳದಕೂಡ್ಲಿಗಿ</a></p>
+            <p class="ameta">ಅಕ್ಟೋಬರ್ 2026 · 6 ನಿಮಿಷ ಓದು</p>
+            <div class="aorn" aria-hidden="true"><i class="nandi"></i></div>
+          </div>
+          <div class="abody sample-prose"><p><strong class="alead">ಕನ್ನಡದಲ್ಲಿ ಹೊಸ ತಲೆಮಾರಿನ</strong> ಮತ್ತು ಹಿರಿಯರ ವೈವಿಧ್ಯಮಯ ಕೃತಿಗಳು ಪ್ರಕಟವಾಗುತ್ತಿವೆ. ಅದರಲ್ಲಿ ಕೆಲವು ಮುಖ ತೋರಿಸಿ ಮರೆಯಾದರೆ, ಮತ್ತೆ ಕೆಲವು ನಮ್ಮನ್ನು ಕೆಣಕುತ್ತವೆ. ಈಚೆಗೆ ನಾನು ಓದಿದ ಮಹತ್ವದ ಕೃತಿಗಳಲ್ಲಿ ವಿಕ್ರಮ ವಿಸಾಜಿಯವರ ‘ಸ್ವಗತದಲ್ಲಿ ಸಂವಾದ’ (ಬರಹಗಾರರೊಂದಿಗೆ ಮಾತುಕತೆ) ಹಲವು ಕಾರಣಗಳಿಗಾಗಿ ಮುಖ್ಯವಾಗಿದೆ.</p></div>
+          <div class="astory" data-form="poem"><div class="abody"><p><span class="aline">ಬೆಳಗ್ಗೆ ಗಾಂಧಿ ಜಯಂತಿ</span><span class="aline">ರಾತ್ರಿಯ ನಸುಗನಸಲ್ಲಿ</span><span class="aline">ನನ್ನ ತಾತ ರಂಗಪ್ಪ ಗಾಂಧಿಯಂತೆ ಕಂಡ</span><span class="aline">ಸಿಟ್ಟು ಸೆಡವಿನಲ್ಲಿರುವ ಇವನು</span><span class="aline">ಗಾಂಧಿಯಾಗುವನೇ ಅನುಮಾನ</span></p></div></div>
+        </article>
+        <article class="tcard" data-pub="my" data-type="house">
+          <p class="tcard-label"><b>C</b> House: Prajavani Headline + Prajavani Text</p>
+          <div class="ahead-band">
+            <p class="aissue">ಮಯೂರ · ಅಕ್ಟೋಬರ್ 2026 ಸಂಚಿಕೆ · <a href="../flipbook-reader/?ed=MY-2026-10-01&amp;p=50">ಪುಟ 50</a></p>
+            <a class="akicker" href="../section/?pub=my">ನನ್ನ ಓದು</a>
+            <h3 class="ahl">ಕಾಲದ ಬಿಕ್ಕಟ್ಟು–ವಾಗ್ವಾದಗಳನ್ನು ಎದುರುಗೊಳ್ಳುವ ಮಾತುಕತೆಗಳು</h3>
+            <p class="abyline">ಬರಹ — <a href="../author/?pub=my">ಅರುಣ್ ಜೋಳದಕೂಡ್ಲಿಗಿ</a></p>
+            <p class="ameta">ಅಕ್ಟೋಬರ್ 2026 · 6 ನಿಮಿಷ ಓದು</p>
+            <div class="aorn" aria-hidden="true"><i class="nandi"></i></div>
+          </div>
+          <div class="abody sample-prose"><p><strong class="alead">ಕನ್ನಡದಲ್ಲಿ ಹೊಸ ತಲೆಮಾರಿನ</strong> ಮತ್ತು ಹಿರಿಯರ ವೈವಿಧ್ಯಮಯ ಕೃತಿಗಳು ಪ್ರಕಟವಾಗುತ್ತಿವೆ. ಅದರಲ್ಲಿ ಕೆಲವು ಮುಖ ತೋರಿಸಿ ಮರೆಯಾದರೆ, ಮತ್ತೆ ಕೆಲವು ನಮ್ಮನ್ನು ಕೆಣಕುತ್ತವೆ. ಈಚೆಗೆ ನಾನು ಓದಿದ ಮಹತ್ವದ ಕೃತಿಗಳಲ್ಲಿ ವಿಕ್ರಮ ವಿಸಾಜಿಯವರ ‘ಸ್ವಗತದಲ್ಲಿ ಸಂವಾದ’ (ಬರಹಗಾರರೊಂದಿಗೆ ಮಾತುಕತೆ) ಹಲವು ಕಾರಣಗಳಿಗಾಗಿ ಮುಖ್ಯವಾಗಿದೆ.</p></div>
+          <div class="astory" data-form="poem"><div class="abody"><p><span class="aline">ಬೆಳಗ್ಗೆ ಗಾಂಧಿ ಜಯಂತಿ</span><span class="aline">ರಾತ್ರಿಯ ನಸುಗನಸಲ್ಲಿ</span><span class="aline">ನನ್ನ ತಾತ ರಂಗಪ್ಪ ಗಾಂಧಿಯಂತೆ ಕಂಡ</span><span class="aline">ಸಿಟ್ಟು ಸೆಡವಿನಲ್ಲಿರುವ ಇವನು</span><span class="aline">ಗಾಂಧಿಯಾಗುವನೇ ಅನುಮಾನ</span></p></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Mock only: theme switch, and which story fonts actually loaded.
+    function setTheme(mode) {
+      document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
+      if (mode === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+    }
+    document.fonts.ready.then(() => {
+      const names = ['Anek Kannada', 'Baloo Tamma 2', 'Noto Serif Kannada', 'Tiro Kannada'];
+      document.getElementById('status').textContent = 'Fonts: ' + names.map((n) => n + (document.fonts.check('400 20px "' + n + '"', 'ಕನ್ನಡ') ? ' ✓' : ' ✗')).join(' · ');
+    });
+  </script>
+</body>
+</html>

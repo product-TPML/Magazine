@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html lang="kn" data-pub="su">
+<html lang="kn" data-pub="su" data-type="a">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" id="favicon" type="image/svg+xml" href="../../shared/img/favicon-sudha.svg" />
   <title>Article + paywall — mock</title>
+
+  <!-- Story fonts (free, SIL OFL): Anek Kannada, Baloo Tamma 2, Noto Serif Kannada, Tiro Kannada. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&family=Baloo+Tamma+2:wght@400..800&family=Noto+Serif+Kannada:wght@400..800&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet" />
 
   <!-- Load order: TOKENS → BASE → READER CHROME → SCREEN → MOCK. -->
   <link rel="stylesheet" href="../../tokens.css" />
@@ -51,6 +56,12 @@
       <button data-pub="my" onclick="setPub('my')">Mayura</button>
     </span>
     <span class="mockbar-group">
+      <span class="lbl">Type:</span>
+      <button data-type="a" class="on" onclick="setType('a')">A</button>
+      <button data-type="b" onclick="setType('b')">B</button>
+      <button data-type="house" onclick="setType('house')">House</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
       <button data-theme="light" onclick="setTheme('light')">Light</button>
@@ -82,17 +93,17 @@
           <a class="btn btn--ghost aerr-back" id="a-err-back" href="../flipbook-reader/">ಪುಟಗಳಿಗೆ ಹಿಂತಿರುಗಿ</a>
         </div>
       </div>
-      <!-- Header, as in the reader: the title band, then the first photo as the hero, full width on a dark ground
-           (from 1024px: hero left, band right). Filled by mock.js; never cropped. -->
+      <!-- Header, magazine style: the opener (issue line, section, headline, credits, ornament), then the first photo
+           framed at its natural ratio (never cropped). Filled by mock.js. -->
       <header class="ahead">
         <div class="ahead-band">
+          <p class="aissue"><span id="a-issue"></span> · <a id="a-page" href="../flipbook-reader/"></a></p>
           <a class="akicker" id="a-kicker" href="../section/"></a>
           <h1 class="ahl" id="a-hl"></h1>
-          <p class="abyline"><a href="../author/" id="a-by"></a><span id="a-sep"> · </span><span id="a-date"></span> · <span id="a-read"></span></p>
-          <a class="apage" id="a-page" href="../flipbook-reader/">
-            <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg>
-            <span id="a-page-t"></span>
-          </a>
+          <p class="abyline" id="a-credit">ಬರಹ — <a href="../author/" id="a-by"></a></p>
+          <!-- Reading time only: the issue line above already carries the date. -->
+          <p class="ameta"><span id="a-read"></span></p>
+          <div class="aorn" aria-hidden="true"><i class="nandi"></i></div>
         </div>
         <figure class="ahero" id="a-hero" hidden></figure>
       </header>

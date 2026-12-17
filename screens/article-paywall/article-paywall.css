@@ -22,54 +22,51 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 /* Space under the header as in the reader (16-32px), less the 2px progress rail that sits in the flow here. */
 .astory { --astory-top: calc(clamp(16px, 3vw, 32px) - 2px); max-width: 672px; margin: 0 auto; padding-top: var(--astory-top); font-size: var(--article-size, 18px); }
 
-/* Story header, as in the reader. Phones and tablets: the band (kicker, headline, dek, byline, printed-page link),
-   then the hero full width on a dark ground with its blurred photo behind the caption; never cropped.
-   From 1024px (.ahead--hero): full-width split, hero left and the band right on a tinted panel. */
+/* Story header, magazine style. The opener (issue line, section label, headline, credits, ornament) sits on the page colour,
+   centred for Sudha and left-aligned for Mayura; the photo follows, framed on the page colour, at its natural ratio, never cropped.
+   Desktop (1024px+): the photo grows past the text column but shrinks, uncropped, so the whole header fits between the bars. */
 /* The header stays put while the story slides up over it: sticky at the top, or, when it is taller than the screen,
    once its bottom reaches the screen's bottom (mock.js sets --ahead-h). The story (.acurtain) covers it full width,
    on the page colour, with a soft shadow on its top edge. */
 .ahead { position: sticky; top: min(0px, 100dvh - var(--ahead-h, 0px)); z-index: 0; margin: 0; }
 .acurtain {
   position: relative; z-index: 1; padding-top: 24px; background: var(--surface);
-  box-shadow: 0 0 0 100vmax var(--surface), 0 -10px 18px -6px rgba(0,0,0,.22);
-  clip-path: inset(-28px -100vmax 0);
+  /* Full width without covering the header: the page colour is copied sideways only (no spread upward), and the
+     soft top shadow is repeated on each side. */
+  box-shadow: 100vmax 0 var(--surface), -100vmax 0 var(--surface),
+    0 -10px 18px -6px rgba(0,0,0,.22), 100vmax -10px 18px -6px rgba(0,0,0,.22), -100vmax -10px 18px -6px rgba(0,0,0,.22);
 }
-/* Title band on a tinted panel, as on desktop: full width (out of the column to the screen edges, from right under the
-   header), text lined up with the column. */
-.ahead-band {
-  margin: calc(-1 * var(--astory-top)) calc((100% - 100cqw) / 2 - var(--feed-pad)) 0;
-  padding: 20px max(var(--feed-pad), (100cqw + 2 * var(--feed-pad) - 672px) / 2) 14px;
-  background: var(--tint);
-}
-.ahero {
-  position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden;
-  /* Full width: out of the column to the screen edges. */
-  margin: 0 calc((100% - 100cqw) / 2 - var(--feed-pad)) 0;
-  background: #1C1814; border: solid var(--line); border-width: 1px 0;
-  --cap-pad: max(16px, (100cqw + 2 * var(--feed-pad) - 672px) / 2); /* caption lines up with the text column */
-}
-.ahero[hidden] { display: none; }
-.ahero .aphoto-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
-.ahero img { display: block; width: 100%; height: auto; object-fit: contain; }
-.ahero figcaption { padding: 11.2px var(--cap-pad) 3.2px; color: #F4F1EA; font-family: var(--sans); font-size: max(var(--fs-min), .74em); line-height: 1.5; }
-.acredit { display: block; padding-top: 2px; font-family: var(--sans); font-size: 12.5px; line-height: 1.4; }
-.ahero .acredit { padding: 0 var(--cap-pad) 11.2px; color: rgba(244,241,234,.7); font-size: max(var(--fs-min), .68em); line-height: 1.35; }
-.ahero figcaption:last-child { padding-bottom: 11.2px; }
-.ahero .aphoto-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.akicker { display: inline-block; margin-bottom: 6px; color: var(--accent); font-family: var(--sans); font-size: 14px; font-weight: 600; text-decoration: none; }
+.ahead-band { padding: 8px 0 0; text-align: start; }
+[data-pub="su"] .ahead-band { text-align: center; }
+/* Issue line: brand, issue and printed page (a link to the magazine view). */
+.aissue { margin: 0 0 16px; color: var(--muted); font-family: var(--sans); font-size: max(var(--fs-min), .72em); line-height: 1.5; }
+.aissue a { color: var(--muted); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.aissue a:hover { color: var(--accent); }
+/* Section label: brand accent; on Mayura a small red rubric under a short rule. */
+.akicker { display: inline-block; margin-bottom: 8px; color: var(--rubric, var(--accent)); font-family: var(--sans); font-size: 14px; font-weight: 700; text-decoration: none; }
+[data-pub="my"] .akicker { padding-top: 8px; border-top: 2px solid var(--rubric); }
 .akicker:hover { text-decoration: underline; text-underline-offset: .18em; }
-.ahl { margin: 0 0 12px; color: var(--ink); font-family: var(--headline); font-size: clamp(28.8px, 7vw, 48px); font-weight: 600; line-height: 1.3; }
-.adek { margin: 0 0 12px; color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.6; }
-.abyline { margin: 0 0 8px; color: var(--muted); font-family: var(--sans); font-size: .9em; line-height: 1.6; }
+.ahl { margin: 0 0 16px; color: var(--ink); font-family: var(--story-head); font-size: clamp(28px, 7.4vw, 44px); font-stretch: var(--story-head-wd); font-weight: var(--story-head-wt); line-height: 1.35; }
+/* Credits: "ಬರಹ — name", then date and reading time. */
+.abyline { margin: 0 0 4px; color: var(--ink); font-family: var(--sans); font-size: .9em; line-height: 1.6; }
+.abyline[hidden] { display: none; }
 .abyline a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .abyline a:hover { color: var(--accent); text-decoration: underline; }
-.apage {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 8px;
-  border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink); background: var(--surface-2);
-  font-family: var(--sans); font-size: 14px; font-weight: 600; text-decoration: none;
-}
-.apage .ri { width: 20px; height: 20px; color: var(--accent); }
-.apage:hover { background: var(--tint); }
+.ameta { margin: 0; color: var(--muted); font-family: var(--sans); font-size: .82em; line-height: 1.6; }
+/* Closing ornament: a hairline either side of the Nandi mark (Mayura: the mark, then the hairline). */
+.aorn { display: flex; align-items: center; gap: 12px; margin: 20px 0 24px; color: var(--accent); }
+.aorn::before, .aorn::after { content: ""; flex: 1 1 0; height: 1px; background: var(--line); }
+[data-pub="my"] .aorn::before { display: none; }
+.aorn .nandi { width: 18px; height: 18px; }
+/* Photo: on the page colour with a hairline frame; caption left, credit right-aligned in small grey type. */
+.ahero { margin: 0 0 8px; }
+.ahero[hidden] { display: none; }
+.ahero .aphoto-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.ahero img { display: block; width: 100%; height: auto; margin-inline: auto; border: 1px solid var(--line); }
+.ahero figcaption { padding: 10px 0 0; color: var(--ink); font-family: var(--sans); font-size: max(var(--fs-min), .74em); line-height: 1.5; }
+.acredit { display: block; padding-top: 2px; font-family: var(--sans); font-size: 12.5px; line-height: 1.4; }
+.ahero .acredit { padding: 4px 0 0; color: var(--muted); font-size: max(var(--fs-min), .68em); letter-spacing: .02em; text-align: right; }
+.ahero .aphoto-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Gallery — the photos after the hero: heading with "n / total", a strip that snaps on phones; never cropped (full width, natural ratio). */
 .agallery { margin: 0 0 24px; }
@@ -81,8 +78,8 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
   position: relative; isolation: isolate; margin: 0; overflow: hidden; scroll-snap-align: start;
   display: flex; flex-direction: column; background: var(--photo-band-ground); border: 1px solid var(--line); border-radius: var(--r-sm);
 }
-/* The blurred, darkened photo shows only behind the caption. */
-:is(.aphoto, .ahero)::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--photo-band-tint), var(--photo) center / cover; filter: var(--photo-band); }
+/* The blurred, darkened photo shows only behind the caption (gallery cards). */
+.aphoto::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--photo-band-tint), var(--photo) center / cover; filter: var(--photo-band); }
 .aphoto img { display: block; width: 100%; height: auto; }
 .aphoto-open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; }
 .aphoto-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -130,8 +127,20 @@ body[data-load="error"] .astory--main > :not(.aerr) { display: none; }
 .aerr-acts { display: flex; flex-wrap: wrap; gap: 10px; }
 .aerr .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.abody { color: var(--ink); font-family: var(--serif); font-size: 1em; line-height: 2; }
+.abody { max-width: 34em; margin-inline: auto; color: var(--ink); font-family: var(--story-body); font-size: 1em; line-height: var(--lh-prose); }
 .abody p { margin: 0 0 1.5em; }
+/* First words of the story in bold in place of a drop cap (drop caps break Kannada conjuncts). */
+.alead { font-weight: 700; }
+/* Scene break: a short centred rule. */
+.abreak { width: 80px; height: 0; margin: 2em auto; border: 0; border-top: 1px solid var(--muted); }
+/* End of the full story: a Nandi mark after the last paragraph, then where it was printed. */
+.aendmark { width: 1em; height: 1em; margin-inline-start: .4em; vertical-align: -.12em; color: var(--accent); }
+.aend { margin: 1.5em 0 0; color: var(--muted); font-family: var(--sans); font-size: .82em; line-height: 1.6; }
+.aend a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.aend a:hover { color: var(--accent); }
+/* Poems: one printed line per line, an inset left-aligned column; a long line wraps with a hanging indent. */
+.astory[data-form="poem"] .abody { max-width: 26em; margin-inline: 0; padding-inline-start: 1.75rem; }
+.aline { display: block; padding-inline-start: 1.5em; text-indent: -1.5em; }
 
 /* Access states. */
 .awall { margin: 8px 0 32px; }
@@ -251,35 +260,26 @@ body.lb-open { overflow: hidden; }
   .ainline:is(.is-portrait, .is-square) { float: right; width: 46%; margin: .4em 0 .75em 1.4em; }
   .ainline[data-side="left"]:is(.is-portrait, .is-square) { float: left; margin: .4em 1.4em .75em 0; }
   .ainline.is-landscape { clear: both; }
-  /* A portrait hero would be taller than the screen at full width: it stays in the column as a card. */
-  .ahero.is-portrait { --cap-pad: 13.6px; margin-inline: 0; border-width: 1px; border-radius: 6.4px; box-shadow: 0 3.2px 11.2px rgba(0,0,0,.12); }
 }
-/* Desktop: the wall is wider than the text column (two columns), centred on it. A header with a hero is a
-   full-width split right under the bar: photo left, title band right. */
+/* Desktop: the wall is wider than the text column (two columns), centred on it. The photo is wider than the column
+   (up to 960px) and shrinks, uncropped, so the opener, photo and caption fit between the header (with its 2px
+   progress rail) and the bottom bar; mock.js measures the opener (--band-h) and the caption (--cap-h). */
 @media (min-width: 1024px) {
   .awall { width: min(880px, 100vw - 48px); margin-inline: calc(50% - min(440px, 50vw - 24px)); }
-  /* The split fits between the header (and its 2px progress rail) and the bottom bar: the photo shrinks, uncropped,
-     to make room; the caption and the title band keep their size. */
-  .ahead--hero {
-    --ahead-fit: calc(100dvh - var(--rhead-h) - 2px - var(--rbar-h));
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: fit-content(var(--ahead-fit));
-    margin: calc(-1 * var(--astory-top)) calc((100% - 100cqw) / 2 - var(--feed-pad)) 32px;
-  }
-  .ahead--hero .ahead-band { display: flex; flex-direction: column; margin: 0; padding: 40px clamp(24px, 4vw, 64px); border-left: 4px solid var(--accent); }
-  .ahead--hero .abyline { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--accent); }
-  .ahead--hero .apage { align-self: flex-start; }
-  .ahead--hero .ahero { --cap-pad: 24px; order: -1; justify-content: center; min-height: 0; margin: 0; border-width: 0; border-radius: 0; box-shadow: none; }
-  .ahead--hero .ahero .aphoto-open { flex: 0 1 auto; min-height: 0; }
-  .ahead--hero .ahero img { height: 100%; max-height: 576px; }
+  .ahead--hero { --ahead-fit: calc(100dvh - var(--rhead-h) - 2px - var(--rbar-h)); }
+  /* The figure is as wide as the (shrunk) photo, so the caption and credit line up with its edges. */
+  .ahead--hero .ahero { width: fit-content; max-width: min(960px, 100cqw); margin-inline: auto; }
+  .ahead--hero .ahero :is(figcaption, .acredit) { width: 0; min-width: 100%; box-sizing: border-box; }
+  .ahead--hero .ahero img { width: auto; max-width: 100%; max-height: max(240px, calc(var(--ahead-fit) - var(--band-h, 0px) - var(--cap-h, 0px) - var(--astory-top) - 24px)); }
   /* Previous / next: the full page width, side by side (a lone card takes the whole row). */
   .anav { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc((100% - 100cqw) / 2 - var(--feed-pad)); padding-inline: var(--feed-pad); }
-  /* Captions on a dark overlay (the caption block only; the blurred photo elsewhere is unchanged). */
-  :is(.aphoto, .ahero) :is(figcaption, .acredit, .acap-more) { background: rgba(12,10,8,.72); }
+  /* Gallery captions on a dark overlay (the caption block only; the blurred photo elsewhere is unchanged). */
+  .aphoto :is(figcaption, .acredit, .acap-more) { background: rgba(12,10,8,.72); }
   .acap-more { align-self: stretch; text-align: start; }
 }
 
 /* Real article body: split preview, sub-heads, hidden-state helpers. */
 .atags[hidden], .agallery[hidden], .anav[hidden], .amore[hidden] { display: none; }
-.abody .asubhead { margin: 1.4em 0 .5em; color: var(--ink); font-family: var(--headline); font-size: 1.05em; font-weight: 600; line-height: 1.5; }
+.abody .asubhead { margin: 1.4em 0 .5em; color: var(--ink); font-family: var(--story-body); font-size: 1.05em; font-weight: 700; line-height: 1.5; }
 .abody .ahalf { margin-bottom: 0; }
 .abody .acont { margin-top: 0; }

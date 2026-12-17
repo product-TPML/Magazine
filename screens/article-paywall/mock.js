@@ -23,6 +23,9 @@ function setLayout(layout) {
   if (lastRender) { renderArticle.apply(null, lastRender); if (window.syncProgress) window.syncProgress(); }
 }
 
+// Story type options (html[data-type]): a = Anek Kannada / Tiro Kannada headlines, b = Baloo Tamma 2 / Noto Serif, house = Prajavani.
+function setType(t) { mark('type', t); document.documentElement.dataset.type = t; }
+
 function setPub(pub) { mark('pub', pub); document.documentElement.dataset.pub = pub; startArticle(null); }
 
 function setTheme(mode) {
@@ -393,11 +396,13 @@ function renderArticle(key, ed, a) {
   $('#a-more-all').href = hub('section', 's', a.section);
   $('#a-by').href = hub('author', 'a', window.VSMy && VSMy.writer(a.byline));
   $('#a-hl').textContent = a.title || 'ಲೇಖನ';
-  $('#a-by').textContent = a.byline; $('#a-by').hidden = !a.byline; $('#a-sep').hidden = !a.byline;
-  $('#a-date').textContent = date;
-  $('#a-read').textContent = Math.max(1, Math.round(a.words / 200)) + ' ನಿಮಿಷ';
-  $('#a-page-t').textContent = 'ಮುದ್ರಿತ ಪುಟ ' + a.page + ' ನೋಡಿ';
-  $('#a-page').href = '../flipbook-reader/?ed=' + key + '&p=' + a.page;
+  $('#a-by').textContent = a.byline; $('#a-credit').hidden = !a.byline;
+  $('#a-read').textContent = Math.max(1, Math.round(a.words / 200)) + ' ನಿಮಿಷ ಓದು';
+  // Issue line and closing line: the page part links to the magazine view of that printed page.
+  const brand = my ? 'ಮಯೂರ' : 'ಸುಧಾ', pageHref = '../flipbook-reader/?ed=' + key + '&p=' + a.page, pageLabel = 'ಪುಟ ' + a.page;
+  $('#a-issue').textContent = brand + ' · ' + date + ' ಸಂಚಿಕೆ';
+  $('#a-page').textContent = pageLabel;
+  $('#a-page').href = pageHref;
   document.title = (a.title || 'Article') + ' — mock';
 
   // Photos: the first is the hero in the header, the rest fill the gallery (heading + "n / total"); the viewer opens on all of them.
@@ -418,7 +423,13 @@ function renderArticle(key, ed, a) {
   $('.ahead').classList.toggle('ahead--hero', !!hero);
   // The header's height, so a header taller than the screen stays put only once its bottom is in view (.ahead in CSS).
   if (!window.__aheadRO) {
-    window.__aheadRO = new ResizeObserver(([e]) => document.documentElement.style.setProperty('--ahead-h', e.target.offsetHeight + 'px'));
+    // Also the opener's and the caption's heights, so the desktop photo can shrink to fit the screen (--band-h, --cap-h).
+    window.__aheadRO = new ResizeObserver(([e]) => {
+      const st = document.documentElement.style, cap = [...e.target.querySelectorAll('.ahero figcaption, .ahero .acredit')].reduce((h, n) => h + n.offsetHeight, 0);
+      st.setProperty('--ahead-h', e.target.offsetHeight + 'px');
+      st.setProperty('--band-h', e.target.querySelector('.ahead-band').offsetHeight + 'px');
+      st.setProperty('--cap-h', cap + 'px');
+    });
     window.__aheadRO.observe($('.ahead'));
   }
   const fig = (p, i, extra) => '<figure class="aphoto' + extra + '" style="--photo:url(\'' + p.src + '\')">' + inner(p, i) + '</figure>';
@@ -428,13 +439,38 @@ function renderArticle(key, ed, a) {
   $('#a-gcount').textContent = '1 / ' + rest.length;
   if (structured) { fitCaptions(); if (document.fonts) document.fonts.ready.then(fitCaptions); }
 
-  const paras = structured || !rest.length ? a.paragraphs
-    : placeInline(a.paragraphs, rest.map((p, i) => fig(p, i + 1, ' ainline" data-side="' + (i % 2 ? 'left' : 'right'))));
+  // Poems (the printed section ಕವಿತೆಗಳು) keep their line breaks; scene breaks (a paragraph of only * or • marks) become a short rule.
+  const poem = a.section === 'ಕವಿತೆಗಳು';
+  document.querySelector('.astory--main').dataset.form = poem ? 'poem' : 'prose';
+  const isBreak = (h) => { const t = h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim(); return /^[\s*•·∗✱⁂.\u2022\u2217-]+$/.test(t) && (t.length > 1 || /[*•⁂]/.test(t)); };
+  const body = a.paragraphs.map((h) => (h.startsWith('<p>') && isBreak(h) ? '<hr class="abreak">' : h));
+  const paras = structured || !rest.length ? body
+    : placeInline(body, rest.map((p, i) => fig(p, i + 1, ' ainline" data-side="' + (i % 2 ? 'left' : 'right'))));
   const sp = splitPreview(paras);
   $('#a-preview').innerHTML = sp.prev.join('');
   const last = $('#a-preview').lastElementChild;
   if (last) last.classList.add('apreview-last');
   $('#a-rest').innerHTML = sp.rest.join('');
+  // Poem stanzas: each printed line is its own block so a wrapped line hangs.
+  if (poem) document.querySelectorAll('#a-body p').forEach((p) => {
+    p.innerHTML = p.innerHTML.split(/<br\s*\/?>/i).filter((l) => l.replace(/<[^>]+>/g, '').trim()).map((l) => '<span class="aline">' + l.trim() + '</span>').join('');
+  });
+  // First three words of the story in bold in place of a drop cap (not on poems).
+  const first = $('#a-preview p');
+  if (!poem && first && first.firstChild && first.firstChild.nodeType === 3) {
+    const m = first.firstChild.nodeValue.match(/^(\s*\S+(?:\s+\S+){2})(\s[\s\S]*)?$/);
+    if (m) {
+      const strong = document.createElement('strong');
+      strong.className = 'alead'; strong.textContent = m[1];
+      first.firstChild.nodeValue = m[2] || '';
+      first.insertBefore(strong, first.firstChild);
+    }
+  }
+  // End of the full story (inside the part a wall hides): a Nandi mark on the last paragraph, then where it was printed.
+  const endMark = '<i class="nandi aendmark" aria-hidden="true"></i>';
+  $('#a-rest').insertAdjacentHTML('beforeend', '<p class="aend">' + (sp.rest.length ? '' : endMark) + brand + ' ' + date + ' ಸಂಚಿಕೆಯ <a href="' + pageHref + '">' + pageLabel + '</a>ರಲ್ಲಿ ಪ್ರಕಟ</p>');
+  const lastP = [...$('#a-rest').querySelectorAll('p:not(.aend)')].pop();
+  if (lastP) (lastP.querySelector('.aline:last-child') || lastP).insertAdjacentHTML('beforeend', endMark);
   // Inline photos: portrait and square ones sit beside the text from 768px, landscape ones run full width.
   document.querySelectorAll('.ainline img').forEach((img) => {
     const shape = () => {
