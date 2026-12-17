@@ -90,6 +90,9 @@ function syncShelf(current) {
       '<span class="hed-date">' + c.short + '</span></a>').join('');
 }
 (function () {
-  const ed0 = new URLSearchParams(location.search).get('ed');
-  if (ed0 && /^(SU|MY)-/.test(ed0)) setPub(window.VSEdition.pubOf(ed0)); else syncHero();
+  // Brand from ?ed=<edition key> or ?pub=su|my (header logo on Mayura pages); Sudha otherwise.
+  const q = new URLSearchParams(location.search), ed0 = q.get('ed'), pub0 = q.get('pub');
+  if (ed0 && /^(SU|MY)-/.test(ed0)) setPub(window.VSEdition.pubOf(ed0));
+  else if (pub0 === 'my' || pub0 === 'su') setPub(pub0);
+  else syncHero();
 })();

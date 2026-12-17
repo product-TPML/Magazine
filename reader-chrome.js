@@ -195,6 +195,17 @@
     });
     syncTheme();
 
+    // Home links (logo, back fallback) keep the brand: a Mayura page leads to Mayura home. Follows the Mockbar brand switch.
+    function syncHome() {
+      var p = document.documentElement.getAttribute('data-pub') || 'su';
+      var href = ROOT + 'screens/home/' + (p === 'my' ? '?pub=my' : '');
+      document.querySelectorAll('.rhead-logo, .rhead-back').forEach(function (a) { a.href = href; });
+      var logoLink = document.querySelector('.rhead-logo');
+      if (logoLink) logoLink.setAttribute('aria-label', (BRAND[p] || BRAND.su) + ' ಮುಖಪುಟ');
+    }
+    new MutationObserver(syncHome).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pub'] });
+    syncHome();
+
     // Story header back: the browser's back when the reader came from a page of this site; opened
     // directly (shared link, new tab), the link's own target, home.
     document.addEventListener('click', function (e) {
