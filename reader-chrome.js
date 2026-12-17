@@ -29,7 +29,7 @@
   } catch (e) {}
 
   // MOCK-ONLY font trial: html[data-font="anek"] sets the body text and the interface in Anek Kannada (tokens.css,
-  // end of file). Remembered on the device; ?font=anek / ?font=current or the Mockbar "Font" switch changes it.
+  // end of file). On by default for now; "Current" (Mockbar "Font" switch or ?font=current) is remembered on the device.
   // Remove this block, fontSwitch() and the tokens.css rule to drop the trial.
   var FONT_KEY = 'vs-font';
   function setFont(f) {
@@ -42,12 +42,12 @@
       l.href = 'https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&display=swap';
       document.head.appendChild(l);
     }
-    try { if (on) localStorage.setItem(FONT_KEY, 'anek'); else localStorage.removeItem(FONT_KEY); } catch (e) {}
+    try { if (on) localStorage.removeItem(FONT_KEY); else localStorage.setItem(FONT_KEY, 'current'); } catch (e) {}
   }
   (function () {
     var q = new URLSearchParams(location.search).get('font'), saved = null;
     try { saved = localStorage.getItem(FONT_KEY); } catch (e) {}
-    setFont(q === 'anek' || (q !== 'current' && saved === 'anek') ? 'anek' : 'current');
+    setFont(q === 'current' || (q !== 'anek' && saved === 'current') ? 'current' : 'anek');
   })();
 
   var BRAND = { su: 'ಸುಧಾ', my: 'ಮಯೂರ', sumy: 'ವಾರ್ತಾಸೇತು' };
