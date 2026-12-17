@@ -44,7 +44,7 @@ function setReader(which) { mark('reader', which); body.dataset.reader = which; 
 // Free pages: up to the contents page, or one page more (so a spread can be free | locked).
 function setFree(which) { mark('free', which); body.dataset.free = which; if (ed) { renderLeaves(); update(); } }
 
-// Load state: body[data-load] = ok (pages and contents) · loading (placeholders). The Mockbar "Load" switch shows each.
+// Load state: body[data-load] = ok (pages) · loading (placeholders). The Mockbar "Load" switch shows each.
 function setLoad(state) { mark('load', state); body.dataset.load = state; }
 
 // Sudha / Mayura: load the other brand's edition, keeping the page in range.
@@ -263,15 +263,14 @@ function update() {
   $('#mv-scrub-out').textContent = vis[0];
 }
 
-// Article rows are cards: the brand tile first, swapped for the article's first photo once it loads (fillThumbs).
+// Article rows are cards: the brand tile first, swapped for the article's photo (fillThumbs).
 function rowHtml(a) {
   return '<a class="rrow" data-id="' + a.id + '" href="' + artUrl(a.id) + '"><span class="rrow-ph rrow-fb"><span class="nandi" aria-hidden="true"></span></span>'
     + '<span class="rrow-copy"><strong>' + esc(a.title || 'ಲೇಖನ') + '</strong>'
     + (a.byline ? '<small>' + esc(a.byline) + '</small>' : '') + '</span><span class="rrow-meta">ಪುಟ ' + a.page + '</span></a>';
 }
 
-// Contents: two views of the real articles. Page order = reading order (page, then top to bottom); by section = grouped.
-const TAB_KEY = 'mv-contents-tab', TABS = ['order', 'section'];
+// Thumbnails: the brand tile first, swapped for the article's first photo once it loads.
 const photoOf = {};
 function fillThumbs(box) {
   box.querySelectorAll('.rrow[data-id]').forEach((row) => {
@@ -285,47 +284,10 @@ function fillThumbs(box) {
     });
   });
 }
-function contentsHtml(tab) {
-  return '<div class="rcards">' + contentsRows(tab) + '</div>';
-}
-function contentsRows(tab) {
-  if (tab === 'order') return ed.order.map((id) => rowHtml(ed.articles[id])).join('');
-  const groups = [], byName = {};
-  ed.order.forEach((id) => {
-    const a = ed.articles[id], name = a.section || 'ಇತರೆ';
-    if (!byName[name]) { byName[name] = []; groups.push(name); }
-    byName[name].push(a);
-  });
-  // Print order when the edition has one (ed.sectionOrder); otherwise first appearance. ಇತರೆ (no section) last.
-  const rank = (g) => (g === 'ಇತರೆ' ? 1e6 : ed.sectionOrder && ed.sectionOrder.includes(g) ? ed.sectionOrder.indexOf(g) : 1e3 + groups.indexOf(g));
-  return groups.sort((x, y) => rank(x) - rank(y)).map((g) => '<h3 class="rlist-h">' + esc(g) + '</h3>' + byName[g].map(rowHtml).join('')).join('');
-}
-function setTab(tab, focus) {
-  if (!TABS.includes(tab)) tab = 'order';
-  document.querySelectorAll('.mv-tab').forEach((b) => {
-    const on = b.dataset.tab === tab;
-    b.setAttribute('aria-selected', String(on));
-    b.tabIndex = on ? 0 : -1;
-    if (on) { $('#contents-body').setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
-  });
-  if (ed) { $('#contents-body').innerHTML = contentsHtml(tab); fillThumbs($('#contents-body')); }
-  try { localStorage.setItem(TAB_KEY, tab); } catch (_) {}
-}
-function savedTab() { try { return localStorage.getItem(TAB_KEY); } catch (_) { return null; } }
-$('.mv-tabs').addEventListener('click', (e) => { const b = e.target.closest('.mv-tab'); if (b) setTab(b.dataset.tab); });
-$('.mv-tabs').addEventListener('keydown', (e) => {
-  const i = TABS.indexOf(document.activeElement.dataset.tab);
-  if (i < 0) return;
-  const next = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
-  if (next < 0) return;
-  e.preventDefault(); setTab(TABS[next], true);
-});
 
 const LOCK_ICON = '<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
 function buildPanels() {
-  setTab(TABS.includes(savedTab()) ? savedTab() : 'order');
-
   // Pages: every page's thumbnail; locked ones (update() sets .is-locked) show a lock and "ಪ್ರೀಮಿಯಂ"; the slider only over 80 pages.
   const total = ed.pages.length;
   $('.mv-thumbs').innerHTML = ed.pages.map((pg) =>
@@ -351,6 +313,8 @@ function showError() {
 function start() {
   const key = V.editionFor(html.dataset.pub), token = ++loadToken;
   body.dataset.edition = V.dateLabel(key);
+  // The contents button opens this issue's contents page (the one table of contents), so it follows the brand switch.
+  $('.mv-contents').href = '../edition/?ed=' + key;
   const toc = fetch('../../shared/editions/' + key + '/toc.json').then((r) => (r.ok ? r.json() : null)).then((t) => (t && t.mappings) || [], () => []);
   Promise.all([V.load(key), toc]).then(([data, mappings]) => {
     if (token !== loadToken) return;
@@ -573,7 +537,7 @@ document.addEventListener('keydown', (e) => {
   }, { passive: true });
 })();
 
-// Panels (contents, stories, pages) — same shell as the menu.
+// Panels (stories, pages) — same shell as the menu.
 (function () {
   // Focus trap, inert page and focus return come from rPanel (reader-chrome.js); Escape is handled there too.
   const close = () => window.rPanel.hide();

@@ -76,7 +76,7 @@
     return forced ? forced === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
-  // Open panels (menu, editions, the magazine view's contents / stories / pages): focus stays inside
+  // Open panels (menu, editions, the magazine view's stories / pages): focus stays inside
   // (Tab wraps), the rest of the page is inert while one is open, and focus returns to the trigger on close
   // (reader: app.js panel keydown, panels.js renderPanel). Screens call rPanel.show(host, trigger) / rPanel.hide().
   var openPanel = null;

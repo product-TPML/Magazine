@@ -1,6 +1,6 @@
 /* ============================================================================
    mayura-pages.js — the Mayura version of the hub pages (sections, section, tags, tag,
-   authors, author, edition, flipbook-grid, flipbook-landing), built from the REAL edition
+   authors, author, flipbook-grid, flipbook-landing), built from the REAL edition
    data of VSEdition (needs shared/edition-data.js first). Mock-only plumbing, like
    edition-data.js: production renders these from the Mayura data layer.
 
@@ -27,13 +27,14 @@
     var s = document.currentScript && document.currentScript.getAttribute('src');
     return s ? s.replace(/shared\/mayura-pages\.js.*$/, '') : '../../';
   })();
-  var SECTION_DEFAULT = 'ಕಥೆಗಳು', TAG_DEFAULT = 'ಗಾಂಧಿ', OTHER = 'ಇತರೆ';
+  var SECTION_DEFAULT = 'ಕಥೆಗಳು', TAG_DEFAULT = 'ಗಾಂಧಿ';
 
   function param(n) { try { return new URLSearchParams(location.search).get(n); } catch (e) { return null; } }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function enc(s) { return encodeURIComponent(s); }
   function key() { return V.editionFor('my'); }
-  function brand(page) { return '../' + page + '/?pub=my'; }
+  // The contents page names the issue shown (?ed=); the other hub pages take ?pub=my.
+  function brand(page) { return '../' + page + '/' + (page === 'edition' ? '?ed=' + key() : '?pub=my'); }
   function artUrl(id) { return '../article-paywall/?ed=' + key() + '&id=' + id; }
   function readUrl(p) { return '../flipbook-reader/?ed=' + key() + (p ? '&p=' + p : ''); }
 
@@ -173,24 +174,6 @@
         '<div class="rload-content"><h2 class="rlist-h">' + c.label + '</h2><div class="rlist rcards">' + cards(c, a.ids) + '</div></div>';
     },
 
-    edition: function (c) {
-      var groups = c.sections.map(function (s) { return [s.name, s.ids]; });
-      if (c.none.length) groups.push([OTHER, c.none]);
-      var firstId = c.ed.order.filter(function (id) { return c.ed.articles[id].page > c.ed.indexPage && c.ed.articles[id].title; })[0] || c.ed.order[0];
-      var cont = c.ed.articles[firstId];
-      return {
-        head: '<header class="ed-hd rload-content"><a class="ed-cover" href="' + readUrl() + '" aria-label="' + c.label + ' ಸಂಚಿಕೆ — ಇ-ಮ್ಯಾಗಜಿನ್ ಓದಿ"><img src="' + esc(c.ed.cover) + '" alt="' + c.label + ' ಸಂಚಿಕೆಯ ಮುಖಪುಟ"></a>' +
-          '<div class="ed-copy"><h1 class="ed-date">' + c.label + '</h1><p class="ed-sub">' + c.ed.order.length + ' ಲೇಖನಗಳು · ' + c.sections.length + ' ವಿಭಾಗಗಳು · ' + c.ed.pages.length + ' ಪುಟ</p>' +
-          '<p class="ed-sub">1 ಓದಿದ್ದೀರಿ</p>' +
-          '<a class="ed-read-btn" href="' + readUrl() + '">ಇ-ಮ್ಯಾಗಜಿನ್ ಓದಿ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>' +
-          '<span class="ed-have r-sub">ನೀವು ಚಂದಾದಾರರು</span></div></header>',
-        cont: '<a class="rrow ed-cont" href="' + artUrl(cont.id) + '"><span class="rrow-copy"><small>ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ</small><strong>' + esc(cont.title || 'ಲೇಖನ') + '</strong></span><span class="rrow-meta">42%</span></a>',
-        list: '<div class="rload-content">' + groups.map(function (g) {
-          return '<h2 class="rlist-h">' + esc(g[0]) + '</h2><div class="rlist rcards">' + cards(c, g[1], { noSection: true }) + '</div>';
-        }).join('') + '</div>'
-      };
-    },
-
     grid: function (c) {
       return { sub: c.label + ' · ' + c.ed.pages.length + ' ಪುಟಗಳು', main: c.ed.pages.map(function (pg) {
         return '<a class="grid-cell" href="' + readUrl(pg.n) + '" aria-label="ಪುಟ ' + pg.n + '"><span class="gthumb gthumb--cover"><img class="gt-cover" loading="lazy" alt="" src="' + esc(pg.thumb) + '"></span><span>' + pg.n + '</span></a>';
@@ -246,7 +229,7 @@
       if (pub !== 'my') { if (h != null) { a.setAttribute('href', h); a.removeAttribute('data-h0'); } return; }
       if (h != null || !/^\.\.\/[a-z-]+\/$/.test(cur)) return;
       a.setAttribute('data-h0', cur);
-      a.setAttribute('href', /flipbook-reader/.test(cur) ? cur + '?ed=' + key() : cur + '?pub=my');
+      a.setAttribute('href', /flipbook-reader|edition/.test(cur) ? cur + '?ed=' + key() : cur + '?pub=my');
     });
   }
 

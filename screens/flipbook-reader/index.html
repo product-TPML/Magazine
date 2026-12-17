@@ -156,32 +156,6 @@
     </section>
   </main>
 
-  <!-- Contents panel (ವಿಷಯಸೂಚಿ) — right-hand sheet, same shell as the menu. -->
-  <div class="rmenu-host" id="contents" hidden>
-    <div class="rmenu-scrim" data-close-panel></div>
-    <div class="rmenu rmenu--full" role="dialog" aria-modal="true" aria-labelledby="contents-title">
-      <div class="rmenu-head"><h2 id="contents-title">ವಿಷಯಸೂಚಿ</h2>
-        <button class="ricon" type="button" data-close-panel aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <!-- Two views of the same list; the last one chosen is remembered (mv-contents-tab). -->
-      <div class="mv-tabs" role="tablist" aria-label="ವಿಷಯಸೂಚಿ ನೋಟ">
-        <button class="mv-tab" type="button" role="tab" id="ctab-order" data-tab="order" aria-controls="contents-body" aria-selected="true">ಪುಟ ಕ್ರಮ</button>
-        <button class="mv-tab" type="button" role="tab" id="ctab-section" data-tab="section" aria-controls="contents-body" aria-selected="false" tabindex="-1">ವಿಭಾಗಗಳು</button>
-      </div>
-      <div class="rmenu-body rload-content" id="contents-body" role="tabpanel" aria-labelledby="ctab-order"></div>
-      <!-- Loading: the contents list as article cards. -->
-      <div class="rmenu-body rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
-        <div class="rskel-cards">
-          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
-          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
-          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
-          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
-          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
-          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Stories on this page — opens from ಲೇಖನ ಓದಿ when the pages hold more than one story. -->
   <div class="rmenu-host" id="stories" hidden>
     <div class="rmenu-scrim" data-close-panel></div>
@@ -210,9 +184,9 @@
     </div>
   </div>
 
-  <!-- Bottom bar — the reader's page controls. -->
+  <!-- Bottom bar — the reader's page controls. ವಿಷಯಸೂಚಿ opens the issue's contents page (mock.js sets the href). -->
   <nav class="rbar" aria-label="ಪುಟ ಕ್ರಿಯೆಗಳು">
-    <button class="rbar-btn" type="button" data-open-panel="contents"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>ವಿಷಯಸೂಚಿ</span></button>
+    <a class="rbar-btn mv-contents" href="../edition/"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>ವಿಷಯಸೂಚಿ</span></a>
     <button class="rbar-btn" type="button" data-open-panel="pages"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="7" rx="1.2"/><rect x="4" y="13" width="6.5" height="7" rx="1.2"/><rect x="13.5" y="13" width="6.5" height="7" rx="1.2"/></svg><span class="mv-pno">ಪುಟ 18</span></button>
     <button class="rbar-btn mv-layout" type="button" onclick="toggleLayout()" aria-label="ಪುಟ ವಿನ್ಯಾಸ: ಸ್ವೈಪ್. ಲಂಬಕ್ಕೆ ಬದಲಿಸಿ">
       <svg class="ri lay-swipe" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4.5" width="8" height="15" rx="1.5"/><path d="M4.5 9.5 2 12l2.5 2.5M19.5 9.5 22 12l-2.5 2.5"/></svg>

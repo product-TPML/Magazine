@@ -251,16 +251,6 @@ body[data-lowres="closed"] .mv-low-strip { display: flex; }
 .mv-read-one, .mv-read-many, .mv-read-reset { display: none; }
 body[data-reads="1"][data-zoomed="0"] .mv-read-one, body[data-reads="n"][data-zoomed="0"] .mv-read-many, body[data-zoomed="1"] .mv-read-reset { display: grid; }
 
-/* ── Contents panel: two tabs (page order · by section) ────────────────── */
-.mv-tabs { display: flex; gap: 4px; padding: 8px 12px 0; border-bottom: 1px solid var(--line); }
-.mv-tab {
-  flex: 1 1 0; min-height: 44px; padding: 0 12px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted);
-  font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer;
-}
-.mv-tab:hover { color: var(--ink); }
-.mv-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.mv-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-
 /* ── Pages panel: slider + thumbnails ──────────────────────────────────── */
 .mv-scrub { display: none; align-items: center; gap: 12px; padding: 8px 8px 16px; font-family: var(--sans); font-size: 14.5px; }
 body[data-long="1"] .mv-scrub { display: flex; }
