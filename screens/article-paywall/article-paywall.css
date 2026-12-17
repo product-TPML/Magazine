@@ -224,9 +224,21 @@ body[data-reader="sub"] .asub { display: none; }
   border-top: 1px solid var(--line); color: var(--ink); font-family: var(--sans);
 }
 body[data-reader="reg"][data-meter="left"] .ameter:not([hidden]) { display: flex; }
-.ameter-track { position: absolute; top: -1px; right: 0; left: 0; height: 3px; background: var(--line); }
-.ameter-fill { display: block; height: 100%; width: var(--from, 0%); background: var(--accent); transition: width 1.2s cubic-bezier(.4,0,.2,1) .4s; }
-.ameter.is-run .ameter-fill { width: var(--to, 0%); }
+/* Progress line: 2px, soft. On arrival it fills to the share left before this story, then eases down to the share left
+   now; after that a faint highlight drifts along it every few seconds. */
+.ameter-track { position: absolute; top: -1px; right: 0; left: 0; height: 2px; overflow: hidden; background: color-mix(in srgb, var(--line) 60%, transparent); }
+.ameter-fill {
+  position: relative; display: block; height: 100%; width: 0; overflow: hidden; border-radius: 0 999px 999px 0;
+  background: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.ameter-fill::after {
+  content: ""; position: absolute; inset: 0; width: 40%; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+}
+.ameter.is-run .ameter-fill { animation: ameter-use 2s cubic-bezier(.4,0,.2,1) .3s both; }
+.ameter.is-run .ameter-fill::after { animation: ameter-glint 4s ease-in-out 2.6s infinite; }
+@keyframes ameter-use { 0% { width: 0; } 45% { width: var(--from, 0%); } 60% { width: var(--from, 0%); } 100% { width: var(--to, 0%); } }
+@keyframes ameter-glint { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(260%); } }
 .ameter-txt { display: grid; flex: 1 1 auto; min-width: 0; margin: 0; line-height: 1.3; }
 .ameter-txt strong { font-size: 14px; font-weight: 700; }
 .ameter-txt small { color: var(--muted); font-size: 12px; }
@@ -238,7 +250,7 @@ body[data-reader="reg"][data-meter="left"] .ameter:not([hidden]) { display: flex
 .ameter-x { display: grid; flex: 0 0 auto; place-items: center; width: 40px; height: 44px; margin-left: -6px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
 .ameter-x .ri { width: 18px; height: 18px; }
 .ameter :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .ameter-fill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ameter.is-run .ameter-fill { animation: none; width: var(--to, 0%); } .ameter.is-run .ameter-fill::after { animation: none; } }
 /* Floating Share: only while the header and bottom bar are hidden, where the bar's Share would be out of reach. */
 .ashare-fab {
   position: fixed; top: calc(16px + env(safe-area-inset-top)); right: 16px; z-index: 32;
