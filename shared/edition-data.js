@@ -124,11 +124,13 @@
     var title = textOf(doc.querySelector('h1 p, h1'));
 
     var photos = [];
+    function isGlyph(t) { return /^[A-Za-z]$/.test(t); }
     function addPhoto(img, picture) {
       var file = base(img.getAttribute('src'));
       if (!file) return;
       var cap = picture && picture.querySelector('.caption'), cred = picture && picture.querySelector('.credit');
-      var capText = cap && !isFileName(textOf(cap)) ? textOf(cap) : '';
+      // A lone Latin letter is a print symbol-font glyph (end mark, bullet) that lost its font in the export: drop it.
+      var capText = cap && !isFileName(textOf(cap)) && !isGlyph(textOf(cap)) ? textOf(cap) : '';
       var credText = cred && !isFileName(textOf(cred)) ? textOf(cred) : '';
       photos.push({ src: BASE + key + '/media/' + file, caption: capText, credit: credText });
     }
@@ -142,7 +144,7 @@
     var paragraphs = [];
     scope.querySelectorAll(body ? 'p' : 'p:not([class])').forEach(function (p) {
       if (p.closest('.pictures') || p.classList.contains('byline') || p.classList.contains('caption') || p.querySelector('i')) return;
-      if (!textOf(p)) return;
+      if (!textOf(p) || isGlyph(textOf(p))) return;
       p.querySelectorAll('img').forEach(function (n) { n.remove(); });
       p.querySelectorAll('*').forEach(function (n) {
         n.removeAttribute('style');
