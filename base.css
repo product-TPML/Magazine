@@ -36,7 +36,6 @@ h1, h2, h3, .headline { font-family: var(--headline); line-height: var(--lh-tigh
 .kicker, .label, .price, .ui-label {
   font-family: var(--display);
   font-size: var(--fs-min);
-  letter-spacing: .04em;
 }
 .prose, .bodytext { font-family: var(--serif); font-size: var(--fs-md); line-height: var(--lh-prose); }
 

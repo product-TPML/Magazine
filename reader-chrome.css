@@ -156,6 +156,16 @@ body[data-header="story"] { --rhead-h: 57px; } /* 48px row + 2×4px padding + 1p
 .rmenu-theme[aria-checked="true"] .rmenu-switch { background: var(--fill); }
 .rmenu-theme[aria-checked="true"] .rmenu-switch::after { transform: translateX(18px); }
 @media (prefers-reduced-motion: reduce) { .rmenu-switch, .rmenu-switch::after, .rhead, .rbar { transition: none; } }
+/* Font style row: Classic / New as a two-option pill. The row itself is not a button; its two options are. */
+.rmenu-font { cursor: default; }
+.rmenu-font:hover { background: none; }
+.rmenu-font-ico { font-family: var(--headline); font-size: 18px; font-weight: 600; }
+.rmenu-seg { display: inline-flex; flex: 0 0 auto; margin-left: auto; padding: 3px; border-radius: 999px; background: var(--line); }
+.rmenu-seg button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: 600 13px/1 var(--sans); cursor: pointer; }
+.rmenu-seg button[aria-pressed="true"] { background: var(--surface-2); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.rmenu-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rmenu-seg button[data-font="classic"] { font-family: 'Prajavani Text', var(--sans); }
+.rmenu-seg button[data-font="new"] { font-family: 'Anek Kannada', var(--sans); }
 
 /* ── Paywall card + plan cards ──────────────────────────────────────────── */
 .rpay {
@@ -456,13 +466,13 @@ body.has-rbar .rtoast { bottom: calc(var(--rbar-h) + 72px + env(safe-area-inset-
 .foot-logo { height: 40px; width: auto; display: block; }
 .foot-blurb { font-family: var(--serif); font-size: 15px; line-height: 1.6; margin: 0; max-width: 34ch; opacity: .92; }
 .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
-.foot-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.foot-h { font-family: var(--sans); font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
 .foot-link { font-size: 14px; opacity: .9; color: inherit; text-decoration: none; }
 .foot-link:hover { color: var(--gold); opacity: 1; }
 .foot-legal { border-top: 1px solid rgba(255,255,255,.14); }
 .foot-legal-in { max-width: var(--wrap); margin: 0 auto; padding: 15px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
 .foot-copy { opacity: .82; }
-.foot-sisters { opacity: .82; letter-spacing: .04em; white-space: nowrap; }
+.foot-sisters { opacity: .82; white-space: nowrap; }
 .foot-sisters a:hover { color: var(--gold); }
 .foot-back { color: var(--gold); font-weight: 700; }
 .foot-back:hover { text-decoration: underline; }

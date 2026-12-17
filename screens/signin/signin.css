@@ -108,7 +108,7 @@ body[data-onetap="on"] .onetap { display: block; }
 @media (max-width: 559px) { .onetap { top: auto; right: 16px; bottom: 16px; left: 16px; width: auto; max-width: none; } }
 .onetap-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 6px; }
 .onetap-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #5f6368; }
-.onetap-x { border: 0; background: none; color: #5f6368; font-size: 16px; cursor: pointer; line-height: 1; }
+.onetap-x { border: 0; background: none; color: #5f6368; font-family: var(--sans); font-size: 16px; cursor: pointer; line-height: 1; }
 .onetap-title { padding: 0 14px; font-size: 15px; font-weight: 600; color: #202124; }
 .onetap-acct { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
 .onetap-av { flex: none; width: 36px; height: 36px; border-radius: 999px; background: #e8eaed; display: grid; place-items: center; color: #9aa0a6; font-size: 16px; }

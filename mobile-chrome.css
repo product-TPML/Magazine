@@ -44,7 +44,7 @@
   .mnav-icon:hover { background: var(--hover); }
   .mnav-brand {
     font-family: var(--headline); font-weight: 700; font-size: 23px;
-    color: var(--accent); letter-spacing: .01em; line-height: 1;
+    color: var(--accent); line-height: 1;
     text-decoration: none; white-space: nowrap;
   }
 

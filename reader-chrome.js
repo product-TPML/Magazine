@@ -28,26 +28,25 @@
     if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
   } catch (e) {}
 
-  // MOCK-ONLY font trial: html[data-font="anek"] sets the interface in Anek Kannada and body text in Noto Sans Kannada (tokens.css,
-  // end of file). On by default for now; "Current" (Mockbar "Font" switch or ?font=current) is remembered on the device.
-  // Remove this block, fontSwitch() and the tokens.css rule to drop the trial.
+  // Font style, a reader setting in the menu (as dark mode): html[data-font] = new (default: Anek Kannada headlines and
+  // interface, Noto Sans Kannada text) or classic (the Prajavani house fonts). Remembered on the device; ?font=new|classic
+  // previews one. The fonts themselves are in tokens.css (end of file).
   var FONT_KEY = 'vs-font';
-  function setFont(f) {
-    var on = f === 'anek';
-    document.documentElement.toggleAttribute('data-font', on);
-    if (on) document.documentElement.setAttribute('data-font', 'anek');
-    if (on && !document.getElementById('font-anek')) {
+  function setFont(f, remember) {
+    var font = f === 'classic' ? 'classic' : 'new';
+    document.documentElement.setAttribute('data-font', font);
+    if (font === 'new' && !document.getElementById('font-new')) {
       var l = document.createElement('link');
-      l.id = 'font-anek'; l.rel = 'stylesheet';
+      l.id = 'font-new'; l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&family=Noto+Sans+Kannada:wght@400..800&display=swap';
       document.head.appendChild(l);
     }
-    try { if (on) localStorage.removeItem(FONT_KEY); else localStorage.setItem(FONT_KEY, 'current'); } catch (e) {}
+    if (remember) try { if (font === 'classic') localStorage.setItem(FONT_KEY, 'classic'); else localStorage.removeItem(FONT_KEY); } catch (e) {}
   }
   (function () {
     var q = new URLSearchParams(location.search).get('font'), saved = null;
     try { saved = localStorage.getItem(FONT_KEY); } catch (e) {}
-    setFont(q === 'current' || (q !== 'anek' && saved === 'current') ? 'current' : 'anek');
+    setFont(q === 'classic' || q === 'new' ? q : saved);
   })();
 
   var BRAND = { su: 'ಸುಧಾ', my: 'ಮಯೂರ', sumy: 'ವಾರ್ತಾಸೇತು' };
@@ -182,6 +181,13 @@
             '<button class="rmenu-row rmenu-theme" type="button" role="switch" aria-checked="false">' +
               '<span class="rmenu-ico rmenu-theme-ico">' + I.moon + '</span><span><strong>ಡಾರ್ಕ್ ಮೋಡ್</strong><small>ಗಾಢ ಬಣ್ಣಗಳನ್ನು ಬಳಸಿ</small></span>' +
               '<span class="rmenu-switch" aria-hidden="true"></span></button>' +
+            // Font style: Classic (Prajavani house fonts) or New (Anek Kannada + Noto Sans Kannada).
+            '<div class="rmenu-row rmenu-font" role="group" aria-labelledby="rmenu-font-h">' +
+              '<span class="rmenu-ico rmenu-font-ico" aria-hidden="true">ಅ</span><span><strong id="rmenu-font-h">ಅಕ್ಷರ ಶೈಲಿ</strong><small>ಓದುವ ಅಕ್ಷರಗಳ ವಿನ್ಯಾಸ</small></span>' +
+              '<span class="rmenu-seg">' +
+                '<button type="button" data-font="classic" aria-pressed="false">ಕ್ಲಾಸಿಕ್</button>' +
+                '<button type="button" data-font="new" aria-pressed="false">ಹೊಸ</button>' +
+              '</span></div>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -202,6 +208,13 @@
     }
     openBtn.addEventListener('click', function () { syncTheme(); rPanel.show(menu, openBtn, menu.querySelector('.rmenu-tile')); });
     menu.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) rPanel.hide(); });
+    var fontSeg = menu.querySelector('.rmenu-seg');
+    function syncFont() {
+      var cur = document.documentElement.getAttribute('data-font');
+      fontSeg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.font === cur)); });
+    }
+    syncFont();
+    fontSeg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setFont(b.dataset.font, true); syncFont(); });
     theme.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
@@ -362,18 +375,6 @@
     mark();
   }
 
-  // MOCK-ONLY: Mockbar "Font" switch for the font trial (see setFont).
-  function fontSwitch() {
-    var bar = document.querySelector('.mockbar');
-    if (!bar) return;
-    var g = document.createElement('span'); g.className = 'mockbar-group';
-    g.innerHTML = '<span class="lbl">Font</span><button type="button" data-font="current">Current</button><button type="button" data-font="anek">Anek</button>';
-    var before = bar.querySelector(':scope > a'); bar.insertBefore(g, before || null);
-    function mark() { var on = document.documentElement.getAttribute('data-font') === 'anek'; g.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', (b.dataset.font === 'anek') === on); }); }
-    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setFont(b.dataset.font); mark(); });
-    mark();
-  }
-
   // Favicon follows the brand (as in the reader): Mayura icon on Mayura pages,
   // Sudha otherwise (including the house brand). Follows the Mockbar brand switch.
   function favicon() {
@@ -398,7 +399,7 @@
     toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
   };
 
-  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); fontSwitch(); favicon(); }
+  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); favicon(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

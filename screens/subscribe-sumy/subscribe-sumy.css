@@ -43,7 +43,7 @@
 /* ── House footer (slim) ────────────────────────────────────────────────── */
 .hfoot { margin-top: 40px; background: var(--bar); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 22px; }
 .hfoot-copy { opacity: .82; }
-.hfoot-sisters { opacity: .82; letter-spacing: .04em; }
+.hfoot-sisters { opacity: .82; }
 .hfoot-sisters a:hover { color: var(--gold); }
 .hfoot-back { color: var(--gold); font-weight: 700; }   /* mock-only: back to gallery */
 

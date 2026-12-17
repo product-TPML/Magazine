@@ -43,11 +43,11 @@ body { margin: 0; min-height: 100%; }
 .mockbar:hover, .mockbar:focus-within { opacity: 1; }
 /* Screens with a bottom bar: start above it, so the collapsed tag never covers a bar button. */
 body.has-rbar .mockbar { bottom: calc(var(--rbar-h) + env(safe-area-inset-bottom) + 10px); }
-.mockbar strong { color: #fff; font-weight: 700; letter-spacing: .02em; }
+.mockbar strong { color: #fff; font-weight: 700; }
 /* ☰ hint so the collapsed pill reads as an expandable control */
 .mockbar strong::before { content: "\2630\00a0\00a0"; color: #8ea0b6; font-weight: 400; }
 .mockbar .mockbar-tag {
-  font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+  font-size: 10px; text-transform: uppercase;
   color: #8ea0b6; border: 1px solid #39465a; border-radius: 4px; padding: 2px 6px;
 }
 /* Collapsed: only the title row (strong + tag) shows; controls appear on hover/focus. */
@@ -76,7 +76,7 @@ body.has-rbar .mockbar { bottom: calc(var(--rbar-h) + env(safe-area-inset-bottom
   max-width: 1080px; margin: 0 auto; padding: 30px 24px 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
 }
-.mockfoot-mast { font-family: var(--headline); font-weight: 700; font-size: 22px; color: var(--bar-ink); letter-spacing: .01em; }
+.mockfoot-mast { font-family: var(--headline); font-weight: 700; font-size: 22px; color: var(--bar-ink); }
 .mockfoot-nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .mockfoot-nav a { color: var(--bar-ink); opacity: .85; text-decoration: none; font-family: var(--sans); font-size: 14px; }
 .mockfoot-nav a:hover { opacity: 1; text-decoration: underline; }
