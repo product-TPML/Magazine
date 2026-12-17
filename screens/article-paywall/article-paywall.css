@@ -262,16 +262,26 @@ body.lb-open { overflow: hidden; }
   .ainline[data-side="left"]:is(.is-portrait, .is-square) { float: left; margin: .4em 1.4em .75em 0; }
   .ainline.is-landscape { clear: both; }
 }
-/* Desktop: the wall is wider than the text column (two columns), centred on it. The photo is wider than the column
-   (up to 960px) and shrinks, uncropped, so the opener, photo and caption fit between the header (with its 2px
-   progress rail) and the bottom bar; mock.js measures the opener (--band-h) and the caption (--cap-h). */
+/* Desktop: the wall is wider than the text column (two columns), centred on it. A story with a photo opens as a
+   two-column spread, full width: the photo left (framed, uncropped, caption under it) and the opener right, both
+   centred vertically. The spread is as tall as its content and never taller than the space between the header
+   (with its 2px progress rail) and the bottom bar: the photo shrinks to fit; mock.js measures the caption (--cap-h). */
 @media (min-width: 1024px) {
   .awall { width: min(880px, 100vw - 48px); margin-inline: calc(50% - min(440px, 50vw - 24px)); }
-  .ahead--hero { --ahead-fit: calc(100dvh - var(--rhead-h) - 2px - var(--rbar-h)); }
+  .ahead--hero {
+    --ahead-fit: calc(100dvh - var(--rhead-h) - 2px - var(--rbar-h));
+    --spread-pad: 32px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(32px, 4vw, 64px);
+    box-sizing: border-box;
+    margin: calc(-1 * var(--astory-top)) calc((100% - 100cqw) / 2 - var(--feed-pad)) 0;
+    padding: var(--spread-pad) clamp(24px, 4vw, 64px);
+  }
+  .ahead--hero .ahead-band { padding: 0; }
+  .ahead--hero .aorn { margin-bottom: 0; }
   /* The figure is as wide as the (shrunk) photo, so the caption and credit line up with its edges. */
-  .ahead--hero .ahero { width: fit-content; max-width: min(960px, 100cqw); margin-inline: auto; }
+  .ahead--hero .ahero { order: -1; justify-self: center; width: fit-content; max-width: 100%; margin: 0; }
   .ahead--hero .ahero :is(figcaption, .acredit) { width: 0; min-width: 100%; box-sizing: border-box; }
-  .ahead--hero .ahero img { width: auto; max-width: 100%; max-height: max(240px, calc(var(--ahead-fit) - var(--band-h, 0px) - var(--cap-h, 0px) - var(--astory-top) - 24px)); }
+  .ahead--hero .ahero img { width: auto; max-width: 100%; max-height: max(240px, calc(var(--ahead-fit) - 2 * var(--spread-pad) - var(--cap-h, 0px))); }
   /* Previous / next: the full page width, side by side (a lone card takes the whole row). */
   .anav { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc((100% - 100cqw) / 2 - var(--feed-pad)); padding-inline: var(--feed-pad); }
   /* Gallery captions on a dark overlay (the caption block only; the blurred photo elsewhere is unchanged). */
