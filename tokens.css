@@ -131,8 +131,8 @@
   --accent: #176B69;         --accent-rgb: 23,107,105;
   --gold: #C08A2E;
   --rubric: #A5232A;         /* red section rubric on the story page */
-  /* Story page type, option A (default): Tiro Kannada headline (regular only), Noto Serif Kannada body. */
-  --story-head: 'Tiro Kannada', var(--headline); --story-head-wt: 400; --story-head-wd: 100%;
+  /* Story page type, option A (default): the same set as Sudha, Anek Kannada semi-condensed headline, Noto Serif Kannada body. */
+  --story-head: 'Anek Kannada', var(--headline); --story-head-wt: 700; --story-head-wd: 87.5%;
   --story-body: 'Noto Serif Kannada', var(--serif);
   --fill: #176B69;           --on-fill: #FFFFFF;
   --accent-soft: #EDEAE3;
@@ -213,6 +213,5 @@
 }
 
 /* ---- Story page type options (mock switch: html[data-type="a|b|house"]; A is the default set in the brand blocks) -- */
-[data-pub="su"][data-type="b"]   { --story-head: 'Baloo Tamma 2', var(--headline); --story-head-wt: 700; --story-head-wd: 100%; }
-[data-pub="my"][data-type="b"]   { --story-head: 'Noto Serif Kannada', var(--headline); --story-head-wt: 700; --story-head-wd: 100%; }
+[data-pub][data-type="b"]        { --story-head: 'Baloo Tamma 2', var(--headline); --story-head-wt: 700; --story-head-wd: 100%; }
 [data-type="house"]              { --story-head: var(--headline); --story-head-wt: 600; --story-head-wd: 100%; --story-body: var(--serif); }

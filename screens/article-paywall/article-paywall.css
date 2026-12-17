@@ -61,7 +61,6 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 /* Closing ornament: a hairline either side of the Nandi mark (Mayura: the mark, then the hairline). */
 .aorn { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: var(--accent); } /* top of the story text */
 .aorn::before, .aorn::after { content: ""; flex: 1 1 0; height: 1px; background: var(--line); }
-[data-pub="my"] .aorn::before { display: none; }
 .aorn .nandi { width: 18px; height: 18px; }
 /* Photo: on the page colour with a hairline frame; caption left, credit right-aligned in small grey type. */
 .ahero {
