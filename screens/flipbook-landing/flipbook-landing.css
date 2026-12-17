@@ -42,7 +42,7 @@
 .fhero-toc ul { display: grid; margin: 0; padding: 0; list-style: none; }
 .fhero-toc li { display: grid; gap: 2px; padding: 9px 0; border-top: 1px solid rgba(var(--bar-ink-rgb), .22); }
 .fhero-tk { color: var(--cta-gold-text); font-family: var(--display); font-size: 12px; font-weight: 600; }
-.fhero-hl { font-family: var(--headline); font-size: 15px; font-weight: 600; line-height: 1.35; }
+.fhero-hl { font-family: var(--card-head); font-size: 15px; font-weight: 600; line-height: 1.35; }
 .fhero-by { font-family: var(--sans); font-size: 13px; opacity: .85; }
 
 /* ── Past editions: reader edition cards ────────────────────────────────── */
