@@ -12,6 +12,7 @@ function setReader(which, meter) {
   mark('r', meter ? which + '-' + meter : which);
   document.body.dataset.reader = which;
   document.body.dataset.meter = meter || 'left';
+  if (which === 'reg' && (meter || 'left') === 'left' && window.runMeter) window.runMeter();
   if (window.syncSub) window.syncSub();
 }
 
@@ -264,13 +265,21 @@ const GALLERY = { photos: [] };
 })();
 
 // ── Free articles left (registered reader with articles left) ──────────────────
-// MOCK: 3 left; production reads the meter. Singular copy at 1. Closing hides it for this visit.
+// MOCK: 3 of 5 left; production reads both from the meter. The bar runs down from the share left before this story
+// (left + 1) to the share left now. Singular copy at 1. Closing hides it for this visit.
 (function () {
   const box = document.getElementById('ameter');
   if (!box) return;
-  const left = 3;
-  document.getElementById('ameter-n').textContent = left === 1 ? 'ಇನ್ನು 1 ಉಚಿತ ಲೇಖನ ಉಳಿದಿದೆ' : 'ಇನ್ನು ' + left + ' ಉಚಿತ ಲೇಖನಗಳು ಉಳಿದಿವೆ';
+  const total = 5, left = 3;
+  document.getElementById('ameter-n').textContent = 'ಈ ತಿಂಗಳು ಇನ್ನು ' + left + (left === 1 ? ' ಉಚಿತ ಲೇಖನ' : ' ಉಚಿತ ಲೇಖನಗಳು');
+  const track = box.querySelector('.ameter-track');
+  track.setAttribute('aria-valuemax', total); track.setAttribute('aria-valuenow', left);
+  track.style.setProperty('--from', Math.min(100, (left + 1) / total * 100) + '%');
+  track.style.setProperty('--to', left / total * 100 + '%');
   try { if (sessionStorage.getItem('vs-meter-closed')) box.hidden = true; } catch (e) {}
+  const run = () => { box.classList.remove('is-run'); void box.offsetWidth; requestAnimationFrame(() => box.classList.add('is-run')); };
+  run();
+  window.runMeter = run; // mock: replay when the reader state switches to "free left"
   box.querySelector('.ameter-x').addEventListener('click', () => {
     box.hidden = true;
     try { sessionStorage.setItem('vs-meter-closed', '1'); } catch (e) {}
