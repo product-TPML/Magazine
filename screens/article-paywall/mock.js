@@ -263,6 +263,20 @@ const GALLERY = { photos: [] };
   window.syncProgress = onScroll;
 })();
 
+// ── Free articles left (registered reader with articles left) ──────────────────
+// MOCK: 3 left; production reads the meter. Singular copy at 1. Closing hides it for this visit.
+(function () {
+  const box = document.getElementById('ameter');
+  if (!box) return;
+  const left = 3;
+  document.getElementById('ameter-n').textContent = left === 1 ? 'ಇನ್ನು 1 ಉಚಿತ ಲೇಖನ ಉಳಿದಿದೆ' : 'ಇನ್ನು ' + left + ' ಉಚಿತ ಲೇಖನಗಳು ಉಳಿದಿವೆ';
+  try { if (sessionStorage.getItem('vs-meter-closed')) box.hidden = true; } catch (e) {}
+  box.querySelector('.ameter-x').addEventListener('click', () => {
+    box.hidden = true;
+    try { sessionStorage.setItem('vs-meter-closed', '1'); } catch (e) {}
+  });
+})();
+
 // ── Subscribe pill (reader: observePaywall) ───────────────────────────────────
 // Only when the story has a wall on the page; hidden while that wall, or the footer, is on screen
 // (10% visible) so the pill never covers the footer's links.
