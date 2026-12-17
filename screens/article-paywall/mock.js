@@ -455,7 +455,7 @@ function renderArticle(key, ed, a) {
   if (poem) document.querySelectorAll('#a-body p').forEach((p) => {
     p.innerHTML = p.innerHTML.split(/<br\s*\/?>/i).filter((l) => l.replace(/<[^>]+>/g, '').trim()).map((l) => '<span class="aline">' + l.trim() + '</span>').join('');
   });
-  // First three words of the story in bold in place of a drop cap (not on poems).
+  // Opening of the story (not on poems): the first word large, the next words in bold.
   const first = $('#a-preview p');
   if (!poem && first && first.firstChild && first.firstChild.nodeType === 3) {
     const m = first.firstChild.nodeValue.match(/^(\s*\S+(?:\s+\S+){2})(\s[\s\S]*)?$/);
@@ -464,6 +464,15 @@ function renderArticle(key, ed, a) {
       strong.className = 'alead'; strong.textContent = m[1];
       first.firstChild.nodeValue = m[2] || '';
       first.insertBefore(strong, first.firstChild);
+    }
+    // The first word set large (in place of the first mock's drop cap; a whole word never splits a Kannada letter).
+    const host = (first.querySelector('.alead') || first).firstChild;
+    const cap = host && host.nodeType === 3 && host.nodeValue.match(/^\s*(\S+)/);
+    if (cap) {
+      const span = document.createElement('span');
+      span.className = 'afirstword'; span.textContent = cap[1];
+      host.nodeValue = host.nodeValue.slice(cap[0].length);
+      host.parentNode.insertBefore(span, host);
     }
   }
   // End of the full story (inside the part a wall hides): a Nandi mark on the last paragraph, then where it was printed.
