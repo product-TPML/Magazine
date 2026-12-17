@@ -130,7 +130,6 @@ body[data-load="error"] .astory--main > :not(.aerr) { display: none; }
 .abody { max-width: 34em; margin-inline: auto; color: var(--ink); font-family: var(--story-body); font-size: 1em; line-height: var(--lh-prose); }
 .abody p { margin: 0 0 1.5em; }
 /* First words of the story in bold in place of a drop cap (drop caps break Kannada conjuncts). */
-.alead { font-weight: 700; }
 /* The first word large, in the headline face and the brand colour, on the first line. */
 .afirstword { color: var(--accent); font-family: var(--story-head); font-size: 2em; font-weight: var(--story-head-wt, 600); font-stretch: var(--story-head-wd, 100%); line-height: 1; }
 /* Scene break: a short centred rule. */

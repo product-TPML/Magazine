@@ -455,18 +455,11 @@ function renderArticle(key, ed, a) {
   if (poem) document.querySelectorAll('#a-body p').forEach((p) => {
     p.innerHTML = p.innerHTML.split(/<br\s*\/?>/i).filter((l) => l.replace(/<[^>]+>/g, '').trim()).map((l) => '<span class="aline">' + l.trim() + '</span>').join('');
   });
-  // Opening of the story (not on poems): the first word large, the next words in bold.
+  // Opening of the story (not on poems): the first word set large.
   const first = $('#a-preview p');
-  if (!poem && first && first.firstChild && first.firstChild.nodeType === 3) {
-    const m = first.firstChild.nodeValue.match(/^(\s*\S+(?:\s+\S+){2})(\s[\s\S]*)?$/);
-    if (m) {
-      const strong = document.createElement('strong');
-      strong.className = 'alead'; strong.textContent = m[1];
-      first.firstChild.nodeValue = m[2] || '';
-      first.insertBefore(strong, first.firstChild);
-    }
-    // The first word set large (in place of the first mock's drop cap; a whole word never splits a Kannada letter).
-    const host = (first.querySelector('.alead') || first).firstChild;
+  if (!poem && first) {
+    // In place of the first mock's drop cap; a whole word never splits a Kannada letter.
+    const host = first.firstChild;
     const cap = host && host.nodeType === 3 && host.nodeValue.match(/^\s*(\S+)/);
     if (cap) {
       const span = document.createElement('span');
