@@ -217,14 +217,11 @@
 [data-type="house"]              { --story-head: var(--headline); --story-head-wt: 600; --story-head-wd: 100%; --story-body: var(--serif); }
 
 /* ---- Font style (reader setting in the menu; reader-chrome.js setFont; ?font=new|classic) --------------------------
-   Changes reading content only; the interface (header, menu, bars, buttons, labels, page headings, footer, paywall)
-   always stays in the Prajavani house fonts (--sans, --display, --headline).
-   --title = article titles in lists, cards and heroes; --story-head / --story-body = the story page headline and text.
-   new (default): titles and story headline in Anek Kannada, story text and snippets in Noto Sans Kannada (both free,
-   SIL OFL). classic: the Prajavani house fonts (overrides the story Type switch). */
-:root { --title: var(--headline); }
+   Changes the story itself only (--story-head: headline and first word; --story-body: story text). Everything else,
+   article cards, list rows and hero titles included, is interface and stays in the Prajavani house fonts.
+   new (default): story headline in Anek Kannada, story text in Noto Sans Kannada (both free, SIL OFL).
+   classic: the Prajavani house fonts (overrides the story Type switch). */
 :root[data-font="new"] {
-  --title: 'Anek Kannada', var(--headline);
   --story-body: 'Noto Sans Kannada', 'Prajavani Text', sans-serif;
 }
 :root[data-font="classic"] {

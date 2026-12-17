@@ -189,7 +189,7 @@ body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(
 .anav-card--next { justify-items: end; text-align: right; }
 .anav-dir { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
 .anav-dir .ri { box-sizing: content-box; width: 14px; height: 14px; padding: 6px; border-radius: 50%; background: var(--accent); color: var(--surface); }
-.anav-card strong { display: -webkit-box; overflow: hidden; font-family: var(--title); font-size: 17px; font-weight: 600; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.anav-card strong { display: -webkit-box; overflow: hidden; font-family: var(--headline); font-size: 17px; font-weight: 600; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .anav-card small { color: var(--muted); font-size: 13px; }
 .anav-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .anav-card:only-child { grid-column: 1 / -1; }

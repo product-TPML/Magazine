@@ -23,7 +23,6 @@
 .ssample-grid { display: grid; gap: 10px; }
 .ssamp { align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); }
 .ssamp + .ssamp { border-top: 1px solid var(--line); border-radius: var(--r-sm); }
-.ssamp .rrow-copy strong { font-family: var(--headline); } /* a link to sample pages, not an article: interface font */
 .ssamp .rrow-copy small { line-height: 1.5; }
 .ssamp .rrow-meta { align-self: center; color: var(--accent); font-size: 16px; }
 
