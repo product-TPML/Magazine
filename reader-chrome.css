@@ -74,9 +74,10 @@ body[data-reader="sub"] .rhead-sub, body[data-auth="sub"] .rhead-sub { display: 
           mask: url("shared/img/icon-account.svg") center / contain no-repeat;
 }
 .rhead a:focus-visible, .rhead button:focus-visible { outline: 2px solid var(--bar-ink); outline-offset: 2px; }
-/* Phones: tighter spacing so the edition date fits beside Subscribe. */
+/* Phones: tighter spacing so the edition date fits beside Subscribe. No sign-in icon: sign in from the menu. */
 @media (max-width: 479px) {
   .rhead-row { gap: 2px; }
+  .rhead-account { display: none; }
   .rhead-logo { padding: 0 2.4px; }
   .rhead-edition { gap: 2px; padding: 0 4px; font-size: 14px; }
   .rhead-sub span { gap: 4px; padding: 5px 7.2px; font-size: 11.52px; }
@@ -106,7 +107,6 @@ body[data-header="story"] { --rhead-h: 57px; } /* 48px row + 2×4px padding + 1p
   .rhead--story { padding-inline: 8px; }
   .rhead--story .rhead-row { min-height: 44px; }
   .rhead--story .ricon { width: 36px; height: 44px; }
-  .rhead--story .rhead-account { width: 34px; height: 44px; }
 }
 @media (min-width: 1024px) {
   .rhead--story { padding-inline: 20px; }
@@ -139,6 +139,8 @@ body[data-header="story"] { --rhead-h: 57px; } /* 48px row + 2×4px padding + 1p
 .rmenu-row strong { display: block; font-size: 16px; font-weight: 600; }
 .rmenu-row small { display: block; font-size: 13px; color: var(--muted); }
 .rmenu-ico { display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: var(--accent); }
+/* The account icon's arrow sticks out on the left: shift it so the person circle sits in the bubble's centre. */
+.rmenu-ico .ri-account { transform: translateX(-2.75px); }
 .rmenu-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 4px 0 8px; }
 .rmenu-tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; padding: 12px 8px;
