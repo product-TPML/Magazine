@@ -28,6 +28,28 @@
     if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
   } catch (e) {}
 
+  // MOCK-ONLY font trial: html[data-font="anek"] sets the body text and the interface in Anek Kannada (tokens.css,
+  // end of file). Remembered on the device; ?font=anek / ?font=current or the Mockbar "Font" switch changes it.
+  // Remove this block, fontSwitch() and the tokens.css rule to drop the trial.
+  var FONT_KEY = 'vs-font';
+  function setFont(f) {
+    var on = f === 'anek';
+    document.documentElement.toggleAttribute('data-font', on);
+    if (on) document.documentElement.setAttribute('data-font', 'anek');
+    if (on && !document.getElementById('font-anek')) {
+      var l = document.createElement('link');
+      l.id = 'font-anek'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&display=swap';
+      document.head.appendChild(l);
+    }
+    try { if (on) localStorage.setItem(FONT_KEY, 'anek'); else localStorage.removeItem(FONT_KEY); } catch (e) {}
+  }
+  (function () {
+    var q = new URLSearchParams(location.search).get('font'), saved = null;
+    try { saved = localStorage.getItem(FONT_KEY); } catch (e) {}
+    setFont(q === 'anek' || (q !== 'current' && saved === 'anek') ? 'anek' : 'current');
+  })();
+
   var BRAND = { su: 'ಸುಧಾ', my: 'ಮಯೂರ', sumy: 'ವಾರ್ತಾಸೇತು' };
   var ROOT = (function () {
     var s = document.currentScript && document.currentScript.getAttribute('src');
@@ -340,6 +362,18 @@
     mark();
   }
 
+  // MOCK-ONLY: Mockbar "Font" switch for the font trial (see setFont).
+  function fontSwitch() {
+    var bar = document.querySelector('.mockbar');
+    if (!bar) return;
+    var g = document.createElement('span'); g.className = 'mockbar-group';
+    g.innerHTML = '<span class="lbl">Font</span><button type="button" data-font="current">Current</button><button type="button" data-font="anek">Anek</button>';
+    var before = bar.querySelector(':scope > a'); bar.insertBefore(g, before || null);
+    function mark() { var on = document.documentElement.getAttribute('data-font') === 'anek'; g.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', (b.dataset.font === 'anek') === on); }); }
+    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setFont(b.dataset.font); mark(); });
+    mark();
+  }
+
   // Favicon follows the brand (as in the reader): Mayura icon on Mayura pages,
   // Sudha otherwise (including the house brand). Follows the Mockbar brand switch.
   function favicon() {
@@ -364,7 +398,7 @@
     toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
   };
 
-  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); favicon(); }
+  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); fontSwitch(); favicon(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
