@@ -170,14 +170,20 @@ body[data-reader="guest"] .apreview-last,
 body[data-reader="reg"][data-meter="spent"] .apreview-last,
 body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent); }
 
-/* Topics. */
-.atags { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+/* Topics: a heading like "more from this section", then chips with the cards' corner radius. Each chip has a small
+   accent # before the name; hover tints it and turns the border and name to the accent. */
+.atopics { margin: 28px 0 0; }
+.atopics:has(> .atags[hidden]) { display: none; }
+.atags { display: flex; flex-wrap: wrap; gap: 8px; }
 .atag {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: var(--r-sm);
   border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-  font-family: var(--sans); font-size: 14px; text-decoration: none;
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600; text-decoration: none;
+  transition: background-color .15s, border-color .15s, color .15s;
 }
-.atag:hover { background: var(--tint); border-color: var(--accent); }
+.atag::before { content: "#"; color: var(--accent); font-weight: 700; opacity: .8; }
+.atag:hover { background: var(--tint); border-color: var(--accent); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .atag { transition: none; } }
 
 /* End of story: previous / next cards (previous left, next right; stacked on phones), then more from this section. */
 .anav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }

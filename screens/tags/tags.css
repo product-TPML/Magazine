@@ -10,6 +10,6 @@
 .hub-switch { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 12px 8px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .hub-switch:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tchips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px; margin-top: 8px; }
-.tchip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); font-family: var(--sans); font-size: 14px; color: var(--ink); text-decoration: none; }
+.tchip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); font-family: var(--sans); font-size: 14px; color: var(--ink); text-decoration: none; }
 .tchip:hover { background: var(--tint); color: var(--accent); }
 .tchip small { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
