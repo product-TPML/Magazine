@@ -28,7 +28,7 @@
     if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
   } catch (e) {}
 
-  // MOCK-ONLY font trial: html[data-font="anek"] sets the body text and the interface in Anek Kannada (tokens.css,
+  // MOCK-ONLY font trial: html[data-font="anek"] sets the interface in Anek Kannada and body text in Noto Serif Kannada (tokens.css,
   // end of file). On by default for now; "Current" (Mockbar "Font" switch or ?font=current) is remembered on the device.
   // Remove this block, fontSwitch() and the tokens.css rule to drop the trial.
   var FONT_KEY = 'vs-font';
@@ -39,7 +39,7 @@
     if (on && !document.getElementById('font-anek')) {
       var l = document.createElement('link');
       l.id = 'font-anek'; l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&family=Noto+Serif+Kannada:wght@400..800&display=swap';
       document.head.appendChild(l);
     }
     try { if (on) localStorage.removeItem(FONT_KEY); else localStorage.setItem(FONT_KEY, 'current'); } catch (e) {}
