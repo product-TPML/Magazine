@@ -19,6 +19,11 @@
     <strong>Contents · /su/2026-12-17</strong>
     <span class="mockbar-tag">mock</span>
     <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Reader:</span>
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
       <button data-reader="reg" onclick="setReader('reg')">Registered</button>
@@ -39,6 +44,7 @@
 
   <main class="pg">
     <!-- Edition head — the reader's contents panel: cover + date, then contents grouped by section. -->
+    <div class="vw-su">
     <header class="ed-hd rload-content">
       <a class="ed-cover" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆ — ಇ-ಮ್ಯಾಗಜಿನ್ ಓದಿ">
         <img src="img/cover.jpg" alt="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" />
@@ -51,11 +57,13 @@
         <span class="ed-have r-sub">ನೀವು ಚಂದಾದಾರರು</span>
       </div>
     </header>
+    </div>
+    <div class="vw-my" data-my="edition" data-part="head"></div>
 
     <!-- Paywall — anyone who isn't an active subscriber (guest, registered, expired). -->
     <section class="rpay ed-pay r-convert rload-content" aria-labelledby="ed-pay-h">
       <h2 class="rpay-title" id="ed-pay-h">ಈ ಸಂಚಿಕೆಯ ಎಲ್ಲಾ ಲೇಖನಗಳನ್ನು ಓದಿ</h2>
-      <p class="rpay-lede">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</p>
+      <p class="rpay-lede"><span class="pv pv-su">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</span><span class="pv pv-my">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಮಯೂರ ಮಾಸಿಕದ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</span></p>
       <ul class="rpay-benefits rpay-benefits--icons"><li class="rb-stories">ಎಲ್ಲಾ ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು</li><li class="rb-epaper">ಹಿಂದಿನ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಇ-ಆವೃತ್ತಿ</li><li class="rb-adlite">ಜಾಹೀರಾತು - ಲೈಟ್ ಅನುಭವ</li></ul>
       <div class="rpay-plans">
         <div class="rplan rplan--best">
@@ -76,11 +84,15 @@
     </section>
 
     <!-- Resume reading — this device has an unfinished read for this title. -->
+    <div class="vw-su">
     <a class="rrow ed-cont" href="../article-paywall/">
       <span class="rrow-copy"><small>ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ</small><strong>ನಲವತ್ತರ ಮನ್ವಂತರ</strong></span>
       <span class="rrow-meta">42%</span>
     </a>
+    </div>
+    <div class="vw-my" data-my="edition" data-part="cont"></div>
 
+    <div class="vw-su">
     <div class="rload-content">
       <h2 class="rlist-h">ಲೇಖನಗಳು</h2>
       <div class="rlist rcards">
@@ -137,6 +149,9 @@
       </div>
     </div>
 
+    </div>
+    <div class="vw-my" data-my="edition" data-part="list"></div>
+
     <!-- Loading: a placeholder in the shape of the page (cover and date, then the contents lists). -->
     <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
       <div class="edskel-hd">
@@ -173,6 +188,11 @@
       document.body.dataset.load = state;
       document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+      VSMy.sync(pub);
+    }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;
@@ -180,6 +200,8 @@
     }
   </script>
   <script src="../../shared/edition-data.js"></script>
+  <script src="../../shared/mayura-pages.js"></script>
   <script src="../../reader-chrome.js"></script>
+  <script>VSMy.init(setPub);</script>
 </body>
 </html>

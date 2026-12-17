@@ -296,7 +296,9 @@ function contentsRows(tab) {
     if (!byName[name]) { byName[name] = []; groups.push(name); }
     byName[name].push(a);
   });
-  return groups.map((g) => '<h3 class="rlist-h">' + esc(g) + '</h3>' + byName[g].map(rowHtml).join('')).join('');
+  // Print order when the edition has one (ed.sectionOrder); otherwise first appearance. ಇತರೆ (no section) last.
+  const rank = (g) => (g === 'ಇತರೆ' ? 1e6 : ed.sectionOrder && ed.sectionOrder.includes(g) ? ed.sectionOrder.indexOf(g) : 1e3 + groups.indexOf(g));
+  return groups.sort((x, y) => rank(x) - rank(y)).map((g) => '<h3 class="rlist-h">' + esc(g) + '</h3>' + byName[g].map(rowHtml).join('')).join('');
 }
 function setTab(tab, focus) {
   if (!TABS.includes(tab)) tab = 'order';

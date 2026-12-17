@@ -18,7 +18,10 @@
      VSEdition.load(key)         Promise → { key, pub, dateLabel, cover, ratio,
                                    pages:[{n, src, thumb, articles:[id], hot:[{id,top,left,width,height} as % strings]}],
                                    articles:{id:{id,title,byline,section,page}},
-                                   order:[id…], indexPage, indexMethod }
+                                   order:[id…], indexPage, indexMethod,
+                                   sectionOrder:[name…] | null }
+                                 article.section comes from the edition's sections.json when it has one (a mock
+                                 correction of the bylines.json tags); sectionOrder is its print order (null otherwise).
      VSEdition.article(key, id)  Promise → { id, title, byline, section, page,
                                    paragraphs:[html], photos:[{src, caption, credit}], words }
                                    (caption and credit are separate; a value that is an image file name is dropped)
@@ -38,6 +41,8 @@
   // field, and no rule finds it reliably, so the desk should mark it when publishing (TECH_HANDOFF).
   // Until then, the placeholder editions are marked here by hand, checked against their covers.
   var COVER_STORY = { 'SU-2026-10-01': '1203979289', 'MY-2026-10-01': '25692903' };
+  // Editions that ship a sections.json (optional). Listed so the other editions don't request a file that isn't there (a 404 shows as a console error).
+  var HAS_SECTIONS = { 'MY-2026-10-01': true };
   var MONTHS = ['ಜನವರಿ', 'ಫೆಬ್ರವರಿ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿಲ್', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗಸ್ಟ್', 'ಸೆಪ್ಟೆಂಬರ್', 'ಅಕ್ಟೋಬರ್', 'ನವೆಂಬರ್', 'ಡಿಸೆಂಬರ್'];
   var cache = {}, articleCache = {}, rawCache = {};
 
@@ -171,7 +176,7 @@
     if (cache[key]) return cache[key];
     var dir = BASE + key + '/';
     cache[key] = raw(key).then(function (res) {
-      var coords = res[0], bylines = res[1];
+      var coords = res[0], bylines = res[1], secs = res[2];
       var rp = coords.pages || [];
       var meta = {}; // id → first hotspot (top/left) and first page
       var pages = rp.map(function (p, i) {
@@ -197,7 +202,7 @@
       var articles = {};
       Object.keys(meta).forEach(function (id) {
         var b = bylines[id] || {};
-        articles[id] = { id: id, title: '', byline: b.byline || '', section: b.section || '', page: meta[id].page, _t: meta[id].top, _l: meta[id].left };
+        articles[id] = { id: id, title: '', byline: b.byline || '', section: sectionOf(secs, id, b.section), page: meta[id].page, _t: meta[id].top, _l: meta[id].left };
       });
       var order = Object.keys(articles).sort(function (a, b) {
         var x = articles[a], y = articles[b];
@@ -207,7 +212,8 @@
       var ed = {
         key: key, pub: pubOf(key), dateLabel: dateLabel(key), cover: coverUrl(key),
         ratio: rp[0] && rp[0].width ? rp[0].height / rp[0].width : 983 / 699,
-        pages: pages, articles: articles, order: order, indexPage: idx.page, indexMethod: idx.method
+        pages: pages, articles: articles, order: order, indexPage: idx.page, indexMethod: idx.method,
+        sectionOrder: secs && secs.order ? secs.order.slice() : null
       };
       // Titles come from each article's h1, like the reference loadArticleMeta.
       return Promise.all(order.map(function (id) {
@@ -221,11 +227,17 @@
     return cache[key];
   }
 
-  // coords.json + bylines.json, fetched once per edition.
+  // sections.json (optional correction of the section tags) → the section name for an article.
+  function sectionOf(secs, id, fallback) {
+    if (secs && secs.sections && Object.prototype.hasOwnProperty.call(secs.sections, id)) return secs.sections[id] || '';
+    return fallback || '';
+  }
+
+  // coords.json + bylines.json + sections.json (optional), fetched once per edition.
   function raw(key) {
     if (!rawCache[key]) {
       var dir = BASE + key + '/';
-      rawCache[key] = Promise.all([getJson(dir + 'coords.json'), getJson(dir + 'bylines.json').catch(function () { return {}; })]);
+      rawCache[key] = Promise.all([getJson(dir + 'coords.json'), getJson(dir + 'bylines.json').catch(function () { return {}; }), HAS_SECTIONS[key] ? getJson(dir + 'sections.json').catch(function () { return null; }) : Promise.resolve(null)]);
       rawCache[key].catch(function () { delete rawCache[key]; });
     }
     return rawCache[key];
@@ -241,7 +253,7 @@
       (res[1][0].pages || []).some(function (p, i) {
         return (p.articles || []).some(function (h) { if (String(h.id) === String(id)) { page = i + 1; return true; } return false; });
       });
-      return { id: id, title: a.title, byline: m.byline || '', section: m.section || '', page: page, paragraphs: a.paragraphs, photos: a.photos, words: a.words };
+      return { id: id, title: a.title, byline: m.byline || '', section: sectionOf(res[1][2], id, m.section), page: page, paragraphs: a.paragraphs, photos: a.photos, words: a.words };
     });
     articleCache[ck].catch(function () { delete articleCache[ck]; });
     return articleCache[ck];

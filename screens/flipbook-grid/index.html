@@ -18,6 +18,11 @@
     <strong>All-pages grid · ಎಲ್ಲಾ ಪುಟ</strong>
     <span class="mockbar-tag">mock</span>
     <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
       <button data-theme="light" onclick="setTheme('light')">Light</button>
@@ -35,14 +40,17 @@
       <a class="pgrid-back" href="../flipbook-reader/" aria-label="ಪುಟ ನೋಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7M8 12h12"/></svg></a>
       <div>
         <h1 id="pgrid-title">ಪುಟಗಳು</h1>
-        <p>ಡಿಸೆಂಬರ್ 17, 2026 · 64 ಪುಟಗಳು</p>
+        <p><span class="vw-su">ಡಿಸೆಂಬರ್ 17, 2026 · 64 ಪುಟಗಳು</span><span class="vw-my" data-my="grid" data-part="sub"></span></p>
       </div>
     </div>
-    <div class="grid-body" id="gridBody"><!-- cells injected by mock.js --></div>
+    <div class="grid-body vw-su" id="gridBody"><!-- cells injected by mock.js --></div>
+    <div class="grid-body vw-my" data-my="grid"></div>
   </main>
 
   <script src="mock.js"></script>
   <script src="../../shared/edition-data.js"></script>
+  <script src="../../shared/mayura-pages.js"></script>
   <script src="../../reader-chrome.js"></script>
+  <script>VSMy.init(setPub);</script>
 </body>
 </html>

@@ -58,6 +58,12 @@ function buildGrid() {
   body.appendChild(frag);
 }
 
+function setPub(pub) {
+  document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+  document.documentElement.setAttribute('data-pub', pub);
+  VSMy.sync(pub);
+}
+
 function setTheme(mode) {
   document.querySelectorAll('.mockbar [data-theme]').forEach((b) =>
     b.classList.toggle('on', b.dataset.theme === mode));

@@ -386,7 +386,12 @@ function renderArticle(key, ed, a) {
   lastRender = [key, ed, a];
   const date = V.dateLabel(key);
   const structured = document.body.dataset.layout === 'structured';
+  // Mayura keeps the brand on its links: section, writer and tag pages open in Mayura, on the named one.
+  const my = V.pubOf(key) === 'my', hub = (page, k, v) => '../' + page + '/' + (my ? '?pub=my' + (v ? '&' + k + '=' + encodeURIComponent(v) : '') : '');
   $('#a-kicker').textContent = a.section || 'ಲೇಖನಗಳು';
+  $('#a-kicker').href = hub('section', 's', a.section);
+  $('#a-more-all').href = hub('section', 's', a.section);
+  $('#a-by').href = hub('author', 'a', window.VSMy && VSMy.writer(a.byline));
   $('#a-hl').textContent = a.title || 'ಲೇಖನ';
   $('#a-by').textContent = a.byline; $('#a-by').hidden = !a.byline; $('#a-sep').hidden = !a.byline;
   $('#a-date').textContent = date;
@@ -436,8 +441,17 @@ function renderArticle(key, ed, a) {
   });
 
   const tags = $('#a-tags');
-  tags.innerHTML = a.section ? '<a class="atag" href="../tag/">' + esc(a.section) + '</a>' : '';
-  tags.hidden = !a.section;
+  if (my) {
+    // Mayura has placeholder topic tags (tags.json); the chips are the ones this story is in.
+    tags.hidden = true;
+    VSMy.tagsOf(key, a.id).then((names) => {
+      tags.innerHTML = names.map((n) => '<a class="atag" href="' + hub('tag', 't', n) + '">' + esc(n) + '</a>').join('');
+      tags.hidden = !names.length;
+    });
+  } else {
+    tags.innerHTML = a.section ? '<a class="atag" href="../tag/">' + esc(a.section) + '</a>' : '';
+    tags.hidden = !a.section;
+  }
 
   // End of story: previous / next article in the edition's reading order, then more from this section.
   const i = ed.order.indexOf(a.id), pid = ed.order[i - 1], nid = ed.order[i + 1];

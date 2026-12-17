@@ -19,6 +19,11 @@
     <strong>Author hub · ಶಶಿಕುಮಾರ್ ಸಿ.</strong>
     <span class="mockbar-tag">mock</span>
     <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Reader:</span>
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
@@ -36,6 +41,7 @@
   </div>
 
   <main class="pg">
+    <div class="vw-su">
     <header class="pg-hd rload-content">
       <h1 class="pg-title">ಶಶಿಕುಮಾರ್ ಸಿ.</h1>
       <p class="pg-sub">21 ಸಂಚಿಕೆಗಳಿಂದ 23 ಲೇಖನ</p>
@@ -129,6 +135,9 @@
       </div>
     </div>
 
+    </div>
+    <div class="vw-my" data-my="author"></div>
+
     <!-- Loading: a placeholder in the shape of the page (avatar, name and count, then article cards). -->
     <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
       <div class="auskel-hd"><span class="rskel auskel-avatar"></span><div class="auskel-copy"><span class="rskel rskel-h"></span><span class="rskel rskel-line rskel-line--meta"></span></div></div>
@@ -151,8 +160,9 @@
   <footer class="foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <a class="foot-logo-link" href="../home/" aria-label="ಸುಧಾ"><img class="foot-logo" src="../../shared/img/sudha-mast-gold.svg" alt="ಸುಧಾ" /></a>
-        <p class="foot-blurb">ಕನ್ನಡದ ಹೆಮ್ಮೆಯ ವಾರಪತ್ರಿಕೆ — ಸಾಹಿತ್ಯ, ಸಂಸ್ಕೃತಿ, ಸಮಾಜ ಮತ್ತು ಸಿನಿಮಾ, ಪ್ರತಿ ವಾರ.</p>
+        <a class="foot-logo-link" href="../home/" aria-label="ಮುಖಪುಟ"><img class="foot-logo mh-su" src="../../shared/img/sudha-mast-gold.svg" alt="ಸುಧಾ" />
+          <img class="foot-logo mh-my" src="../../shared/img/mayura-mast-white.svg" alt="ಮಯೂರ" /></a>
+        <p class="foot-blurb"><span class="pv pv-su">ಕನ್ನಡದ ಹೆಮ್ಮೆಯ ವಾರಪತ್ರಿಕೆ — ಸಾಹಿತ್ಯ, ಸಂಸ್ಕೃತಿ, ಸಮಾಜ ಮತ್ತು ಸಿನಿಮಾ, ಪ್ರತಿ ವಾರ.</span><span class="pv pv-my">ಕನ್ನಡದ ಸಾಹಿತ್ಯ ಮಾಸಿಕ. ಕಥೆ, ಕವನ, ಪ್ರಬಂಧ ಮತ್ತು ವಿಮರ್ಶೆ.</span></p>
       </div>
       <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
         <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
@@ -189,12 +199,20 @@
       document.body.dataset.load = state;
       document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+      VSMy.sync(pub);
+    }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
     }
   </script>
+  <script src="../../shared/edition-data.js"></script>
+  <script src="../../shared/mayura-pages.js"></script>
   <script src="../../reader-chrome.js"></script>
+  <script>VSMy.init(setPub);</script>
 </body>
 </html>

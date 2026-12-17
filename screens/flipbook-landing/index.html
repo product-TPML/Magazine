@@ -21,6 +21,11 @@
     <strong>Flipbook landing · /sudha/</strong>
     <span class="mockbar-tag">mock</span>
     <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
       <button data-theme="light" onclick="setTheme('light')">Light</button>
@@ -35,7 +40,7 @@
 
     <!-- Current edition — cover at its natural ratio on the brand gradient, with
          the issue's contents as list rows and the Read button. -->
-    <section class="fhero" aria-label="ಈಗಿನ ಸಂಚಿಕೆ">
+    <section class="fhero vw-su" aria-label="ಈಗಿನ ಸಂಚಿಕೆ">
       <a class="fhero-cover" href="../flipbook-reader/" aria-label="17 December 2026 ಸಂಚಿಕೆ — ಓದಿ">
         <img src="img/cover.jpg" alt="17 December 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" loading="eager" />
       </a>
@@ -56,7 +61,9 @@
       </div>
     </section>
 
-    <section class="farch" aria-labelledby="farch-h">
+    <div class="vw-my" data-my="landing" data-part="hero"></div>
+
+    <section class="farch vw-su" aria-labelledby="farch-h">
       <h2 class="rlist-h" id="farch-h">ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು</h2>
       <div class="fgrid">
         <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20261210.jpg" alt="10 December 2026" loading="lazy" /><strong>10 December 2026</strong></a>
@@ -82,13 +89,14 @@
         <a class="rcard" href="../flipbook-reader/"><img src="img/cov-20251120.jpg" alt="20 November 2025" loading="lazy" /><strong>20 November 2025</strong></a>
       </div>
     </section>
+    <div class="vw-my" data-my="landing" data-part="arch"></div>
 
   </main>
 
   <!-- Site footer (mock) — themed via tokens; same family as other screens. -->
   <footer class="mockfoot">
     <div class="mockfoot-top">
-      <span class="mockfoot-mast">ಸುಧಾ</span>
+      <span class="mockfoot-mast"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span></span>
       <nav class="mockfoot-nav">
         <a href="../home/">ವೆಬ್ ಆವೃತ್ತಿ</a>
         <a href="../home/">ಮುಖಪುಟ</a>
@@ -103,6 +111,11 @@
   </footer>
 
   <script>
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+      VSMy.sync(pub);
+    }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;
@@ -110,6 +123,8 @@
     }
   </script>
   <script src="../../shared/edition-data.js"></script>
+  <script src="../../shared/mayura-pages.js"></script>
   <script src="../../reader-chrome.js"></script>
+  <script>VSMy.init(setPub);</script>
 </body>
 </html>

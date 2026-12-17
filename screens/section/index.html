@@ -21,6 +21,11 @@
     <strong>Section · /su/section/society-culture</strong>
     <span class="mockbar-tag">mock</span>
     <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Reader:</span>
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
@@ -39,6 +44,7 @@
 
   <main class="wrap">
     <div class="seccol">
+      <div class="vw-su">
       <nav class="crumbs" aria-label="ಮಾರ್ಗ">
         <a href="../home/">ಮುಖಪುಟ</a><a href="../sections/">ವಿಭಾಗಗಳು</a><span aria-current="page">ಸಮಾಜ</span>
       </nav>
@@ -261,6 +267,9 @@
         <button class="loadmore-btn sissue-more-btn" type="button" id="secmore" hidden>ಹಿಂದಿನ ಸಂಚಿಕೆಗಳಿಂದ ಇನ್ನಷ್ಟು</button>
       </section>
 
+      </div>
+      <div class="vw-my" data-my="section" data-part="main"></div>
+
       <!-- Loading: a placeholder in the shape of the hub (title and count, then article cards). -->
       <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
       <span class="rskel rskel-h"></span><span class="rskel rskel-line rskel-line--meta"></span>
@@ -285,20 +294,22 @@
         </a>
       </aside>
 
-      <nav class="sec-others" aria-label="ಬೇರೆ ವಿಭಾಗಗಳು">
+      <div class="vw-su"><nav class="sec-others" aria-label="ಬೇರೆ ವಿಭಾಗಗಳು">
         <h2 class="rlist-h">ಬೇರೆ ವಿಭಾಗಗಳು</h2>
         <div class="sec-chips">
           <a class="sec-chip" href="../section/">ಸಿನಿಮಾ</a>
         </div>
-      </nav>
+      </nav></div>
+      <div class="vw-my" data-my="section" data-part="others"></div>
     </div>
   </main>
 
   <footer class="foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <a class="foot-logo-link" href="../home/" aria-label="ಸುಧಾ"><img class="foot-logo" src="../../shared/img/sudha-mast-gold.svg" alt="ಸುಧಾ" /></a>
-        <p class="foot-blurb">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</p>
+        <a class="foot-logo-link" href="../home/" aria-label="ಮುಖಪುಟ"><img class="foot-logo mh-su" src="../../shared/img/sudha-mast-gold.svg" alt="ಸುಧಾ" />
+          <img class="foot-logo mh-my" src="../../shared/img/mayura-mast-white.svg" alt="ಮಯೂರ" /></a>
+        <p class="foot-blurb"><span class="pv pv-su">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</span><span class="pv pv-my">ಕನ್ನಡದ ಸಾಹಿತ್ಯ ಮಾಸಿಕ. ಕಥೆ, ಕವನ, ಪ್ರಬಂಧ ಮತ್ತು ವಿಮರ್ಶೆ.</span></p>
       </div>
       <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
         <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
@@ -306,12 +317,13 @@
         <a class="foot-link" href="../home/">ಮುಖಪುಟ</a>
         <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
       </nav>
-      <nav class="foot-col" aria-label="ವಿಭಾಗಗಳು">
+      <nav class="foot-col vw-su" aria-label="ವಿಭಾಗಗಳು">
         <h2 class="foot-h">ವಿಭಾಗಗಳು</h2>
         <a class="foot-link" href="../section/">ಸಮಾಜ</a>
         <a class="foot-link" href="../section/">ಸಿನಿಮಾ</a>
         <a class="foot-link" href="../home/">ಮುಖಪುಟ</a>
       </nav>
+      <nav class="foot-col vw-my" aria-label="ವಿಭಾಗಗಳು" data-my="section" data-part="foot"></nav>
       <nav class="foot-col" aria-label="ಸಂಪರ್ಕ">
         <h2 class="foot-h">ಸಂಪರ್ಕ</h2>
         <a class="foot-link" href="../about/">ನಮ್ಮ ಬಗ್ಗೆ</a>
@@ -335,6 +347,11 @@
       document.body.dataset.load = state;
       document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+      VSMy.sync(pub);
+    }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;
@@ -356,6 +373,9 @@
       btn.addEventListener('click', function () { shown += STEP; apply(); });
     })();
   </script>
+  <script src="../../shared/edition-data.js"></script>
+  <script src="../../shared/mayura-pages.js"></script>
   <script src="../../reader-chrome.js"></script>
+  <script>VSMy.init(setPub);</script>
 </body>
 </html>

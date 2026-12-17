@@ -22,6 +22,11 @@
     <strong>Sections · ವಿಭಾಗಗಳು</strong>
     <span class="mockbar-tag">mock</span>
     <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Theme</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
       <button data-theme="light" onclick="setTheme('light')">Light</button>
@@ -38,6 +43,7 @@
 
   <main class="wrap">
     <div class="authcol">
+      <div class="vw-su">
       <nav class="crumbs" aria-label="ಮಾರ್ಗ">
         <a href="../home/">ಮುಖಪುಟ</a><span aria-current="page">ವಿಭಾಗಗಳು</span>
       </nav>
@@ -57,14 +63,17 @@
         <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಪ್ರಪಂಚ</strong></span><span class="rrow-meta">142</span></a>
         <a class="rrow" href="../section/"><span class="rrow-copy"><strong>ಅಂಕಣಗಳು</strong></span><span class="rrow-meta">75</span></a>
       </div>
+      </div>
+      <div class="vw-my" data-my="sections"></div>
     </div>
   </main>
 
   <footer class="foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <a class="foot-logo-link" href="../home/" aria-label="ಸುಧಾ"><img class="foot-logo" src="../../shared/img/sudha-mast-gold.svg" alt="ಸುಧಾ" /></a>
-        <p class="foot-blurb">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</p>
+        <a class="foot-logo-link" href="../home/" aria-label="ಮುಖಪುಟ"><img class="foot-logo mh-su" src="../../shared/img/sudha-mast-gold.svg" alt="ಸುಧಾ" />
+          <img class="foot-logo mh-my" src="../../shared/img/mayura-mast-white.svg" alt="ಮಯೂರ" /></a>
+        <p class="foot-blurb"><span class="pv pv-su">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</span><span class="pv pv-my">ಕನ್ನಡದ ಸಾಹಿತ್ಯ ಮಾಸಿಕ. ಕಥೆ, ಕವನ, ಪ್ರಬಂಧ ಮತ್ತು ವಿಮರ್ಶೆ.</span></p>
       </div>
       <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
         <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
@@ -87,6 +96,11 @@
   </footer>
 
   <script>
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+      VSMy.sync(pub);
+    }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;
@@ -97,6 +111,9 @@
       document.body.setAttribute('data-auth', mode);
     }
   </script>
+  <script src="../../shared/edition-data.js"></script>
+  <script src="../../shared/mayura-pages.js"></script>
   <script src="../../reader-chrome.js"></script>
+  <script>VSMy.init(setPub);</script>
 </body>
 </html>

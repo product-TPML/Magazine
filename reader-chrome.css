@@ -402,6 +402,9 @@ body[data-reader="sub"]    .r-meter   { display: none; }
 /* Checkout shows them by plan instead (body[data-plan]), so it is left out here. */
 [data-pub="su"] body:not([data-plan]) .pv-su, [data-pub="my"] body:not([data-plan]) .pv-my { display: inline; }
 
+/* Screens with a Sudha and a Mayura version of the same page: the Sudha markup carries .vw-su, the Mayura markup .vw-my; html[data-pub] shows one. */
+[data-pub="su"] .vw-my, [data-pub="my"] .vw-su { display: none; }
+
 /* Page column (.wrap) and list-page column (.pg): 12px gutters, 20px from 768px. */
 .wrap { max-width: 960px; margin: 0 auto; padding: 8px 12px 40px; }
 @media (min-width: 768px) { .wrap { padding: 12px 20px 56px; } }
