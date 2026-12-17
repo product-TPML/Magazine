@@ -34,7 +34,7 @@
 
 .sb-sec-k { color: var(--accent); font-weight: 600; }
 /* Snippet: the text around the search word, word marked; locked note when the word is only in the paid part. */
-.sb-snip { font-family: var(--serif); font-size: 14.5px; line-height: 1.6; color: var(--body); overflow-wrap: anywhere; }
+.sb-snip { font-family: var(--story-body); font-size: 14.5px; line-height: 1.6; color: var(--body); overflow-wrap: anywhere; }
 .sb-snip mark, .rrow-copy strong mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
 .sb-snip--locked { font-family: var(--sans); font-size: 13px; color: var(--muted); }
 .sb-more-wrap { display: flex; justify-content: center; padding: 16px 0 2px; }

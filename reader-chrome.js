@@ -28,8 +28,8 @@
     if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
   } catch (e) {}
 
-  // Font style, a reader setting in the menu (as dark mode): html[data-font] = new (default: Anek Kannada headlines and
-  // interface, Noto Sans Kannada text) or classic (the Prajavani house fonts). Remembered on the device; ?font=new|classic
+  // Font style, a reader setting in the menu (as dark mode): html[data-font] = new (default) or classic. It changes
+  // reading content only (new: Anek Kannada article titles, Noto Sans Kannada story text); the interface stays Prajavani. Remembered on the device; ?font=new|classic
   // previews one. The fonts themselves are in tokens.css (end of file).
   var FONT_KEY = 'vs-font';
   function setFont(f, remember) {

@@ -217,18 +217,16 @@
 [data-type="house"]              { --story-head: var(--headline); --story-head-wt: 600; --story-head-wd: 100%; --story-body: var(--serif); }
 
 /* ---- Font style (reader setting in the menu; reader-chrome.js setFont; ?font=new|classic) --------------------------
-   new (default): every heading in Anek Kannada (--headline; story headline semi-condensed via --story-head), everything
-   else (text, interface, labels, buttons) in Noto Sans Kannada; both free, SIL OFL.
-   classic: the Prajavani house fonts everywhere, the story page included (overrides the story Type switch). */
+   Changes reading content only; the interface (header, menu, bars, buttons, labels, page headings, footer, paywall)
+   always stays in the Prajavani house fonts (--sans, --display, --headline).
+   --title = article titles in lists, cards and heroes; --story-head / --story-body = the story page headline and text.
+   new (default): titles and story headline in Anek Kannada, story text and snippets in Noto Sans Kannada (both free,
+   SIL OFL). classic: the Prajavani house fonts (overrides the story Type switch). */
+:root { --title: var(--headline); }
 :root[data-font="new"] {
-  --headline: 'Anek Kannada', 'Prajavani Headline', 'Noto Sans Kannada', system-ui, sans-serif;
-  --sans:  'Noto Sans Kannada', 'Prajavani Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --serif: 'Noto Sans Kannada', 'Prajavani Text', system-ui, sans-serif;
-  --display: 'Noto Sans Kannada', 'Prajavani Text', system-ui, sans-serif; /* labels, kickers, prices */
+  --title: 'Anek Kannada', var(--headline);
   --story-body: 'Noto Sans Kannada', 'Prajavani Text', sans-serif;
 }
-/* Every heading in the heading face, including the ones a screen sets in the label font (footer, paywall titles). */
-:root[data-font="new"] :is(h1, h2, h3, h4, h5, h6) { font-family: var(--headline); }
 :root[data-font="classic"] {
   --story-head: var(--headline); --story-head-wt: 600; --story-head-wd: 100%;
   --story-body: var(--serif);
