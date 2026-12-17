@@ -43,34 +43,9 @@
   </div>
 
   <main class="pg">
-    <!-- Edition head — cover + date, filled by edition.js from the issue's real data. -->
-    <div id="ed-head" class="rload-content"></div>
-
-    <!-- Paywall — anyone who isn't an active subscriber (guest, registered, expired). -->
-    <section class="rpay ed-pay r-convert rload-content" aria-labelledby="ed-pay-h">
-      <h2 class="rpay-title" id="ed-pay-h">ಈ ಸಂಚಿಕೆಯ ಎಲ್ಲಾ ಲೇಖನಗಳನ್ನು ಓದಿ</h2>
-      <p class="rpay-lede"><span class="pv pv-su">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</span><span class="pv pv-my">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಮಯೂರ ಮಾಸಿಕದ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</span></p>
-      <ul class="rpay-benefits rpay-benefits--icons"><li class="rb-stories">ಎಲ್ಲಾ ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು</li><li class="rb-epaper">ಹಿಂದಿನ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಇ-ಆವೃತ್ತಿ</li><li class="rb-adlite">ಜಾಹೀರಾತು - ಲೈಟ್ ಅನುಭವ</li></ul>
-      <div class="rpay-plans">
-        <div class="rplan rplan--best">
-          <span class="rplan-badge">ಹೆಚ್ಚು ಉಳಿತಾಯ</span>
-          <span class="rplan-name">2 ವರ್ಷದ ಚಂದಾ</span>
-          <span class="rplan-price">₹1,799 <small>/ 2 ವರ್ಷ</small></span>
-          <span class="rplan-note">ತಿಂಗಳಿಗೆ ಕೇವಲ ₹75 · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
-          <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
-        </div>
-        <div class="rplan rplan--second">
-          <span class="rplan-name">1 ವರ್ಷದ ಚಂದಾ</span>
-          <span class="rplan-price">₹999 <small>/ ವರ್ಷ</small></span>
-          <span class="rplan-note">ತಿಂಗಳಿಗೆ ₹83 · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
-          <a class="rplan-cta" href="../checkout/">ಈ ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ</a>
-        </div>
-      </div>
-      <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
-    </section>
-
-    <!-- Resume reading — this device has an unfinished read for this issue. -->
-    <div id="ed-cont" class="rload-content"></div>
+    <!-- The issue's table of contents, straight to the list (no issue card, no paywall, no resume row). The heading is for
+         screen readers; the header's issue label shows the date. -->
+    <h1 class="sr-only" id="ed-title">ಪರಿವಿಡಿ</h1>
 
     <!-- The contents: two views of the same list (the last one chosen is remembered: mv-contents-tab). -->
     <div class="rload-content">
@@ -81,13 +56,9 @@
       <div id="ed-list" role="tabpanel" aria-labelledby="etab-order"></div>
     </div>
 
-    <!-- Loading: a placeholder in the shape of the page (cover and date, then the contents lists). -->
+    <!-- Loading: a placeholder in the shape of the page (the contents lists). -->
     <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
-      <div class="edskel-hd">
-        <span class="rskel edskel-cover"></span>
-        <div class="edskel-copy"><span class="rskel rskel-h"></span><span class="rskel rskel-line rskel-line--meta"></span><span class="rskel rskel-line rskel-line--meta"></span></div>
-      </div>
-      <span class="rskel rskel-h"></span>
+      <span class="rskel ed-skel-tabs"></span>
       <div class="rskel-cards">
         <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
         <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>

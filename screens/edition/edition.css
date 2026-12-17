@@ -1,28 +1,11 @@
 /* ============================================================================
-   edition.css — Issue contents (Sudha and Mayura): cover + date on top, then the contents
-   as .rrow rows (title, byline, page number) in two views (tabs): page order and by section. Shared header from reader-chrome;
-   paywall as .rpay (no footer, as in the reader). Tokens only.
+   edition.css — Issue contents (Sudha and Mayura): the issue's table of contents, straight to the list
+   as .rrow rows (title, byline, page number) in two views (tabs): page order and by section. Shared header from reader-chrome
+   (its issue label shows the date). No issue card, paywall or resume row. Tokens only.
    ============================================================================ */
-.ed-hd { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 14px; align-items: center; margin: 8px 0 16px; }
-.ed-cover { display: block; border-radius: var(--r-sm); }
-.ed-cover img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: var(--r-sm); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
-.ed-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.ed-copy { display: grid; gap: 6px; min-width: 0; justify-items: start; }
-.ed-date { margin: 0; font-family: var(--headline); font-size: 21px; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .ed-sub { margin: 0; font-size: 14.5px; color: var(--muted); }
-.ed-read-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 4px; padding: 0 18px;
-  border-radius: var(--r-sm); background: var(--fill); color: var(--on-fill); font-size: 16px; font-weight: 600; text-decoration: none;
-}
-.ed-read-btn:hover { filter: brightness(1.06); }
-.ed-have { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; font-weight: 600; color: var(--accent); }
-.ed-pay { margin: 0 0 8px; }
-.ed-cont { margin-top: 12px; background: var(--tint); }
-.ed-cont:hover { background: var(--tint-hover); }
-.ed-cont small { color: var(--accent); font-weight: 600; }
-.ed-read { color: var(--accent); font-weight: 600; }
 /* Two views of the list: page order · by section. */
-.ed-tabs { display: flex; gap: 4px; margin: 12px 0 4px; border-bottom: 1px solid var(--line); }
+.ed-tabs { display: flex; gap: 4px; margin: 4px 0; border-bottom: 1px solid var(--line); }
 .ed-tab {
   flex: 1 1 0; min-height: 44px; padding: 0 12px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted);
   font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer;
@@ -30,12 +13,4 @@
 .ed-tab:hover { color: var(--ink); }
 .ed-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .ed-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.edskel-hd { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 14px; align-items: center; margin: 8px 0 16px; }
-.edskel-cover { aspect-ratio: 3 / 4; max-height: 300px; }
-.edskel-copy { display: grid; gap: 10px; }
-@media (min-width: 768px) {
-  .ed-hd { grid-template-columns: 220px 1fr; gap: 24px; }
-  .edskel-hd { grid-template-columns: 220px 1fr; gap: 24px; }
-  .ed-date { font-size: 26px; }
-}
-
+.ed-skel-tabs { display: block; height: 44px; margin: 4px 0 12px; } /* loading: where the tabs go */

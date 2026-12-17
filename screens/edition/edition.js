@@ -8,7 +8,6 @@
 
   var V = window.VSEdition, html = document.documentElement, body = document.body;
   var TAB_KEY = 'mv-contents-tab', TABS = ['order', 'section'], OTHER = 'ಇತರೆ';
-  var ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
   var ed = null, token = 0, photoOf = {};
 
   function $(s) { return document.querySelector(s); }
@@ -24,7 +23,6 @@
   }
   function slug(key) { return '/' + (V.pubOf(key) === 'my' ? 'mayura' : 'sudha') + '/' + key.slice(3) + '/'; }
   function artUrl(id) { return '../article-paywall/?ed=' + ed.key + '&id=' + id; }
-  function readUrl() { return '../flipbook-reader/?ed=' + ed.key; }
 
   // Sections in print order (ed.sectionOrder, else first appearance), ಇತರೆ (no section) last.
   function groups() {
@@ -83,15 +81,7 @@
 
   function render(data) {
     ed = data;
-    var label = ed.dateLabel, nsec = groups().filter(function (g) { return g[0] !== OTHER; }).length;
-    var first = ed.order.filter(function (id) { return ed.articles[id].page > ed.indexPage && ed.articles[id].title; })[0] || ed.order[0];
-    var cont = ed.articles[first];
-    $('#ed-head').innerHTML = '<header class="ed-hd"><a class="ed-cover" href="' + readUrl() + '" aria-label="' + label + ' ಸಂಚಿಕೆ — ಇ-ಮ್ಯಾಗಜಿನ್ ಓದಿ"><img src="' + esc(ed.cover) + '" alt="' + label + ' ಸಂಚಿಕೆಯ ಮುಖಪುಟ"></a>' +
-      '<div class="ed-copy"><h1 class="ed-date">' + label + '</h1><p class="ed-sub">' + ed.order.length + ' ಲೇಖನಗಳು · ' + nsec + ' ವಿಭಾಗಗಳು · ' + ed.pages.length + ' ಪುಟ</p>' +
-      '<p class="ed-sub">1 ಓದಿದ್ದೀರಿ</p>' +
-      '<a class="ed-read-btn" href="' + readUrl() + '">ಇ-ಮ್ಯಾಗಜಿನ್ ಓದಿ ' + ARROW + '</a>' +
-      '<span class="ed-have r-sub">ನೀವು ಚಂದಾದಾರರು</span></div></header>';
-    $('#ed-cont').innerHTML = cont ? '<a class="rrow ed-cont" href="' + artUrl(cont.id) + '"><span class="rrow-copy"><small>ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ</small><strong>' + esc(cont.title || 'ಲೇಖನ') + '</strong></span><span class="rrow-meta">42%</span></a>' : '';
+    $('#ed-title').textContent = ed.dateLabel + ' ಸಂಚಿಕೆಯ ಪರಿವಿಡಿ';
     setTab(TABS.indexOf(savedTab()) >= 0 ? savedTab() : 'order');
   }
 
@@ -103,11 +93,11 @@
     html.dataset.pub = pub;
     document.title = (pub === 'my' ? 'Mayura' : 'Sudha') + ' issue contents — ' + slug(key);
     $('.mockbar strong').textContent = 'Contents · ' + slug(key);
-    $('#ed-head').innerHTML = $('#ed-cont').innerHTML = $('#ed-list').innerHTML = '';
+    $('#ed-list').innerHTML = '';
     V.load(key).then(function (data) { if (t === token) render(data); }).catch(function (e) {
       if (t !== token) return;
       if (window.console) console.error('Contents ' + key + ':', e);
-      $('#ed-head').innerHTML = '<p class="ed-sub">ಸಂಚಿಕೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</p>';
+      $('#ed-list').innerHTML = '<p class="ed-sub">ಸಂಚಿಕೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</p>';
     });
   }
 
