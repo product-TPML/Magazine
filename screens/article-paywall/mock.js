@@ -322,19 +322,6 @@ function splitPreview(paras) {
   return { prev, rest: rest.concat(paras.slice(i)) };
 }
 
-// The story header's back link goes to the printed page; the header is injected by
-// reader-chrome.js, so wait for it.
-function setBack(key, page) {
-  document.body.dataset.backPage = page;
-  (function try1(n) {
-    const a = document.querySelector('.rhead--story .rhead-row > a.ricon');
-    if (!a) { if (n < 60) requestAnimationFrame(() => try1(n + 1)); return; }
-    a.href = '../flipbook-reader/?ed=' + key + '&p=' + page;
-    a.setAttribute('aria-label', 'ಪುಟ ' + page + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ');
-    a.title = 'ಪುಟ ' + page + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ';
-  })(0);
-}
-
 // Load state: body[data-load] = loading (placeholder) · ok (story) · error (message + retry).
 // The Mockbar "Load" switch shows each state; the article load sets it for real.
 function setLoad(state) {
@@ -406,7 +393,6 @@ function renderArticle(key, ed, a) {
   $('#a-read').textContent = Math.max(1, Math.round(a.words / 200)) + ' ನಿಮಿಷ';
   $('#a-page-t').textContent = 'ಮುದ್ರಿತ ಪುಟ ' + a.page + ' ನೋಡಿ';
   $('#a-page').href = '../flipbook-reader/?ed=' + key + '&p=' + a.page;
-  setBack(key, a.page);
   document.title = (a.title || 'Article') + ' — mock';
 
   // Photos: the first is the hero in the header, the rest fill the gallery (heading + "n / total"); the viewer opens on all of them.

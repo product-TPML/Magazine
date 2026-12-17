@@ -5,13 +5,14 @@
 
    Configure per screen with attributes on <body>:
      data-header="page"   (default) logo · edition picker · Subscribe · account · menu
-     data-header="story"  back to page · logo · save · Subscribe · account · menu
+     data-header="story"  back · logo · save · Subscribe · account · menu. Back works like the
+                          browser's back button (to wherever the reader came from); opened
+                          directly, it goes home. The printed page has its own button in the story.
      data-views           page header: icon group to switch the page layout (single / double /
                           scroll), shown from 1024px. The screen's own script handles clicks
                           on [data-view-mode] and sets aria-pressed.
      data-edition="…"     edition picker label. Leave it off on pages with no edition
                           (home, account, search …) and the picker is not shown.
-     data-back-page="N"   story header: "back to page N" (default 18)
    Brand comes from data-pub on <html> (su | my | sumy). Subscribe hides for an
    active subscriber via reader-chrome.css (body[data-reader="sub"] or
    body[data-auth="sub"]).
@@ -101,7 +102,6 @@
     var body = document.body;
     var story = body.getAttribute('data-header') === 'story';
     var edition = body.getAttribute('data-edition');
-    var backPage = body.getAttribute('data-back-page') || '18';
 
     var logo =
       '<a class="rhead-logo" href="' + ROOT + 'screens/home/" aria-label="' + brand + ' ಮುಖಪುಟ">' +
@@ -126,7 +126,7 @@
       : '';
 
     var row = story
-      ? '<a class="ricon" href="' + ROOT + 'screens/flipbook-reader/" aria-label="ಪುಟ ' + backPage + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ" title="ಪುಟ ' + backPage + 'ಕ್ಕೆ ಹಿಂತಿರುಗಿ">' + I.back + '</a>' +
+      ? '<a class="ricon rhead-back" href="' + ROOT + 'screens/home/" aria-label="ಹಿಂದೆ" title="ಹಿಂದೆ">' + I.back + '</a>' +
         logo + '<span class="rhead-gap"></span>' +
         '<button class="ricon rhead-save" type="button" aria-pressed="false" aria-label="ಲೇಖನ ಉಳಿಸಿ">' + I.save + '</button>' +
         subscribe + account + menuBtn
@@ -194,6 +194,16 @@
       setTimeout(syncTheme);
     });
     syncTheme();
+
+    // Story header back: the browser's back when the reader came from a page of this site; opened
+    // directly (shared link, new tab), the link's own target, home.
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.rhead-back');
+      if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var ref = document.referrer, fromSite = false;
+      try { fromSite = !!ref && new URL(ref).origin === location.origin; } catch (er) {}
+      if (fromSite && history.length > 1) { e.preventDefault(); history.back(); }
+    });
 
     // Editions panel (as in the reader): every edition of the current brand from
     // VSEdition.catalog(), 2 columns (4 from 768px). Opens from the header picker and from
