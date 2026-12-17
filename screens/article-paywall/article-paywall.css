@@ -30,11 +30,10 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
    on the page colour, with a soft shadow on its top edge. */
 .ahead { position: sticky; top: min(0px, 100dvh - var(--ahead-h, 0px)); z-index: 0; margin: 0; }
 .acurtain {
-  position: relative; z-index: 1; padding-top: 1px; background: var(--surface);
+  position: relative; z-index: 1; padding-top: 24px; background: var(--surface);
   box-shadow: 0 0 0 100vmax var(--surface), 0 -10px 18px -6px rgba(0,0,0,.22);
   clip-path: inset(-28px -100vmax 0);
 }
-.acurtain > :first-child { margin-top: 23px; }
 /* Title band on a tinted panel, as on desktop: full width (out of the column to the screen edges, from right under the
    header), text lined up with the column. */
 .ahead-band {
