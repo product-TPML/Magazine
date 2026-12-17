@@ -271,7 +271,7 @@ body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text)
 .rrow:hover { background: var(--tint); }
 .rrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .rrow-copy { display: grid; gap: 3px; flex: 1 1 auto; min-width: 0; }
-.rrow-copy strong { font-family: var(--card-head); font-size: 16px; font-weight: 600; line-height: 1.35; }
+.rrow-copy strong { font-family: var(--card-head); font-size: 16px; font-weight: var(--card-head-wt); line-height: 1.35; }
 .rrow-copy small { font-family: var(--story-meta); font-size: 13px; color: var(--muted); }
 .rrow-meta { flex: 0 0 auto; font-family: var(--story-meta); font-size: 13px; color: var(--muted); white-space: nowrap; }
 /* Card photo: 40% of the card, never cropped. The space the photo leaves is the article hero's band: the wrapper

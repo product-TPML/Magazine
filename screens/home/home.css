@@ -57,7 +57,7 @@
   color: var(--bar-ink); font-family: var(--sans); font-size: 13.12px; text-decoration: underline; text-underline-offset: .18em;
 }
 .hhero-continue[hidden] { display: none; }
-.hhero-hl { font-family: var(--card-head); font-size: 15px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hhero-hl { font-family: var(--card-head); font-size: 15px; font-weight: var(--card-head-wt); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hhero-continue:focus-visible, .hhero-read:focus-visible { outline: 2px solid var(--cta-gold-text); outline-offset: 2px; }
 
 /* New-edition notice — gold pill on the cover's bottom edge (clear of the

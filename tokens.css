@@ -223,10 +223,10 @@
    article cards, list rows and hero titles included, is interface and stays in the Prajavani house fonts.
    new (default): story headline and meta in Anek Kannada, story text in Noto Sans Kannada (both free, SIL OFL).
    classic: the Prajavani house fonts (overrides the story Type switch). */
-:root { --story-meta: var(--sans); --card-head: var(--headline); }
+:root { --story-meta: var(--sans); --card-head: var(--headline); --card-head-wt: 600; }
 :root[data-font="new"] {
   --story-meta: 'Anek Kannada', 'Prajavani Text', sans-serif; /* lighter weights than the headline, normal width */
-  --card-head: 'Anek Kannada', var(--headline);
+  --card-head: 'Anek Kannada', var(--headline); --card-head-wt: 700;
   --story-body: 'Noto Sans Kannada', 'Prajavani Text', sans-serif;
 }
 :root[data-font="classic"] {
