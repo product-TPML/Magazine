@@ -58,16 +58,16 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 .abyline a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .abyline a:hover { color: var(--accent); text-decoration: underline; }
 .ameta { margin: 0; color: var(--muted); font-family: var(--story-meta); font-size: .82em; line-height: 1.6; }
-/* New font style: the meta lines around the headline in Noto Sans Kannada, set apart by weight and size. Issue line and
-   reading time light and small; section label bold, slightly smaller and spaced from the headline; "ಬರಹ —" light and
-   muted with the writer's name semibold. */
+/* New font style: the meta lines around the headline in Anek Kannada at lighter weights than the headline, set apart by
+   weight and size. Issue line and reading time regular and small; section label semibold; "ಬರಹ —" regular and muted
+   with the writer's name semibold. */
 :root[data-font="new"] .aissue { font-size: max(var(--fs-min), .7em); font-weight: 400; }
 :root[data-font="new"] .aissue a { font-weight: 500; }
-:root[data-font="new"] .akicker { margin-bottom: 10px; font-size: 13px; font-weight: 700; }
-:root[data-font="new"] .abyline { font-size: .86em; }
+:root[data-font="new"] .akicker { margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+:root[data-font="new"] .abyline { font-size: .92em; }
 :root[data-font="new"] .abyline-k { color: var(--muted); font-weight: 400; }
 :root[data-font="new"] .abyline a { font-weight: 600; }
-:root[data-font="new"] .ameta { font-size: .76em; font-weight: 400; }
+:root[data-font="new"] .ameta { font-size: .8em; font-weight: 400; }
 /* Closing ornament: a hairline either side of the Nandi mark (Mayura: the mark, then the hairline). */
 .aorn { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: var(--accent); } /* top of the story text */
 .aorn::before, .aorn::after { content: ""; flex: 1 1 0; height: 1px; background: var(--line); }
