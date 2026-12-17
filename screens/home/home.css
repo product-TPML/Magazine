@@ -91,7 +91,6 @@ body[data-newed="on"] .hnew-dot { animation: hnew-pulse 1.2s ease-in-out 4; }
 .hed { display: grid; gap: 5px; color: var(--ink); text-decoration: none; scroll-snap-align: start; border-radius: var(--r-sm); }
 .hed-cover { position: relative; display: block; }
 .hed-cover img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--surround); border-radius: var(--r-sm); box-shadow: 0 4px 12px rgba(0,0,0,.16); }
-.hed-tag { position: absolute; top: 5px; left: 5px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 11.5px; font-weight: 600; }
 .hed-date { font-family: var(--sans); font-size: 13px; }
 
 /* ── Paywall: shared .rpay card (reader-chrome.css), short version — no benefits list. */

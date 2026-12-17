@@ -244,8 +244,9 @@
         var cur = V.editionFor(curPub()), onEdition = body.hasAttribute('data-edition');
         eds.querySelector('.red-grid').innerHTML = V.catalog(curPub()).map(function (c) {
           var isCur = c.key === cur;
-          var info = isCur && onEdition ? 'ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ' : c.progress ? 'ಪುಟ ' + c.progress + ' ರಿಂದ ಮುಂದುವರಿಸಿ' : 'ತೆರೆಯಿರಿ';
-          var href = ROOT + 'screens/flipbook-reader/?ed=' + c.open + (c.progress && !isCur ? '&p=' + c.progress : '');
+          // Past editions open at the start: "continue from page N" is only for the current edition (home hero).
+          var info = isCur && onEdition ? 'ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ' : 'ತೆರೆಯಿರಿ';
+          var href = ROOT + 'screens/flipbook-reader/?ed=' + c.open;
           return '<a class="red-card' + (isCur ? ' is-current' : '') + '" href="' + href + '"' + (isCur ? ' aria-current="true"' : '') + '>' +
             '<span class="red-cover"><img loading="lazy" src="' + c.cover + '" alt=""></span>' +
             '<strong>' + c.label + '</strong><small>' + info + '</small></a>';

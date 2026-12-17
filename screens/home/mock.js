@@ -79,14 +79,15 @@ function syncHero() {
   syncShelf(key);
 }
 // "ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು": this brand's other editions from the shared catalogue, in catalogue order.
-// No other editions → the whole shelf is hidden. "ಪು. N" for any edition with progress (reader js/home.js).
+// No other editions → the whole shelf is hidden. Past editions open at the start: no "ಪು. N" badge
+// (continue from page N is only for the current edition, in the hero).
 function syncShelf(current) {
   const V = window.VSEdition;
   const older = V.catalog(document.documentElement.getAttribute('data-pub') || 'su').filter((c) => c.key !== current);
   document.getElementById('hshelf').hidden = !older.length;
   document.getElementById('hshelf-list').innerHTML = older.map((c) =>
-    '<a class="hed" href="../flipbook-reader/?ed=' + c.open + (c.progress ? '&p=' + c.progress : '') + '" aria-label="' + c.label + '">' +
-      '<span class="hed-cover"><img loading="lazy" src="' + c.cover + '" alt="">' + (c.progress ? '<span class="hed-tag">ಪು. ' + c.progress + '</span>' : '') + '</span>' +
+    '<a class="hed" href="../flipbook-reader/?ed=' + c.open + '" aria-label="' + c.label + '">' +
+      '<span class="hed-cover"><img loading="lazy" src="' + c.cover + '" alt=""></span>' +
       '<span class="hed-date">' + c.short + '</span></a>').join('');
 }
 (function () {
