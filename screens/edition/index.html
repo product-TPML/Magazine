@@ -25,11 +25,6 @@
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
       <button data-reader="lapsed" onclick="setReader('lapsed')">Expired</button>
     </span>
-    <span class="mockbar-group">
-      <span class="lbl">Plans:</span>
-      <button data-plans="1" onclick="setPlans('1')">1</button>
-      <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
-    </span>
     <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
@@ -172,10 +167,6 @@
     function setReader(which) {
       document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === which));
       document.body.setAttribute('data-reader', which);
-    }
-    function setPlans(count) {
-      document.querySelectorAll('.mockbar [data-plans]').forEach((b) => b.classList.toggle('on', b.dataset.plans === count));
-      document.body.setAttribute('data-plans', count);
     }
     // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
     function setLoad(state) {

@@ -44,9 +44,6 @@ function setReader(which) { mark('reader', which); body.dataset.reader = which; 
 // Free pages: up to the contents page, or one page more (so a spread can be free | locked).
 function setFree(which) { mark('free', which); body.dataset.free = which; if (ed) { renderLeaves(); update(); } }
 
-// Low-resolution prompt with one plan card or two.
-function setPlans(count) { mark('plans', count); body.dataset.plans = count; }
-
 // Load state: body[data-load] = ok (pages and contents) · loading (placeholders). The Mockbar "Load" switch shows each.
 function setLoad(state) { mark('load', state); body.dataset.load = state; }
 

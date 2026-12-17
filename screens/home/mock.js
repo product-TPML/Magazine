@@ -36,13 +36,6 @@ function setNewEdition(state) {
     document.body.setAttribute('data-newed', 'on')));
 }
 
-// Paywall with one plan card or two.
-function setPlans(count) {
-  document.querySelectorAll('.mockbar [data-plans]').forEach((b) =>
-    b.classList.toggle('on', b.dataset.plans === count));
-  document.body.setAttribute('data-plans', count);
-}
-
 // Brand (Sudha / Mayura): the hero shows the real cover of that brand's edition.
 function setPub(pub) {
   document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));

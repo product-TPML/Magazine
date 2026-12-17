@@ -15,7 +15,6 @@ function setReader(which, meter) {
   if (window.syncSub) window.syncSub();
 }
 
-function setPlans(count) { mark('plans', count); document.body.dataset.plans = count; }
 // Photo layout (body[data-layout]): story = photos inside the text, no gallery; structured (recipes and similar) =
 // gallery at the top. The edition data can't tell them apart yet (TECH_HANDOFF), so the Mockbar picks.
 let lastRender = null;
