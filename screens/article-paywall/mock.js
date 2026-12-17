@@ -431,7 +431,10 @@ function renderArticle(key, ed, a) {
   $('#a-read').textContent = Math.max(1, Math.round(a.words / 200)) + ' ನಿಮಿಷ ಓದು';
   // Issue line and closing line: the page part links to the magazine view of that printed page.
   const brand = my ? 'ಮಯೂರ' : 'ಸುಧಾ', pageHref = '../flipbook-reader/?ed=' + key + '&p=' + a.page, pageLabel = 'ಪುಟ ' + a.page;
-  $('#a-issue').textContent = brand + ' · ' + date + ' ಸಂಚಿಕೆ';
+  $('#a-brand').textContent = brand;
+  // The issue opens its contents page (MOCK: the contents screen shows the brand's sample issue; production opens this issue's).
+  $('#a-issue').textContent = date + ' ಸಂಚಿಕೆ';
+  $('#a-issue').href = '../edition/' + (my ? '?pub=my' : '');
   $('#a-page').textContent = pageLabel;
   $('#a-page').href = pageHref;
   document.title = (a.title || 'Article') + ' — mock';
