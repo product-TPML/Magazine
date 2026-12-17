@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="edition.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="guest" data-nav="edition" data-edition="ಡಿಸೆಂಬರ್ 17" data-plans="2">
+<body data-load="ok" data-reader="guest" data-nav="edition" data-edition="ಡಿಸೆಂಬರ್ 17" data-plans="2">
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Contents · /su/2026-12-17</strong>
     <span class="mockbar-tag">mock</span>
@@ -30,6 +30,7 @@
       <button data-plans="1" onclick="setPlans('1')">1</button>
       <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
     </span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
@@ -43,7 +44,7 @@
 
   <main class="pg">
     <!-- Edition head — the reader's contents panel: cover + date, then contents grouped by section. -->
-    <header class="ed-hd">
+    <header class="ed-hd rload-content">
       <a class="ed-cover" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆ — ಇ-ಮ್ಯಾಗಜಿನ್ ಓದಿ">
         <img src="img/cover.jpg" alt="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" />
       </a>
@@ -57,7 +58,7 @@
     </header>
 
     <!-- Paywall — anyone who isn't an active subscriber (guest, registered, expired). -->
-    <section class="rpay ed-pay r-convert" aria-labelledby="ed-pay-h">
+    <section class="rpay ed-pay r-convert rload-content" aria-labelledby="ed-pay-h">
       <h2 class="rpay-title" id="ed-pay-h">ಈ ಸಂಚಿಕೆಯ ಎಲ್ಲಾ ಲೇಖನಗಳನ್ನು ಓದಿ</h2>
       <p class="rpay-lede">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</p>
       <ul class="rpay-benefits rpay-benefits--icons"><li class="rb-stories">ಎಲ್ಲಾ ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು</li><li class="rb-epaper">ಹಿಂದಿನ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಇ-ಆವೃತ್ತಿ</li><li class="rb-adlite">ಜಾಹೀರಾತು - ಲೈಟ್ ಅನುಭವ</li></ul>
@@ -85,6 +86,7 @@
       <span class="rrow-meta">42%</span>
     </a>
 
+    <div class="rload-content">
       <h2 class="rlist-h">ಲೇಖನಗಳು</h2>
       <div class="rlist rcards">
         <a class="rrow" href="../article-paywall/"><span class="rrow-ph" style="background-image:url('img/t01.jpg')"><img class="rrow-thumb" src="img/t01.jpg" alt="" loading="lazy" /></span><span class="rrow-copy"><strong>ಮಲೆನಾಡಿನ ವಿಶೇಷ ತಿನಿಸು</strong><small>ಬೀರಣ್ಣ ನಾಯಕ ಮೊಗಟಾ</small></span><span class="rrow-meta"><span class="ed-read" aria-label="ಓದಿದ್ದೀರಿ">✓</span> 4</span></a>
@@ -138,6 +140,31 @@
         <a class="rrow" href="../article-paywall/"><span class="rrow-ph" style="background-image:url('img/t31.jpg')"><img class="rrow-thumb" src="img/t31.jpg" alt="" loading="lazy" /></span><span class="rrow-copy"><strong>'ನಟಿಯಾಗುವ ಕನಸು ಇರಲಿಲ್ಲ'</strong><small>ರಾಘವೇಂದ್ರ ಕೆ.</small></span><span class="rrow-meta">60</span></a>
         <a class="rrow" href="../article-paywall/"><span class="rrow-ph" style="background-image:url('img/t32.jpg')"><img class="rrow-thumb" src="img/t32.jpg" alt="" loading="lazy" /></span><span class="rrow-copy"><strong>ಏಡ್ಸ್‌ ನಿಯಂತ್ರಣಕ್ಕೆ ಯಾಳಗಿ ಪಣ</strong><small>ರಾಹುಲ ಬೆಳಗಲಿ</small></span><span class="rrow-meta">62</span></a>
       </div>
+    </div>
+
+    <!-- Loading: a placeholder in the shape of the page (cover and date, then the contents lists). -->
+    <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <div class="edskel-hd">
+        <span class="rskel edskel-cover"></span>
+        <div class="edskel-copy"><span class="rskel rskel-h"></span><span class="rskel rskel-line rskel-line--meta"></span><span class="rskel rskel-line rskel-line--meta"></span></div>
+      </div>
+      <span class="rskel rskel-h"></span>
+      <div class="rskel-cards">
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+      </div>
+      <span class="rskel rskel-h"></span>
+      <div class="rskel-cards">
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+      </div>
+    </div>
+
   </main>
 
 
@@ -149,6 +176,11 @@
     function setPlans(count) {
       document.querySelectorAll('.mockbar [data-plans]').forEach((b) => b.classList.toggle('on', b.dataset.plans === count));
       document.body.setAttribute('data-plans', count);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));

@@ -15,4 +15,5 @@
 .acct-todo-note { margin: 0 0 16px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 .acct-todo-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .acct-todo-links .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.acskel-panel { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
 @media (min-width: 768px) { .acct { padding: 28px 20px 56px; } }

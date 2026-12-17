@@ -13,6 +13,11 @@ function setReader(which) {
   document.body.setAttribute('data-reader', which);
 }
 
+// Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+function setLoad(state) {
+  document.body.dataset.load = state;
+  document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
+}
 // Three-state theme toggle: system (no attribute) / forced light / forced dark.
 function setTheme(mode) {
   document.querySelectorAll('.mockbar [data-theme]').forEach((b) =>

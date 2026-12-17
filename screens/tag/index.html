@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="tag.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="guest">
+<body data-load="ok" data-reader="guest">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -25,6 +25,7 @@
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
     </span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
@@ -41,13 +42,13 @@
       <a href="../home/">ಮುಖಪುಟ</a><a href="../tags/">ವಿಷಯಗಳು</a><span aria-current="page">ತಂತ್ರಜ್ಞಾನ</span>
     </nav>
 
-    <header class="auth-hd">
+    <header class="auth-hd rload-content">
       <span class="auth-eyebrow">ವಿಷಯ</span>
       <h1 class="auth-title">ತಂತ್ರಜ್ಞಾನ</h1>
       <p class="auth-sub">18 ಸಂಚಿಕೆಗಳಿಂದ 29 ಲೇಖನಗಳು</p>
     </header>
 
-    <section class="sec-block">
+    <section class="sec-block rload-content">
       <div class="srows rcards">
         <h2 class="rlist-h">ಡಿಸೆಂಬರ್ 17</h2>
         <a class="rrow" href="../article-paywall/"><span class="rrow-ph rrow-fb"><span class="nandi" aria-hidden="true"></span></span><span class="rrow-copy"><strong>ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಹೊಸ ರೂಪ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು · 1 ನಿಮಿಷ</small></span></a>
@@ -99,6 +100,19 @@
       </div>
     </section>
 
+    <!-- Loading: a placeholder in the shape of the hub (title and count, then article cards). -->
+    <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <span class="rskel rskel-line rskel-line--meta"></span><span class="rskel rskel-h"></span><span class="rskel rskel-line rskel-line--meta"></span>
+      <div class="rskel-cards">
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+      </div>
+    </div>
+
     <aside class="auth-promo">
       <span class="auth-promo-txt">ಈ ಲೇಖನಗಳು ಮುದ್ರಿತ ಸಂಚಿಕೆಗಳಲ್ಲಿ — ಪುಟ ತಿರುಗಿಸಿ ಓದಲು ಇ-ಮ್ಯಾಗಜಿನ್ ನೋಡಿ</span>
       <a class="auth-promo-cta" href="../home/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
@@ -140,6 +154,11 @@
     function setReader(which) {
       document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === which));
       document.body.setAttribute('data-reader', which);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));

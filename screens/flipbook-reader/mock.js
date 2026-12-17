@@ -47,6 +47,9 @@ function setFree(which) { mark('free', which); body.dataset.free = which; if (ed
 // Low-resolution prompt with one plan card or two.
 function setPlans(count) { mark('plans', count); body.dataset.plans = count; }
 
+// Load state: body[data-load] = ok (pages and contents) · loading (placeholders). The Mockbar "Load" switch shows each.
+function setLoad(state) { mark('load', state); body.dataset.load = state; }
+
 // Sudha / Mayura: load the other brand's edition, keeping the page in range.
 function setPub(pub) { mark('pub', pub); html.dataset.pub = pub; start(); }
 

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="guest" data-newed="on" data-plans="2" data-nav="home">
+<body data-load="ok" data-reader="guest" data-newed="on" data-plans="2" data-nav="home">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
@@ -43,6 +43,7 @@
       <button data-plans="1" onclick="setPlans('1')">1</button>
       <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
     </span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Brand:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
@@ -66,7 +67,7 @@
          gradient. Holds Read now, Continue reading (readers with history) and the
          edition's hero story link. The "new edition" notice sits on the cover and
          fades after a few seconds (body[data-newed="on"]). ── -->
-    <section class="hhero" aria-label="ಈ ವಾರದ ಸಂಚಿಕೆ">
+    <section class="hhero rload-content" aria-label="ಈ ವಾರದ ಸಂಚಿಕೆ">
       <a class="hhero-cover" id="hhero-cover" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆ ಓದಿ">
         <span class="hhero-art">
           <img id="hhero-img" src="img/cover.jpg" alt="ಡಿಸೆಂಬರ್ 17, 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" />
@@ -88,7 +89,7 @@
 
     <!-- ── Older editions — carousel on mobile, two-up list beside the hero on
          desktop. "ಪು. N" marks an edition the reader has started. ── -->
-    <section class="hshelf" id="hshelf" aria-labelledby="hshelf-h">
+    <section class="hshelf rload-content" id="hshelf" aria-labelledby="hshelf-h">
       <div class="hshelf-head">
         <h2 id="hshelf-h">ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು</h2>
         <button type="button" data-open-editions aria-haspopup="dialog" aria-expanded="false">ಎಲ್ಲಾ <span aria-hidden="true">›</span></button>
@@ -100,7 +101,7 @@
          an active subscriber (guest, registered, expired). One plan or two plans
          (body[data-plans]); plan names and prices are placeholders until business
          decides. ── -->
-    <section class="rpay hpay r-convert" aria-labelledby="hpay-h">
+    <section class="rpay hpay r-convert rload-content" aria-labelledby="hpay-h">
       <h2 class="rpay-title" id="hpay-h">ಸುಧಾ ಚಂದಾದಾರರಿಗೆ ಪ್ರತಿ ವಾರ ಕಥೆ, ಧಾರಾವಾಹಿ, ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು ಈಗ ಪ್ರೀಮಿಯಂನಲ್ಲಿ!</h2>
       <p class="rpay-lede" id="hpay-lede">ಒಂದು ಚಂದಾದಾರಿಕೆ → ಸುಧಾ ವಾರಪತ್ರಿಕೆಯ ಪ್ರತಿ ಸಂಚಿಕೆಗೆ ಅನಿಯಮಿತ ಪ್ರವೇಶ.</p>
       <ul class="rpay-benefits rpay-benefits--icons"><li class="rb-stories">ಎಲ್ಲಾ ಲೇಖನಗಳ ಪೂರ್ಣ ಓದು</li><li class="rb-epaper">ಹಿಂದಿನ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಇ-ಆವೃತ್ತಿ</li><li class="rb-adlite">ಜಾಹೀರಾತು - ಲೈಟ್ ಅನುಭವ</li></ul>
@@ -122,6 +123,16 @@
       <a class="rpay-all" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
       <p class="rpay-login">ಈಗಾಗಲೇ ಸದಸ್ಯರೇ? <a href="../signin/"><span>ಲಾಗಿನ್ ಮಾಡಿ</span></a></p>
     </section>
+
+    <!-- ── Loading: placeholders in the shape of the current edition and the older-editions shelf (they take the hero and shelf grid areas). ── -->
+    <div class="rskel-page hskel-hero" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <span class="rskel hskel-cover"></span>
+      <div class="hskel-copy"><span class="rskel rskel-line rskel-line--meta"></span><span class="rskel rskel-h"></span><span class="rskel hskel-btn"></span></div>
+    </div>
+    <div class="rskel-page hshelf" aria-hidden="true">
+      <span class="rskel rskel-h"></span>
+      <div class="hcarousel"><span class="hed"><span class="rskel hskel-cover"></span><span class="rskel rskel-line rskel-line--short"></span></span><span class="hed"><span class="rskel hskel-cover"></span><span class="rskel rskel-line rskel-line--short"></span></span><span class="hed"><span class="rskel hskel-cover"></span><span class="rskel rskel-line rskel-line--short"></span></span><span class="hed"><span class="rskel hskel-cover"></span><span class="rskel rskel-line rskel-line--short"></span></span><span class="hed"><span class="rskel hskel-cover"></span><span class="rskel rskel-line rskel-line--short"></span></span><span class="hed"><span class="rskel hskel-cover"></span><span class="rskel rskel-line rskel-line--short"></span></span></div>
+    </div>
 
   </main>
 

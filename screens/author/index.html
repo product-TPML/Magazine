@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="author.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="guest">
+<body data-load="ok" data-reader="guest">
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Author hub · ಶಶಿಕುಮಾರ್ ಸಿ.</strong>
     <span class="mockbar-tag">mock</span>
@@ -23,6 +23,7 @@
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
     </span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
@@ -35,10 +36,11 @@
   </div>
 
   <main class="pg">
-    <header class="pg-hd">
+    <header class="pg-hd rload-content">
       <h1 class="pg-title">ಶಶಿಕುಮಾರ್ ಸಿ.</h1>
       <p class="pg-sub">21 ಸಂಚಿಕೆಗಳಿಂದ 23 ಲೇಖನ</p>
     </header>
+    <div class="rload-content">
       <h2 class="rlist-h">ಡಿಸೆಂಬರ್ 17</h2>
       <div class="rlist rcards">
         <a class="rrow" href="../article-paywall/"><span class="rrow-ph rrow-fb"><span class="nandi" aria-hidden="true"></span></span><span class="rrow-copy"><strong>ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಹೊಸ ರೂಪ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">1 ನಿಮಿಷ</span></a>
@@ -125,6 +127,21 @@
       <div class="rlist rcards">
         <a class="rrow" href="../article-paywall/"><span class="rrow-ph rrow-fb"><span class="nandi" aria-hidden="true"></span></span><span class="rrow-copy"><strong>ಯುಎಸ್‌ಬಿ ಕಾಂಡೋಮ್ ಡೇಟಾ ಹರಿವು ನಿಯಂತ್ರಕ</strong><small>ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</small></span><span class="rrow-meta">2 ನಿಮಿಷ</span></a>
       </div>
+    </div>
+
+    <!-- Loading: a placeholder in the shape of the page (avatar, name and count, then article cards). -->
+    <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <div class="auskel-hd"><span class="rskel auskel-avatar"></span><div class="auskel-copy"><span class="rskel rskel-h"></span><span class="rskel rskel-line rskel-line--meta"></span></div></div>
+      <div class="rskel-cards">
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+      </div>
+    </div>
+
     <aside class="pg-note">
       <span>ಈ ಲೇಖನಗಳು ಮುದ್ರಿತ ಸಂಚಿಕೆಗಳಲ್ಲಿ — ಪುಟ ತಿರುಗಿಸಿ ಓದಲು ಇ-ಮ್ಯಾಗಜಿನ್ ನೋಡಿ</span>
       <a href="../home/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
@@ -166,6 +183,11 @@
     function setReader(which) {
       document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === which));
       document.body.setAttribute('data-reader', which);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));

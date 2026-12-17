@@ -6,6 +6,9 @@
 .pg-hd { margin: 8px 0 4px; }
 .pg-title { margin: 0 0 4px; font-family: var(--headline); font-size: 22px; font-weight: 600; color: var(--ink); }
 .pg-sub { margin: 0; font-size: 14.5px; color: var(--muted); }
+.auskel-hd { display: flex; align-items: center; gap: 14px; margin: 8px 0 4px; }
+.auskel-avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; }
+.auskel-copy { display: grid; flex: 1; gap: 10px; }
 .pg-note {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px;
   margin-top: 28px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--tint);

@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="section.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="guest">
+<body data-load="ok" data-reader="guest">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -25,6 +25,7 @@
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
     </span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
@@ -42,12 +43,12 @@
         <a href="../home/">ಮುಖಪುಟ</a><a href="../sections/">ವಿಭಾಗಗಳು</a><span aria-current="page">ಸಮಾಜ</span>
       </nav>
 
-      <header class="sec-hd">
+      <header class="sec-hd rload-content">
         <h1 class="sec-title">ಸಮಾಜ</h1>
         <p class="sec-sub">21 ಸಂಚಿಕೆಗಳಿಂದ 163 ಲೇಖನಗಳು</p>
       </header>
       <!-- ಸಂಪಾದಕರ ಆಯ್ಕೆ — editor's choice, as reader list rows. -->
-      <section class="sec-block">
+      <section class="sec-block rload-content">
         <h2 class="rlist-h">ಸಂಪಾದಕರ ಆಯ್ಕೆ</h2>
         <div class="rlist rcards">
           <a class="rrow" href="../article-paywall/"><span class="rrow-ph" style="background-image:url('img/s_0_0.jpg')"><img class="rrow-thumb" src="img/s_0_0.jpg" alt="" loading="lazy" /></span><span class="rrow-copy"><strong>ಆಶಾ: ‘ಸಮಸ್ತ’ವೂ ಒಳಿತಾಗಲಿ</strong><small>ರಶ್ಮಿ ಎಸ್‌ · ಡಿಸೆಂಬರ್ 10 · 2 ನಿಮಿಷ</small></span></a>
@@ -56,7 +57,7 @@
         </div>
       </section>
 
-      <section class="sec-block">
+      <section class="sec-block rload-content">
         <h2 class="rlist-h">ಸಂಚಿಕೆವಾರು</h2>
         <div class="sissues" id="secgrid">
       <section class="sissue rcards" data-issue="0">
@@ -260,6 +261,19 @@
         <button class="loadmore-btn sissue-more-btn" type="button" id="secmore" hidden>ಹಿಂದಿನ ಸಂಚಿಕೆಗಳಿಂದ ಇನ್ನಷ್ಟು</button>
       </section>
 
+      <!-- Loading: a placeholder in the shape of the hub (title and count, then article cards). -->
+      <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <span class="rskel rskel-h"></span><span class="rskel rskel-line rskel-line--meta"></span>
+      <div class="rskel-cards">
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+      </div>
+      </div>
+
       <aside class="sec-promo">
         <div class="sec-promo-txt">
           <span class="sec-promo-h">ಈ ಲೇಖನಗಳು ಮುದ್ರಿತ ಸಂಚಿಕೆಗಳಲ್ಲಿ</span>
@@ -315,6 +329,11 @@
     function setReader(which) {
       document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === which));
       document.body.setAttribute('data-reader', which);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));

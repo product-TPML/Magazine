@@ -15,10 +15,11 @@
   <link rel="stylesheet" href="search.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-auth="anon" data-nav="search">
+<body data-load="ok" data-auth="anon" data-nav="search">
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Search · ಹುಡುಕಾಟ</strong>
     <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group"><span class="lbl">Load</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Theme</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
@@ -93,7 +94,7 @@
           </div>
         </div>
 
-        <div id="sb-panel">
+        <div id="sb-panel" class="rload-content">
           <p class="sb-count" id="sb-count" role="status">ಹುಡುಕಲಾಗುತ್ತಿದೆ…</p>
 
           <section class="sb-sec" aria-label="ಸಂಚಿಕೆಗಳು">
@@ -112,6 +113,18 @@
             </div>
           </section>
           <div class="sb-more-wrap"><button class="btn btn--ghost sb-more" type="button">ಇನ್ನಷ್ಟು ಫಲಿತಾಂಶ</button></div>
+        </div>
+
+        <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+          <span class="rskel rskel-line rskel-line--meta"></span>
+          <div class="rskel-cards">
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+          </div>
         </div>
       </div>
 
@@ -139,7 +152,7 @@
           </div>
         </div>
 
-        <div id="sb-panel">
+        <div id="sb-panel" class="rload-content">
           <p class="sb-count">47 ಫಲಿತಾಂಶ</p>
           <section class="sb-sec" aria-label="ಲೇಖನಗಳು">
             <h2 class="rlist-h">ಲೇಖನಗಳು</h2>
@@ -150,6 +163,15 @@
             </div>
           </section>
           <div class="sb-more-wrap"><button class="btn btn--ghost sb-more" type="button">ಇನ್ನಷ್ಟು ಫಲಿತಾಂಶ</button></div>
+        </div>
+
+        <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+          <span class="rskel rskel-line rskel-line--meta"></span>
+          <div class="rskel-cards">
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+            <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+          </div>
         </div>
       </div>
 
@@ -173,6 +195,11 @@
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setAuth(mode) {
       document.querySelectorAll('.mockbar [data-auth]').forEach((b) => b.classList.toggle('on', b.dataset.auth === mode));

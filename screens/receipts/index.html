@@ -15,11 +15,12 @@
   <link rel="stylesheet" href="receipts.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-state="has">
+<body data-load="ok" data-state="has">
 
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Receipts · /[pub]/account/receipts</strong>
     <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Title:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
@@ -47,6 +48,7 @@
     <div class="rc-back"><a href="../account/">← ನನ್ನ ಖಾತೆ</a></div>
     <h1 class="rc-h1">ರಸೀದಿಗಳು</h1>
 
+    <div class="rload-content">
     <!-- Subscriber with a purchase history (the account is ONE identity across
          both titles, so every receipt shows regardless of the Title toggle). -->
     <div class="rc-full">
@@ -80,6 +82,15 @@
       </span>
       <p>ನಿಮ್ಮ ರಸೀದಿಗಳು ಖಾಸಗಿ. ನೋಡಲು ಪ್ರವೇಶಿಸಿ.</p>
       <a class="rc-empty-cta" href="../signin/">ಪ್ರವೇಶಿಸಿ</a>
+    </div>
+    </div>
+    <!-- Loading: a placeholder in the shape of the list (a line and a meta line per receipt). -->
+    <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <div class="rcskel-list">
+        <div class="rcskel-row"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--meta"></span></div>
+        <div class="rcskel-row"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--meta"></span></div>
+        <div class="rcskel-row"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--meta"></span></div>
+      </div>
     </div>
   </main>
 
@@ -121,6 +132,11 @@
     function setPub(pub) {
       document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
       document.documentElement.setAttribute('data-pub', pub);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setState(state) {
       document.querySelectorAll('.mockbar [data-state]').forEach((b) => b.classList.toggle('on', b.dataset.state === state));

@@ -15,12 +15,13 @@
   <link rel="stylesheet" href="../account/account.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="sub" data-auth="sub">
+<body data-load="ok" data-reader="sub" data-auth="sub">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Saved articles · placeholder</strong>
     <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Title:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
@@ -40,8 +41,8 @@
 
   <!-- PLACEHOLDER: the saved-articles page will be designed later. -->
   <main class="acct">
-    <h1 class="acct-h1">ಉಳಿಸಿದ ಲೇಖನಗಳು</h1>
-    <section class="acct-todo" aria-labelledby="acct-todo-h">
+    <h1 class="acct-h1 rload-content">ಉಳಿಸಿದ ಲೇಖನಗಳು</h1>
+    <section class="acct-todo rload-content" aria-labelledby="acct-todo-h">
       <h2 class="acct-todo-h" id="acct-todo-h">ಈ ಪುಟದ ವಿನ್ಯಾಸ ಬರಲಿದೆ</h2>
       <p class="acct-todo-p">ನೀವು ಉಳಿಸಿದ ಲೇಖನಗಳ ಪುಟವನ್ನು ನಂತರ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗುವುದು.</p>
       <p class="acct-todo-note" lang="en">Placeholder. The saved-articles page will be designed later.</p>
@@ -49,6 +50,17 @@
         <a class="btn btn--ghost" href="../home/">ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</a>
       </nav>
     </section>
+    <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <span class="rskel rskel-h"></span>
+      <div class="rskel-cards">
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+      </div>
+    </div>
   </main>
 
   <footer class="foot">
@@ -89,6 +101,11 @@
     function setPub(pub) {
       document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
       document.documentElement.setAttribute('data-pub', pub);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));

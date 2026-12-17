@@ -17,7 +17,7 @@
      "after" = pages after the index page. Access then depends on the reader:
      guest → registration wall · registered/expired → low-resolution page + prompt
      · subscriber → high-resolution page. -->
-<body class="has-rbar" data-reader="guest" data-page="after" data-reads="0" data-plans="2" data-layout="double" data-lowres="open" data-spread="off" data-free="index" data-mixed="0" data-zoomed="0" data-views data-long="0">
+<body data-load="ok" class="has-rbar" data-reader="guest" data-page="after" data-reads="0" data-plans="2" data-layout="double" data-lowres="open" data-spread="off" data-free="index" data-mixed="0" data-zoomed="0" data-views data-long="0">
 
   <!-- ===================================================================== -->
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
@@ -48,6 +48,7 @@
       <button data-plans="1" onclick="setPlans('1')">1</button>
       <button data-plans="2" class="on" onclick="setPlans('2')">2</button>
     </span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Brand:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
@@ -70,7 +71,7 @@
 
       <!-- Real page images, rendered by mock.js from shared/editions (see shared/edition-data.js).
            .mv-gate (guest wall) sits in the spread, after the leaves. -->
-      <div class="mv-spread" id="mv-spread">
+      <div class="mv-spread rload-content" id="mv-spread">
         <!-- GUEST: registration wall over the blurred page. -->
         <div class="mv-gate r-anon">
           <section class="rpay rwall rfold" aria-labelledby="rwall-title">
@@ -109,6 +110,9 @@
           </section>
         </div>
       </div>
+
+      <!-- Loading: a page-sized placeholder where the page shows. -->
+      <div class="rskel-page mv-skel" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span><span class="rskel mv-skel-page"></span></div>
 
       <button class="mv-nav mv-prev" type="button" aria-label="ಹಿಂದಿನ ಪುಟ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <button class="mv-nav mv-next" type="button" aria-label="ಮುಂದಿನ ಪುಟ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -168,7 +172,18 @@
         <button class="mv-tab" type="button" role="tab" id="ctab-order" data-tab="order" aria-controls="contents-body" aria-selected="true">ಪುಟ ಕ್ರಮ</button>
         <button class="mv-tab" type="button" role="tab" id="ctab-section" data-tab="section" aria-controls="contents-body" aria-selected="false" tabindex="-1">ವಿಭಾಗಗಳು</button>
       </div>
-      <div class="rmenu-body" id="contents-body" role="tabpanel" aria-labelledby="ctab-order"></div>
+      <div class="rmenu-body rload-content" id="contents-body" role="tabpanel" aria-labelledby="ctab-order"></div>
+      <!-- Loading: the contents list as article cards. -->
+      <div class="rmenu-body rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+        <div class="rskel-cards">
+          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+          <div class="rskel-card"><span class="rskel rskel-ph"></span><span class="rskel-card-copy"><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span><span class="rskel rskel-line rskel-line--meta"></span></span></div>
+        </div>
+      </div>
     </div>
   </div>
 

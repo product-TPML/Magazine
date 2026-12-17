@@ -417,6 +417,20 @@ body[data-reader="sub"]    .r-meter   { display: none; }
   background-image: linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 25%, color-mix(in srgb, var(--line) 18%, transparent) 50%, color-mix(in srgb, var(--line) 55%, transparent) 75%);
 }
 @keyframes rskel-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+/* Skeleton pieces each screen builds its loading state from (body[data-load="loading"] shows .rskel-page, hides .rload-content). */
+.rskel-page { display: none; }
+body[data-load="loading"] .rskel-page { display: grid; gap: 12px; align-content: start; }
+body[data-load="loading"] .rload-content { display: none; }
+.rskel-h { height: 22px; width: 40%; }
+.rskel-line { height: 14px; width: 100%; }
+.rskel-line--short { width: 60%; }
+.rskel-line--meta { height: 11px; width: 45%; }
+/* Article card in the shape of .rcards > .rrow: 40% photo slot, two title lines, a meta line. */
+.rskel-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.rskel-cards > :not(.rskel-card) { grid-column: 1 / -1; }
+.rskel-card { display: grid; grid-template-columns: 40% minmax(0, 1fr); column-gap: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
+.rskel-card > .rskel-ph { aspect-ratio: 4 / 3; border-radius: 0; }
+.rskel-card-copy { display: grid; align-content: start; gap: 8px; padding: 12px 12px 12px 0; }
 
 /* Short status message (e.g. "link copied"): bottom centre, above the bottom bar and the subscribe pill. */
 .rtoast {

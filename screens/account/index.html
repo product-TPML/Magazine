@@ -15,12 +15,13 @@
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body data-reader="sub" data-auth="sub">
+<body data-load="ok" data-reader="sub" data-auth="sub">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Account · /[pub]/account</strong>
     <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group"><span class="lbl">Load:</span><button data-load="ok" class="on" onclick="setLoad('ok')">Loaded</button><button data-load="loading" onclick="setLoad('loading')">Loading</button></span>
     <span class="mockbar-group">
       <span class="lbl">Title:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
@@ -42,8 +43,8 @@
        profile page design for the most part. To be designed later (see the product
        team's checklist). The previous dashboard mock is in git history. -->
   <main class="acct">
-    <h1 class="acct-h1">ನನ್ನ ಖಾತೆ</h1>
-    <section class="acct-todo" aria-labelledby="acct-todo-h">
+    <h1 class="acct-h1 rload-content">ನನ್ನ ಖಾತೆ</h1>
+    <section class="acct-todo rload-content" aria-labelledby="acct-todo-h">
       <h2 class="acct-todo-h" id="acct-todo-h">ಈ ಪುಟದ ವಿನ್ಯಾಸ ಬರಲಿದೆ</h2>
       <p class="acct-todo-p">ಪ್ರೊಫೈಲ್ ಪುಟವು ಹೆಚ್ಚಿನ ಮಟ್ಟಿಗೆ ಪ್ರಜಾವಾಣಿ ಮತ್ತು ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಪ್ರೊಫೈಲ್ ಪುಟಗಳ ವಿನ್ಯಾಸವನ್ನೇ ಅನುಸರಿಸುತ್ತದೆ.</p>
       <p class="acct-todo-note" lang="en">Placeholder. The profile page will match the Prajavani (PV) and Deccan Herald (DH) profile page design for the most part; it will be designed later. It will cover subscription status and renewal, saved articles, purchased editions, sign-in and devices, receipts and privacy.</p>
@@ -52,6 +53,11 @@
         <a class="btn btn--ghost" href="../privacy/">ಗೌಪ್ಯತೆ</a>
       </nav>
     </section>
+    <div class="rskel-page" role="status" aria-live="polite"><span class="sr-only">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span>
+      <span class="rskel rskel-h"></span>
+      <div class="acskel-panel"><span class="rskel rskel-line rskel-line--meta"></span><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span></div>
+      <div class="acskel-panel"><span class="rskel rskel-line rskel-line--meta"></span><span class="rskel rskel-line"></span><span class="rskel rskel-line rskel-line--short"></span></div>
+    </div>
   </main>
 
   <footer class="foot">
@@ -92,6 +98,11 @@
     function setPub(pub) {
       document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
       document.documentElement.setAttribute('data-pub', pub);
+    }
+    // Load state: body[data-load] = ok (content) · loading (placeholder). The Mockbar "Load" switch shows each.
+    function setLoad(state) {
+      document.body.dataset.load = state;
+      document.querySelectorAll('.mockbar [data-load]').forEach((b) => b.classList.toggle('on', b.dataset.load === state));
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
