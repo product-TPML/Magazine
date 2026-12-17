@@ -355,6 +355,49 @@
     });
   }
 
+  // MOCK-ONLY: the Mockbar's sign-in state carries across screens for the visit (sessionStorage
+  // vs-mock-reader, the key the story page and its ?r= already use; ?r= works on any screen). Screens
+  // name their options differently and offer different subsets, so each shows its nearest one.
+  // Stored values are the story page's: guest (signed out) · reg-left · reg-spent · sub · lapsed.
+  var READER_KEY = 'vs-mock-reader';
+  var READER_VALS = ['guest', 'reg-left', 'reg-spent', 'sub', 'lapsed'];
+  function readerOptions(saved, attr) {
+    var out = saved === 'guest', sub = saved === 'sub', lapsed = saved === 'lapsed';
+    if (attr === 'reader') return out ? ['guest'] : sub ? ['sub'] : lapsed ? ['lapsed', 'guest'] : ['reg', 'guest'];
+    if (attr === 'auth') return out ? ['anon'] : sub ? ['sub'] : ['guest', 'sub'];
+    return out ? ['guest'] : ['signed'];  // account (checkout)
+  }
+  function readerFromScreen(attr, v) {
+    if (attr === 'reader') return v === 'reg' ? 'reg-left' : v;
+    if (attr === 'auth') return v === 'anon' ? 'guest' : v === 'guest' ? 'reg-left' : 'sub';
+    return v === 'guest' ? 'guest' : 'reg-left';
+  }
+  function readerState() {
+    var q = new URLSearchParams(location.search).get('r');
+    try {
+      if (READER_VALS.indexOf(q) > -1) sessionStorage.setItem(READER_KEY, q);
+      return sessionStorage.getItem(READER_KEY);
+    } catch (e) { return null; }
+  }
+  function syncReader() {
+    var attr = ['reader', 'auth', 'account'].filter(function (a) { return document.querySelector('.mockbar [data-' + a + ']'); })[0];
+    if (!attr) return;  // the story page (data-r) handles its own
+    var saved = readerState();
+    if (saved) {
+      var btn = readerOptions(saved, attr).map(function (v) { return document.querySelector('.mockbar [data-' + attr + '="' + v + '"]'); }).filter(Boolean)[0];
+      if (btn && !btn.classList.contains('on')) btn.click();
+    }
+    // A pick here is remembered, unless it is just this screen's nearest form of what is already saved
+    // (a Registered reader shown as Guest on a two-option screen stays Registered).
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.mockbar [data-' + attr + ']');
+      if (!b) return;
+      var cur = readerState(), v = b.dataset[attr];
+      if (cur && readerOptions(cur, attr).filter(function (o) { return document.querySelector('.mockbar [data-' + attr + '="' + o + '"]'); })[0] === v) return;
+      try { sessionStorage.setItem(READER_KEY, readerFromScreen(attr, v)); sessionStorage.removeItem('vs-meter-closed'); } catch (er) {}
+    });
+  }
+
   // Offline banner (as in the reader): shown while the browser reports no
   // connection. MOCK-ONLY: the Mockbar "Offline" switch or ?offline=1 previews it.
   function offlineBanner() {
@@ -362,7 +405,9 @@
     el.className = 'roffline'; el.setAttribute('role', 'status'); el.hidden = true;
     el.textContent = 'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ';
     document.body.appendChild(el);
+    // The Mockbar switch is remembered for the visit (sessionStorage vs-mock-offline), so it carries across screens.
     var forced = new URLSearchParams(location.search).get('offline') === '1';
+    try { forced = forced || sessionStorage.getItem('vs-mock-offline') === '1'; } catch (e) {}
     function sync() { el.hidden = !(forced || !navigator.onLine); }
     addEventListener('online', sync); addEventListener('offline', sync); sync();
     var bar = document.querySelector('.mockbar');
@@ -371,7 +416,7 @@
     g.innerHTML = '<span class="lbl">Offline</span><button type="button" data-off="0">Off</button><button type="button" data-off="1">On</button>';
     var before = bar.querySelector(':scope > a'); bar.insertBefore(g, before || null);
     function mark() { g.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', (b.dataset.off === '1') === forced); }); }
-    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; forced = b.dataset.off === '1'; sync(); mark(); });
+    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; forced = b.dataset.off === '1'; try { if (forced) sessionStorage.setItem('vs-mock-offline', '1'); else sessionStorage.removeItem('vs-mock-offline'); } catch (er) {} sync(); mark(); });
     mark();
   }
 
@@ -399,7 +444,7 @@
     toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
   };
 
-  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); favicon(); }
+  function init() { build(); applyQuery(); dragMockbar(); offlineBanner(); favicon(); syncReader(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
