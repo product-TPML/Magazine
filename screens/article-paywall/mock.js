@@ -8,11 +8,15 @@ function mark(attr, value) {
 }
 
 // guest · reg (meter: left | spent) · sub · lapsed (expired = non-subscriber rules).
-function setReader(which, meter) {
-  mark('r', meter ? which + '-' + meter : which);
+// The pick is remembered for the visit (sessionStorage) so it survives a reload or the next story; ?r=reg-left etc. sets it.
+// Picking "free left" shows the notice again even if it was closed.
+function setReader(which, meter, fromLoad) {
+  const key = meter ? which + '-' + meter : which;
+  mark('r', key);
   document.body.dataset.reader = which;
   document.body.dataset.meter = meter || 'left';
-  if (which === 'reg' && (meter || 'left') === 'left' && window.runMeter) window.runMeter();
+  try { sessionStorage.setItem('vs-mock-reader', key); } catch (e) {}
+  if (which === 'reg' && (meter || 'left') === 'left' && window.runMeter) window.runMeter(!fromLoad);
   if (window.syncSub) window.syncSub();
 }
 
@@ -278,7 +282,10 @@ const GALLERY = { photos: [] };
   track.style.setProperty('--from', Math.min(100, (left + 1) / total * 100) + '%');
   track.style.setProperty('--to', left / total * 100 + '%');
   try { if (sessionStorage.getItem('vs-meter-closed')) box.hidden = true; } catch (e) {}
-  const run = () => { box.classList.remove('is-run'); void box.offsetWidth; requestAnimationFrame(() => box.classList.add('is-run')); };
+  const run = (reopen) => {
+    if (reopen) { box.hidden = false; try { sessionStorage.removeItem('vs-meter-closed'); } catch (e) {} }
+    box.classList.remove('is-run'); void box.offsetWidth; requestAnimationFrame(() => box.classList.add('is-run'));
+  };
   run();
   window.runMeter = run; // mock: replay when the reader state switches to "free left"
   box.querySelector('.ameter-x').addEventListener('click', () => {
@@ -568,4 +575,11 @@ function startArticle(idFromUrl) {
   }).catch((e) => { if (token === startToken) { console.warn('Article failed to load (open the mocks through a local server):', e); showArticleError(page); } });
 }
 
+// Mock reader state: ?r= first, else the pick remembered for this visit, else guest.
+(function () {
+  let r = new URLSearchParams(location.search).get('r');
+  if (!r) try { r = sessionStorage.getItem('vs-mock-reader'); } catch (e) {}
+  const m = /^(guest|reg|sub|lapsed)(?:-(left|spent))?$/.exec(r || '');
+  if (m) setReader(m[1], m[2], true);
+})();
 startArticle(new URLSearchParams(location.search).get('id'));
