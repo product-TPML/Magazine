@@ -246,14 +246,12 @@
 
   <!-- Subscribe bar: gold pill above the bottom bar (the reader's sticky subscribe). -->
   <!-- Free articles left (registered reader on the meter, with articles left): covers the bottom bar exactly (same
-       position and size), in the brand fill. The bar under the count runs down from the share left before this story
+       position and size) and looks like it. The thin line along its top runs down from the share left before this story
        to the share left now. Counts come from the meter (MOCK: 3 of 5). Closing it shows the bottom bar for this visit. -->
   <aside class="ameter" id="ameter" aria-label="ಉಚಿತ ಲೇಖನಗಳು">
-    <div class="ameter-info">
-      <p class="ameter-txt" id="ameter-n">ಈ ತಿಂಗಳು ಇನ್ನು 3 ಉಚಿತ ಲೇಖನಗಳು</p>
-      <div class="ameter-track" role="progressbar" aria-label="ಉಳಿದ ಉಚಿತ ಲೇಖನಗಳು" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><span class="ameter-fill"></span></div>
-    </div>
-    <a class="ameter-cta" href="../subscribe-sumy/"><i class="nandi" aria-hidden="true"></i>ಚಂದಾದಾರರಾಗಿ</a>
+    <div class="ameter-track" role="progressbar" aria-label="ಉಳಿದ ಉಚಿತ ಲೇಖನಗಳು" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><span class="ameter-fill"></span></div>
+    <p class="ameter-txt"><strong id="ameter-n">ಇನ್ನು 3 ಉಚಿತ ಲೇಖನಗಳು</strong><small id="ameter-of">ಈ ತಿಂಗಳ 5ರಲ್ಲಿ</small></p>
+    <a class="ameter-cta" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
     <button class="ameter-x" type="button" aria-label="ಮುಚ್ಚಿ"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </aside>
   <a class="asub" id="asub" href="../subscribe-sumy/"><i class="nandi" aria-hidden="true"></i><span>ಚಂದಾದಾರರಾಗಿ</span></a>
