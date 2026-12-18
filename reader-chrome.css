@@ -174,16 +174,19 @@ body[data-header="story"] { --rhead-h: 57px; } /* 48px row + 2×4px padding + 1p
   background: linear-gradient(132deg, var(--bar-deep) 37.64%, var(--bar) 91.6%);
   box-shadow: 0 0 8px rgba(0,0,0,.25);
 }
-/* Nandi watermark in the lower right of every paywall card (reader's
-   .paywall-watermark); content sits above it. */
+/* Nandi watermark on the right of every paywall card (reader's .paywall-watermark), in the card's bottom half:
+   its top at the middle. Content sits above it. */
 .rpay::after {
-  content: ""; position: absolute; right: 0; bottom: 96px; z-index: 0; width: 225px; max-width: 58%;
+  content: ""; position: absolute; top: 50%; right: 0; z-index: 0; width: 225px; max-width: 58%;
   aspect-ratio: 225 / 162; pointer-events: none;
   background: url("shared/img/pv-nandi-watermark.svg") center / contain no-repeat;
 }
 .rpay > *, .rpay-col > * { position: relative; z-index: 1; }
 /* Column wrappers in the walls (.rfold): no box of their own except on desktop (two columns, below). */
 .rpay-col { display: contents; }
+/* Walls, as on Prajavani's paywall: on phones and tablets the mark runs off the right edge; on desktop it sits
+   whole, larger, in the middle of the right side (below). */
+.rfold::after { right: -88px; max-width: none; }
 .rpay-chip {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
   background: rgba(255,255,255,.14); color: #FFFFFF; font-family: var(--display); font-size: 12px; font-weight: 600;
@@ -202,18 +205,12 @@ body[data-header="story"] { --rhead-h: 57px; } /* 48px row + 2×4px padding + 1p
 .rpay-benefits--icons .rb-adlite::before { background-image: url("shared/img/icon-ad-lite.svg"); }
 .rpay-plans { display: grid; gap: 10px; }
 body[data-plans="1"] .rplan--second { display: none; }
-.rplan { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-sm); background: rgba(255,255,255,.08); border: 1px solid rgba(255,211,77,.45); position: relative; }
-/* Badge sits on the card's top border, so both cards' details line up. */
-.rplan-badge {
-  position: absolute; top: 0; left: 12px; transform: translateY(-50%);
-  display: none; align-items: center; padding: 1px 10px; border-radius: 999px; line-height: 1.3; /* not the 1.75 body line height */
-  background: linear-gradient(180deg, var(--cta-gold-from), var(--cta-gold-to)); color: var(--cta-gold-ink);
-  font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+/* Plan cards: a light tint over a mostly solid base of the card's dark colour, so the Nandi watermark barely shows through. */
+/* All plans look alike: no best-value badge or highlight (product decision 2026-12-18). */
+.rplan {
+  display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-sm); border: 1px solid rgba(255,211,77,.45); position: relative;
+  background: linear-gradient(rgba(255,255,255,.08), rgba(255,255,255,.08)), color-mix(in srgb, var(--bar-deep) 85%, transparent);
 }
-/* With more than one plan, the first is highlighted as the best value. */
-body:not([data-plans="1"]) .rplan-badge { display: inline-flex; }
-body:not([data-plans="1"]) .rpay-plans { padding-top: 8px; }
-body:not([data-plans="1"]) .rplan--best { border: 2px solid var(--cta-gold-text); background: rgba(255,255,255,.13); }
 .rplan-name { font-family: var(--display); font-size: 14.5px; font-weight: 600; }
 .rplan-price { font-family: var(--sans); font-size: 20px; font-weight: 600; }
 .rplan-price small { font-size: 13px; font-weight: 400; opacity: .85; }
@@ -377,14 +374,17 @@ body[data-reader="sub"]    .r-meter   { display: none; }
   .rfold .rplan-name { grid-column: 1; font-size: 14px; white-space: nowrap; }
   .rfold .rplan-price { grid-column: 1; font-size: 17px; white-space: nowrap; }
   .rfold .rplan-note { grid-column: 1; }
-  .rfold .rplan-cta { grid-column: 2; grid-row: 1 / span 3; margin: 0; min-height: 44px; padding: 0 14px; font-size: 14px; }
-  .rfold .rplan-cta::before { display: none; }
+  .rfold .rplan-cta { grid-column: 2; grid-row: 1 / span 3; gap: 6px; margin: 0; min-height: 44px; padding: 0 12px; font-size: 14px; }
+  .rfold .rplan-cta::before { width: 16px; height: 16px; }
   .rfold .rplan-cta-x { display: none; }
 }
+/* Smallest phones: no room for the mark beside the plan's price. */
+@media (max-width: 359px) { .rfold .rplan-cta::before { display: none; } }
 /* ── Walls fit one screen on desktop: registration | ಅಥವಾ | plans, in two columns ── */
 @media (min-width: 1024px) {
   .rfold { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 28px; }
   .rfold:not(:has(> .rpay-or)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rfold::after { right: 24px; width: 300px; transform: translateY(-50%); } /* larger, centred on the right side */
   .rfold .rpay-col { display: flex; flex-direction: column; gap: 12px; }
   .rfold .rpay-or { flex-direction: column; align-self: stretch; margin: 0; }
   .rfold .rpay-or::before, .rfold .rpay-or::after { width: 1px; height: auto; }
@@ -466,7 +466,7 @@ body.has-rbar .rtoast { bottom: calc(var(--rbar-h) + 72px + env(safe-area-inset-
 .foot-logo { height: 40px; width: auto; display: block; }
 .foot-blurb { font-family: var(--serif); font-size: 15px; line-height: 1.6; margin: 0; max-width: 34ch; opacity: .92; }
 .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
-.foot-h { font-family: var(--sans); font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.foot-h { font-family: var(--sans); font-size: 15px; font-weight: 700; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
 .foot-link { font-size: 14px; opacity: .9; color: inherit; text-decoration: none; }
 .foot-link:hover { color: var(--gold); opacity: 1; }
 .foot-legal { border-top: 1px solid rgba(255,255,255,.14); }

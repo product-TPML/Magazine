@@ -19,7 +19,7 @@
 body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 @media (prefers-reduced-motion: reduce) { .aprog { transition: none; } }
 
-.afeed { --feed-pad: 32px; padding: 0 var(--feed-pad) 32px; container-type: inline-size; overflow-x: clip; }
+.afeed { --feed-pad: 32px; padding: 0 var(--feed-pad); container-type: inline-size; overflow-x: clip; }
 /* Space under the header as in the reader (16-32px), less the 2px progress rail that sits in the flow here. */
 .astory { --astory-top: calc(clamp(16px, 3vw, 32px) - 2px); max-width: 672px; margin: 0 auto; padding-top: var(--astory-top); font-size: 18px; }
 
@@ -32,8 +32,9 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 .ahead { position: sticky; top: min(0px, 100dvh - var(--ahead-h, 0px)); z-index: 0; margin: 0; }
 .acurtain {
   position: relative; z-index: 1; padding-top: 24px; background: var(--surface);
-  /* Full width without covering the header: the page colour reaches the screen sides only (border-image outset). */
-  border-image: linear-gradient(var(--surface), var(--surface)) fill 0 / 0 / 0 100vmax;
+  /* Full width without covering the header: the page colour reaches the screen sides only (border-image outset),
+     and 1px past the bottom, so the stuck header's photo border can't peek out under the story's end (fractional-pixel screens). */
+  border-image: linear-gradient(var(--surface), var(--surface)) fill 0 / 0 / 0 100vmax 1px;
 }
 /* Soft shadow along the story's top edge, full width (.afeed clips it at the screen sides). */
 .acurtain::before { content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: 100%; height: 16px; background: linear-gradient(to top, rgba(0,0,0,.12), transparent); pointer-events: none; }
