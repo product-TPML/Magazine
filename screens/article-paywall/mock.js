@@ -244,10 +244,13 @@ const GALLERY = { photos: [] };
 })();
 
 // ── Bars: hide on scroll down, back on scroll up (reader: app.js #article-scroll) ──
-// Back within 32px of the top, within 160px of the bottom, on a tap in the text, or when a control gets focus.
+// They stay while the story (.acurtain) is still sliding up over the story header: hiding starts only once the
+// story's top edge reaches the bottom of the header bar, as if the story pushes it out.
+// Back within 160px of the bottom, or when a bar's control gets keyboard focus; not on a tap (product decision 2026-12-18).
 // Moves under 8px are ignored (toggling the bars nudges the scroll position). Also drives the progress bar.
 (function () {
-  const bar = document.querySelector('.aprog span'), feed = document.querySelector('.afeed'), body = document.getElementById('a-body');
+  const bar = document.querySelector('.aprog span'), body = document.getElementById('a-body');
+  const curtain = document.querySelector('.acurtain');
   let last = 0;
   const setChrome = (visible) => document.body.classList.toggle('chrome-hidden', !visible);
   function onScroll() {
@@ -259,11 +262,12 @@ const GALLERY = { photos: [] };
     if (Math.abs(y - last) < 8) return;
     const up = y < last;
     last = y;
-    setChrome(y < 32 || max - y < 160 || up);
+    const head = document.querySelector('.rhead'); // added by reader-chrome.js after this script runs
+    const pushed = curtain.getBoundingClientRect().top <= (head ? head.offsetHeight : 0);
+    setChrome(!pushed || max - y < 160 || up);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
-  document.querySelector('.afeed').addEventListener('click', () => setChrome(true));
   document.addEventListener('focusin', (e) => { if (e.target.closest('.rhead, .rbar')) setChrome(true); });
   window.syncProgress = onScroll;
 })();
