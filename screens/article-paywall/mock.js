@@ -331,29 +331,41 @@ let startToken = 0;
   mark('pub', document.documentElement.dataset.pub);
 })();
 
-// First ~100 words stay in the visible preview, the rest goes behind the wall.
-// A long first paragraph is split at the word limit (plain text only) so the
-// preview never shows more than ~100 words; unlocked, the two halves read as one.
+// Preview: the text up to the end of the line holding the 100th word; the next line onwards goes behind the wall.
+// The paragraph holding the 100th word goes into the preview whole, marked with that word's number in it (cut);
+// behind a wall fitPreview cuts it after that word's line. Unlocked, it reads as one paragraph.
 function splitPreview(paras) {
-  const prev = [], rest = [];
-  let n = 0, i = 0;
+  const prev = [];
+  let n = 0, i = 0, cut = 0;
   for (; i < paras.length && n < 100; i++) {
-    if (paras[i].startsWith('<figure')) { prev.push(paras[i]); continue; } // an inline photo adds no words
-    const p = paras[i], w = wordCount(p);
-    if (n + w <= 100) { prev.push(p); n += w; continue; }
-    const m = p.match(/^<p>([^<]*)<\/p>$/);
-    if (m) {
-      const ws = m[1].split(/(\s+)/), take = 100 - n;
-      let seen = 0, cut = 0;
-      for (; cut < ws.length; cut++) { if (ws[cut].trim()) seen++; if (seen === take) { cut++; break; } }
-      prev.push('<p class="ahalf">' + ws.slice(0, cut).join('') + '</p>');
-      const tail = ws.slice(cut).join('').trim();
-      if (tail) rest.push('<p class="acont">' + tail + '</p>');
-    } else if (!prev.length) prev.push(p);
-    else rest.push(p);
-    i++; break;
+    prev.push(paras[i]);
+    if (paras[i].startsWith('<figure')) continue; // an inline photo adds no words
+    const w = wordCount(paras[i]);
+    if (n + w > 100) { cut = 100 - n; i++; break; }
+    n += w;
   }
-  return { prev, rest: rest.concat(paras.slice(i)) };
+  return { prev, rest: paras.slice(i), cut };
+}
+
+// Behind a wall: the last preview paragraph ends with the line holding the 100th word (--cut-h, its height from the
+// top of the paragraph to the bottom of that line). Measured in place (the cut does not move the text) and again
+// whenever the width, text size, font or reader state changes.
+function fitPreview() {
+  const p = document.querySelector('#a-preview [data-cut]');
+  if (!p) return;
+  let left = Number(p.dataset.cut), word = null;
+  const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  for (let t; !word && (t = walk.nextNode());) {
+    for (const m of t.data.matchAll(/\S+/g)) {
+      if (--left > 0) continue;
+      word = document.createRange(); word.setStart(t, m.index); word.setEnd(t, m.index + m[0].length);
+      break;
+    }
+  }
+  const rects = word ? word.getClientRects() : [];
+  if (!rects.length) return; // not laid out (loading, error)
+  const r = rects[rects.length - 1], lh = parseFloat(getComputedStyle(p).lineHeight);
+  p.style.setProperty('--cut-h', Math.ceil(r.bottom - p.getBoundingClientRect().top + Math.max(0, (lh - r.height) / 2)) + 'px');
 }
 
 // Load state: body[data-load] = loading (placeholder) · ok (story) · error (message + retry).
@@ -473,27 +485,47 @@ function renderArticle(key, ed, a) {
   $('#a-gcount').textContent = '1 / ' + rest.length;
   if (structured) { fitCaptions(); if (document.fonts) document.fonts.ready.then(fitCaptions); }
 
-  // Poems (the printed section ಕವಿತೆಗಳು) keep their line breaks; scene breaks (a paragraph of only * or • marks) become a short rule.
-  const poem = a.section === 'ಕವಿತೆಗಳು';
+  // Poems keep their line breaks; scene breaks (a paragraph of only * or • marks) become a short rule. A poem is a story
+  // in the printed section ಕವಿತೆಗಳು, or one whose text is mostly verse (2+ paragraphs, over half of them, with 3+ line
+  // breaks): poems print in other sections too (ಪದ್ಯಪಲ್ಲವ, ನಕ್ಷತ್ರಪಟ). The edition data has no poem flag yet (TECH_HANDOFF).
+  const textParas = a.paragraphs.filter((h) => h.startsWith('<p>') && h.replace(/<[^>]+>|&nbsp;|\s/g, ''));
+  const verse = textParas.filter((h) => (h.match(/<br\s*\/?>/gi) || []).length >= 3).length;
+  const poem = a.section === 'ಕವಿತೆಗಳು' || (verse >= 2 && verse * 2 > textParas.length);
   document.querySelector('.astory--main').dataset.form = poem ? 'poem' : 'prose';
   const isBreak = (h) => { const t = h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim(); return /^[\s*•·∗✱⁂.\u2022\u2217-]+$/.test(t) && (t.length > 1 || /[*•⁂]/.test(t)); };
-  const body = a.paragraphs.map((h) => (h.startsWith('<p>') && isBreak(h) ? '<hr class="abreak">' : h));
+  // Prose: a line break after the end of a sentence starts a new block of the same paragraph, set a little apart (.aseg).
+  // Breaks mid-sentence (left from the printed lines) and paragraphs with 3+ breaks (quoted verse, book details) keep
+  // plain line breaks.
+  const sentEnd = /[.!?’”…:'")]\s*$/;
+  const spaced = (h) => {
+    const m = h.match(/^<p>([\s\S]*)<\/p>$/);
+    const parts = m ? m[1].split(/<br\s*\/?>/i) : [];
+    if (parts.length < 2 || parts.length > 3) return h;
+    const segs = [parts[0]];
+    for (let k = 1; k < parts.length; k++) {
+      if (sentEnd.test(parts[k - 1].replace(/<[^>]+>/g, ''))) segs.push(parts[k]);
+      else segs[segs.length - 1] += '<br>' + parts[k];
+    }
+    return segs.length < 2 ? h : '<p>' + segs.map((s) => '<span class="aseg">' + s.trim() + '</span>').join('') + '</p>';
+  };
+  const body = a.paragraphs.map((h) => (h.startsWith('<p>') && isBreak(h) ? '<hr class="abreak">' : poem ? h : spaced(h)));
   const paras = structured || !rest.length ? body
     : placeInline(body, rest.map((p, i) => fig(p, i + 1, ' ainline" data-side="' + (i % 2 ? 'left' : 'right'))));
   const sp = splitPreview(paras);
   $('#a-preview').innerHTML = sp.prev.join('');
   const last = $('#a-preview').lastElementChild;
   if (last) last.classList.add('apreview-last');
+  if (last && sp.cut) last.dataset.cut = sp.cut;
   $('#a-rest').innerHTML = sp.rest.join('');
   // Poem stanzas: each printed line is its own block so a wrapped line hangs.
   if (poem) document.querySelectorAll('#a-body p').forEach((p) => {
     p.innerHTML = p.innerHTML.split(/<br\s*\/?>/i).filter((l) => l.replace(/<[^>]+>/g, '').trim()).map((l) => '<span class="aline">' + l.trim() + '</span>').join('');
   });
-  // Opening of the story (not on poems): the first word set large.
+  // Opening of the story, poems included: the first word set large.
   const first = $('#a-preview p');
-  if (!poem && first) {
+  if (first) {
     // In place of the first mock's drop cap; a whole word never splits a Kannada letter.
-    const host = first.firstChild;
+    const host = (first.querySelector(':scope > .aseg, :scope > .aline') || first).firstChild;
     const cap = host && host.nodeType === 3 && host.nodeValue.match(/^\s*(\S+)/);
     if (cap) {
       const span = document.createElement('span');
@@ -502,6 +534,15 @@ function renderArticle(key, ed, a) {
       host.parentNode.insertBefore(span, host);
     }
   }
+  if (!window.__cutObs) {
+    window.__cutObs = true;
+    const again = () => requestAnimationFrame(fitPreview);
+    new ResizeObserver(again).observe($('#a-body'));
+    new MutationObserver(again).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-font', 'data-type', 'data-pub'] });
+    new MutationObserver(again).observe(document.body, { attributes: true, attributeFilter: ['data-reader', 'data-meter', 'data-load', 'data-layout'] });
+    if (document.fonts) document.fonts.addEventListener('loadingdone', again);
+  }
+  fitPreview();
   // End of the full story (inside the part a wall hides): a Nandi mark on the last paragraph, then where it was printed.
   const endMark = '<i class="nandi aendmark" aria-hidden="true"></i>';
   $('#a-rest').insertAdjacentHTML('beforeend', '<p class="aend">' + (sp.rest.length ? '' : endMark) + brand + ' ' + date + ' ಸಂಚಿಕೆಯ <a href="' + pageHref + '">' + pageLabel + '</a>ರಲ್ಲಿ ಪ್ರಕಟ</p>');

@@ -50,6 +50,8 @@
   --fs-min: 11.5px; --fs-xs: 12px; --fs-sm: 13px; --fs-base: 14.5px;
   --fs-md: 16.5px;  --fs-lg: 20px; --fs-xl: 27px;
   --lh-tight: 1.2; --lh-ui: 1.4; --lh-prose: 1.75;
+  --lh-verse: 1.5; /* poems: a wrapped line sits close; printed lines and stanzas are set apart by extra space */
+  --lh-verse-wide: 1.25; /* poems from 768px, where few lines wrap and the gap between printed lines grows instead */
 
   /* ---- Spacing / radius / layout ------------------------------------------ */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 22px; --sp-6: 28px; --sp-7: 40px; --sp-8: 60px;

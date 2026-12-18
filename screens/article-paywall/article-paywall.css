@@ -5,9 +5,10 @@
    states, the end-of-story links and the photo viewer.
 
    Access (one rule for every article; no Free/Premium labels):
-     guest                         → first 100 words + registration wall (.awall--reg)
+     guest                         → preview + registration wall (.awall--reg)
      reg + data-meter="left"       → full article
-     reg + data-meter="spent", lapsed → first 100 words + paywall (.awall--pay)
+     reg + data-meter="spent", lapsed → preview + paywall (.awall--pay)
+     preview = the text up to the end of the line holding the 100th word
      sub                           → full article
    ============================================================================ */
 
@@ -151,8 +152,11 @@ body[data-load="error"] .astory--main > :not(.aerr) { display: none; }
 .aerr .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* The text-size control (--article-size) sizes the story text only; the opener, photo captions, wall and lists keep their size. */
-.abody { max-width: 34em; margin-inline: auto; color: var(--story-ink, var(--ink)); font-family: var(--story-body); font-size: var(--article-size, 18px); line-height: var(--lh-prose); word-spacing: var(--story-body-ws, normal); }
+.abody { max-width: 34em; margin-inline: auto; color: var(--story-ink, var(--ink)); font-family: var(--story-body); font-size: var(--article-size, 18px); line-height: var(--lh-prose); word-spacing: var(--story-body-ws, normal); text-wrap: pretty; }
 .abody p { margin: 0 0 1.5em; }
+/* A break after a sentence inside a paragraph (mock.js): a new block, half a paragraph's space apart. */
+.abody .aseg { display: block; }
+.abody .aseg + .aseg { margin-top: .75em; }
 /* First words of the story in bold in place of a drop cap (drop caps break Kannada conjuncts). */
 /* The first word large, in the headline face and the brand colour, on the first line. */
 .afirstword { color: var(--accent); font-family: var(--story-head); font-size: 2em; font-weight: var(--story-head-wt, 600); font-stretch: var(--story-head-wd, 100%); line-height: 1; }
@@ -163,9 +167,16 @@ body[data-load="error"] .astory--main > :not(.aerr) { display: none; }
 .aend { margin: 1.5em 0 0; color: var(--muted); font-family: var(--sans); font-size: .82em; line-height: 1.6; }
 .aend a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
 .aend a:hover { color: var(--accent); }
-/* Poems: one printed line per line, an inset left-aligned column; a long line wraps with a hanging indent. */
-.astory[data-form="poem"] .abody { max-width: 26em; margin-inline: 0; padding-inline-start: 1.75rem; }
-.aline { display: block; padding-inline-start: 1.5em; text-indent: -1.5em; }
+/* Poems: one printed line per block in a left-aligned column, on the story's left edge at every width. Printed lines
+   sit a little apart (less than a stanza break), so a long line's wrapped part stays closer to its own line. */
+.astory[data-form="poem"] .abody { max-width: 26em; margin-inline: 0; line-height: var(--lh-verse); }
+/* Stanzas: a very light short hairline above each one but the first (lighter, shorter and left-aligned, unlike the
+   centred scene-break rule .abreak). On ::before, as the stanzas sit in two containers (preview and rest). */
+.astory[data-form="poem"] .abody p:not(.aend) { margin-bottom: 1.25em; }
+.astory[data-form="poem"] .abody p:not(.aend)::before { content: ""; display: block; width: 2.5em; margin-bottom: 1.25em; border-top: 1px solid var(--line); }
+.astory[data-form="poem"] .abody > :first-child > p:first-child::before { display: none; }
+.aline { display: block; }
+.aline + .aline { margin-top: .65em; }
 
 /* Access states. */
 .awall { margin: 8px 0 32px; }
@@ -178,7 +189,12 @@ body[data-reader="reg"][data-meter="spent"] .arest,
 body[data-reader="lapsed"] .arest { display: none; }
 body[data-reader="guest"] .apreview-last,
 body[data-reader="reg"][data-meter="spent"] .apreview-last,
-body[data-reader="lapsed"] .apreview-last { -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent); }
+body[data-reader="lapsed"] .apreview-last {
+  /* Ends with the line holding the 100th word (--cut-h from mock.js); that last line fades. The mask clips at the
+     box, so a top padding, cancelled by the margin, keeps a large first word whole. */
+  box-sizing: border-box; max-height: var(--cut-h, none); overflow: hidden; margin-top: -1em; padding-top: 1em;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 1lh), rgb(0 0 0 / .25)); mask-image: linear-gradient(#000 calc(100% - 1lh), rgb(0 0 0 / .25));
+}
 
 /* Topics: a heading like "more from this section", then chips with the cards' corner radius. Each chip has a small
    accent # before the name; hover tints it and turns the border and name to the accent. */
@@ -325,6 +341,9 @@ body.lb-open { overflow: hidden; }
 
 @media (min-width: 768px) {
   .afeed { padding-bottom: 48px; }
+  /* Poems: tighter lines, a wider gap at each printed line (<br>). */
+  .astory[data-form="poem"] .abody { line-height: var(--lh-verse-wide); }
+  .aline + .aline { margin-top: 1em; }
   .awall { padding: 28px 32px 32px; }
   /* Inline photos: portrait and square ones beside the text, alternating sides; landscape ones full width. */
   .ainline:is(.is-portrait, .is-square) { float: right; width: 46%; margin: .4em 0 .75em 1.4em; }
@@ -361,8 +380,6 @@ body.lb-open { overflow: hidden; }
   .acap-more { align-self: stretch; text-align: start; }
 }
 
-/* Real article body: split preview, sub-heads, hidden-state helpers. */
+/* Real article body: sub-heads, hidden-state helpers. */
 .atags[hidden], .agallery[hidden], .anav[hidden], .amore[hidden] { display: none; }
 .abody .asubhead { margin: 1.4em 0 .5em; color: var(--ink); font-family: var(--story-body); font-size: 1.05em; font-weight: 700; line-height: 1.5; }
-.abody .ahalf { margin-bottom: 0; }
-.abody .acont { margin-top: 0; }
