@@ -19,7 +19,9 @@
 body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 @media (prefers-reduced-motion: reduce) { .aprog { transition: none; } }
 
-.afeed { --feed-pad: 32px; padding: 0 var(--feed-pad); container-type: inline-size; overflow-x: clip; }
+/* --feed-pad frames the page (headline, caption, wall, prev/next, lists); on phones the story text sits a further --text-inset in,
+   32px from the screen edge. */
+.afeed { --feed-pad: 16px; --text-inset: 16px; padding: 0 var(--feed-pad); container-type: inline-size; overflow-x: clip; }
 /* Space under the header as in the reader (16-32px), less the 2px progress rail that sits in the flow here. */
 .astory { --astory-top: calc(clamp(16px, 3vw, 32px) - 2px); max-width: 672px; margin: 0 auto; padding-top: var(--astory-top); font-size: 18px; }
 
@@ -71,7 +73,7 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 :root[data-font="new"] .abyline a { font-weight: 600; }
 :root[data-font="new"] .ameta { font-size: .8em; font-weight: 400; }
 /* Closing ornament: a hairline either side of the Nandi mark (Mayura: the mark, then the hairline). */
-.aorn { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: var(--accent); } /* top of the story text */
+.aorn { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; padding-inline: var(--text-inset); color: var(--accent); } /* top of the story text */
 .aorn::before, .aorn::after { content: ""; flex: 1 1 0; height: 1px; background: var(--line); }
 .aorn .nandi { width: 18px; height: 18px; }
 /* Photo: on the page colour with a hairline frame; caption left, credit right-aligned in small grey type. */
@@ -81,7 +83,7 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
   position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden;
   margin: 0 calc((100% - 100cqw) / 2 - var(--feed-pad)) 0;
   background: var(--photo-band-ground); border: solid var(--line); border-width: 1px 0;
-  --cap-pad: max(var(--feed-pad), (100cqw + 2 * var(--feed-pad) - 672px) / 2); /* caption lines up with the text column */
+  --cap-pad: max(var(--feed-pad), (100cqw + 2 * var(--feed-pad) - 672px) / 2); /* caption lines up with the headline */
 }
 .ahero::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--photo-band-tint), var(--photo) center / cover; filter: var(--photo-band); }
 .ahero[hidden] { display: none; }
@@ -153,7 +155,7 @@ body[data-load="error"] .astory--main > :not(.aerr) { display: none; }
 .aerr .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* The text-size control (--article-size) sizes the story text only; the opener, photo captions, wall and lists keep their size. */
-.abody { max-width: 34em; margin-inline: auto; color: var(--story-ink, var(--ink)); font-family: var(--story-body); font-size: var(--article-size, 18px); line-height: var(--lh-prose); word-spacing: var(--story-body-ws, normal); text-wrap: pretty; }
+.abody { max-width: 34em; margin-inline: auto; padding-inline: var(--text-inset); color: var(--story-ink, var(--ink)); font-family: var(--story-body); font-size: var(--article-size, 18px); line-height: var(--lh-prose); word-spacing: var(--story-body-ws, normal); text-wrap: pretty; }
 .abody p { margin: 0 0 1.5em; }
 /* A break after a sentence inside a paragraph (mock.js): a new block, half a paragraph's space apart. */
 .abody .aseg { display: block; }
@@ -341,7 +343,7 @@ body.lb-open { overflow: hidden; }
 .astory a:focus-visible, .atag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (min-width: 768px) {
-  .afeed { padding-bottom: 48px; }
+  .afeed { --feed-pad: 24px; --text-inset: 0px; padding-bottom: 48px; }
   /* Poems: tighter lines, a wider gap at each printed line (<br>). */
   .astory[data-form="poem"] .abody { line-height: var(--lh-verse-wide); }
   .aline + .aline { margin-top: 1em; }
