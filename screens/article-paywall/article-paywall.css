@@ -18,7 +18,7 @@
 body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
 @media (prefers-reduced-motion: reduce) { .aprog { transition: none; } }
 
-.afeed { --feed-pad: 16px; padding: 0 var(--feed-pad) 32px; container-type: inline-size; overflow-x: clip; }
+.afeed { --feed-pad: 32px; padding: 0 var(--feed-pad) 32px; container-type: inline-size; overflow-x: clip; }
 /* Space under the header as in the reader (16-32px), less the 2px progress rail that sits in the flow here. */
 .astory { --astory-top: calc(clamp(16px, 3vw, 32px) - 2px); max-width: 672px; margin: 0 auto; padding-top: var(--astory-top); font-size: 18px; }
 
@@ -79,7 +79,7 @@ body.chrome-hidden .aprog { transform: translateY(calc(-1 * var(--rhead-h))); }
   position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden;
   margin: 0 calc((100% - 100cqw) / 2 - var(--feed-pad)) 0;
   background: var(--photo-band-ground); border: solid var(--line); border-width: 1px 0;
-  --cap-pad: max(16px, (100cqw + 2 * var(--feed-pad) - 672px) / 2); /* caption lines up with the text column */
+  --cap-pad: max(var(--feed-pad), (100cqw + 2 * var(--feed-pad) - 672px) / 2); /* caption lines up with the text column */
 }
 .ahero::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--photo-band-tint), var(--photo) center / cover; filter: var(--photo-band); }
 .ahero[hidden] { display: none; }
@@ -151,7 +151,7 @@ body[data-load="error"] .astory--main > :not(.aerr) { display: none; }
 .aerr .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* The text-size control (--article-size) sizes the story text only; the opener, photo captions, wall and lists keep their size. */
-.abody { max-width: 34em; margin-inline: auto; color: var(--ink); font-family: var(--story-body); font-size: var(--article-size, 18px); line-height: var(--lh-prose); }
+.abody { max-width: 34em; margin-inline: auto; color: var(--story-ink, var(--ink)); font-family: var(--story-body); font-size: var(--article-size, 18px); line-height: var(--lh-prose); word-spacing: var(--story-body-ws, normal); }
 .abody p { margin: 0 0 1.5em; }
 /* First words of the story in bold in place of a drop cap (drop caps break Kannada conjuncts). */
 /* The first word large, in the headline face and the brand colour, on the first line. */
@@ -324,7 +324,7 @@ body.lb-open { overflow: hidden; }
 .astory a:focus-visible, .atag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (min-width: 768px) {
-  .afeed { --feed-pad: 24px; padding-bottom: 48px; }
+  .afeed { padding-bottom: 48px; }
   .awall { padding: 28px 32px 32px; }
   /* Inline photos: portrait and square ones beside the text, alternating sides; landscape ones full width. */
   .ainline:is(.is-portrait, .is-square) { float: right; width: 46%; margin: .4em 0 .75em 1.4em; }
